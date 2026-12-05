@@ -10,25 +10,25 @@
 <title>Notas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: silencioso y reservado; nada llama la atención, nada delata a nadie.
 IDEA: una habitación a oscuras: solo se ve lo que tú decides iluminar.
 PICTURE: la conversación misma sobre negro grafito; en la portada, un ojo cerrado.
-COLOUR and TYPE: negro #0a0a0c, grafito #131316, acero #1e2733 para mis mensajes, rojo tenue #e5484d solo para alertas; Inter.
+COLOUR and TYPE: negro de consola #000, texto gris #d4d4d4, verde #7ee787 para mi línea de comando, rojo tenue solo para alertas; JetBrains Mono.
 LAYOUT: barra fija, mensajes al centro (máx. 780px), caja de escribir abajo; diálogos en una columna.
 */
 :root{color-scheme:dark;
---bg:#0a0a0c;--paper:#131316;--ink:#e4e4e7;--mute:#7a7a83;--top:#0a0a0c;--top2:#1c1c21;--mine:#1e2733;--theirs:#17171b;
---acc:#e5484d;--mint:#a9b8c9;--line:#25252b;--dot:rgba(255,255,255,.022);--blue:#7aa7ff;--btn:#e4e4e7;--btnInk:#0a0a0c}
+--bg:#000;--paper:#0f0f10;--ink:#d4d4d4;--mute:#7a7a83;--top:#0a0a0c;--top2:#1c1c21;--mine:#1e2733;--theirs:#17171b;
+--acc:#e5484d;--mint:#a9b8c9;--line:#262626;--prompt:#7ee787;--dot:rgba(255,255,255,.022);--blue:#7aa7ff;--btn:#e4e4e7;--btnInk:#0a0a0c}
 
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:2px solid var(--prompt);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
 header{background:var(--top);border-bottom:1px solid var(--line);color:var(--ink);padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;flex:none;z-index:5}
@@ -48,27 +48,27 @@ header{background:var(--top);border-bottom:1px solid var(--line);color:var(--ink
 main{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
 .wall{flex:1;overflow-y:auto;overscroll-behavior:contain;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:18px 18px;padding:14px max(10px,4vw) 10px}
 .list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:4px}
-.day,.sys{align-self:center;font-size:13px;color:var(--mute);background:var(--paper);border-radius:10px;padding:3px 12px;margin:8px 0 4px;text-align:center;max-width:90%}
-.note{align-self:center;max-width:520px;text-align:center;font-size:13px;color:var(--mute);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin-bottom:6px}
-.msg{position:relative;max-width:min(80%,560px);padding:6px 10px 5px;border-radius:14px;background:var(--theirs);box-shadow:0 1px 1px rgba(0,0,0,.08);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.msg.me{align-self:flex-end;background:var(--mine);border-bottom-right-radius:4px}
-.msg:not(.me){border-bottom-left-radius:4px}
+.day,.sys{align-self:stretch;font-size:12.5px;color:var(--mute);background:none;padding:2px 10px;margin:8px 0 2px;text-align:left}
+.day::before{content:'-- '}.day::after{content:' --'}.sys::before{content:'# '}
+.note{align-self:stretch;text-align:left;font-size:12.5px;color:var(--mute);background:none;border:1px dashed var(--line);border-radius:4px;padding:8px 10px;margin-bottom:6px}
+.msg{position:relative;max-width:100%;padding:3px 8px 3px 10px;border-radius:4px;background:transparent;border-left:2px solid transparent;align-self:stretch;font-size:15px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.msg.me{border-left-color:rgba(126,231,135,.45)}
+.msg:hover,.msg:focus-visible{background:#0d0d0e}
+.pr{color:var(--mute);white-space:nowrap}.pr .sym{color:var(--mute);margin-right:.5ch}.msg.me .pr .who,.msg.me .pr .sym{color:var(--prompt)}
 .msg.hl{box-shadow:0 0 0 3px var(--acc)}
 .msg.gone{font-style:italic;color:var(--mute)}
-.msg.rx{margin-bottom:16px}
-.who{display:block;font-size:13px;font-weight:800;margin-bottom:1px}
-.meta{float:right;margin:6px 0 -4px 10px;font-size:11.5px;color:var(--mute);white-space:nowrap;display:inline-flex;gap:3px;align-items:center}
+.who{display:inline;font-weight:700}
+.meta{float:right;margin:3px 0 0 10px;font-size:11.5px;color:var(--mute);white-space:nowrap;display:inline-flex;gap:3px;align-items:center}
 .tick{color:var(--mute)}.tick.seen{color:var(--blue)}
 .msg.fail .meta{color:var(--acc)}
-.quote{display:block;border-left:3px solid var(--mint);background:rgba(127,127,127,.12);border-radius:8px;padding:4px 8px;margin:2px 0 5px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quote{display:block;border-left:2px solid var(--mint);background:rgba(127,127,127,.08);border-radius:2px;padding:4px 8px;margin:2px 0 5px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quote b{display:block;font-size:12.5px}
 .msg a{color:var(--blue);-webkit-user-select:text;user-select:text}
 .media{display:block;margin:2px -4px 4px;border-radius:10px;overflow:hidden;background:rgba(127,127,127,.15);min-height:60px;max-width:300px}
 .media img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
 .media .ph{display:grid;place-items:center;height:140px;font-size:13px;color:var(--mute);padding:10px;text-align:center}
 audio{display:block;width:250px;max-width:100%;height:40px;margin:2px 0}
-.rxs{position:absolute;bottom:-15px;display:flex;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1px 6px;font-size:13px;line-height:20px;white-space:nowrap}
-.msg.me .rxs{right:8px}.msg:not(.me) .rxs{left:8px}
+.rxs{position:static;display:inline-flex;margin-left:1ch;vertical-align:1px;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1px 6px;font-size:13px;line-height:20px;white-space:nowrap}
 .new{animation:pop .16s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.new{animation:none}}
@@ -81,10 +81,13 @@ audio{display:block;width:250px;max-width:100%;height:40px;margin:2px 0}
 .replybox{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .replybox .quote{flex:1;margin:0}
 .row1{display:flex;gap:6px;align-items:flex-end}
-.ib{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:transparent;color:var(--mute);display:grid;place-items:center}
-.ib:hover{background:var(--bg)}
-textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:10px 16px;font-size:16px;line-height:1.35;max-height:140px;min-height:44px}
-.send{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--btn);color:var(--btnInk);display:grid;place-items:center}
+.ib{width:44px;height:44px;flex:none;border-radius:10px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center}
+.ib:hover{background:var(--top2)}
+.mic{border:1px solid var(--line);color:var(--ink)}
+.send:disabled{opacity:.3;cursor:default}
+@media(max-width:600px){#bEmoji{display:none}}
+textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;caret-color:var(--prompt);font-size:16px;line-height:1.35;max-height:140px;min-height:44px}
+.send{width:48px;height:48px;flex:none;border-radius:10px;border:0;background:var(--btn);color:var(--btnInk);display:grid;place-items:center}
 .rec{flex:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:22px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .recdot{width:10px;height:10px;border-radius:50%;background:var(--acc)}
 .emojis{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));max-height:200px;overflow-y:auto;margin-bottom:8px;border:1px solid var(--line);border-radius:14px;padding:4px}
@@ -243,7 +246,8 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
       <label class="sr" for="txt" id="tTxtL"></label>
       <textarea id="txt" rows="1" maxlength="1500" enterkeyhint="send"></textarea>
       <label class="ib" id="bPhoto" style="cursor:pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="sr" id="tPhotoL"></span><input type="file" id="fileIn" accept="image/*" class="sr"></label>
-      <button class="send" id="bSend" type="submit"><svg id="icSend" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg><svg id="icMic" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="sr" id="tSendL"></span></button>
+      <button class="ib mic" id="bMic" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="sr" id="tMicL"></span></button>
+      <button class="send" id="bSend" type="submit" disabled><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg><span class="sr" id="tSendL"></span></button>
     </div>
     <div class="row1" id="rowRec" hidden>
       <button class="ib" id="recX" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="sr" id="tRecX"></span></button>
@@ -305,7 +309,7 @@ shareH:'Invitar a alguien',shareP:'Envía el enlace por WhatsApp, Telegram, Mess
 peopleH:'Personas',reqH:'Quieren entrar',memH:'En el chat',accept:'Aceptar',deny:'Rechazar',remove:'Quitar',lock:'Cerrar invitaciones (rechazar nuevas solicitudes)',creator:'Creador',youTag:'tú',
 menuH:'Opciones',invRow:'Invitar personas',invite:'Invitar',renRow:'Tu nombre',rename:'Cambiar',ttl:'Mensajes temporales',ttlOpts:[['0','Desactivados'],['3600000','1 hora'],['86400000','24 horas'],['604800000','7 días']],notif:'Avisos en este dispositivo',sound:'Sonido',lang:'Idioma',clear:'Vaciar chat en este dispositivo',clearB:'Vaciar',
 menuS:'Hidden guarda el historial solo en tus dispositivos. El servidor guarda los mensajes cifrados hasta 12 horas, y las fotos y notas de voz hasta 3 horas.',
-msg:'Mensaje',ph:'Mensaje',send:'Enviar o grabar nota de voz',photo:'Enviar foto',recX:'Descartar nota de voz',recOk:'Enviar nota de voz',recOn:'Grabando…',viewX:'Cerrar foto',viewOpt:'Opciones de la foto',photoH:'Enviar foto',capL:'Texto (opcional)',once:'Ver una sola vez',onceS:'La otra persona podrá abrirla una sola vez. Después desaparece de su chat. No evita capturas de pantalla.',onceMsg:'Foto de una sola vez',onceTap:'Toca para ver',onceOpened:'Abierta',onceSent:'Enviada',onceNote:'Foto de una sola vez: al cerrarla ya no podrás verla de nuevo.',sendB:'Enviar',holdTip:'Mantén pulsado un mensaje para ver sus opciones',
+msg:'Mensaje',ph:'escribe…',send:'Enviar mensaje',mic:'Grabar nota de voz',photo:'Enviar foto',recX:'Descartar nota de voz',recOk:'Enviar nota de voz',recOn:'Grabando…',viewX:'Cerrar foto',viewOpt:'Opciones de la foto',photoH:'Enviar foto',capL:'Texto (opcional)',once:'Ver una sola vez',onceS:'La otra persona podrá abrirla una sola vez. Después desaparece de su chat. No evita capturas de pantalla.',onceMsg:'Foto de una sola vez',onceTap:'Toca para ver',onceOpened:'Abierta',onceSent:'Enviada',onceNote:'Foto de una sola vez: al cerrarla ya no podrás verla de nuevo.',sendB:'Enviar',holdTip:'Mantén pulsado un mensaje para ver sus opciones',
 search:'Buscar',q:'Buscar en el chat',qClose:'Cerrar',
 reply:'Responder',copyT:'Copiar texto',pin:'Fijar',unpin:'Quitar fijado',edit:'Editar',delAll:'Eliminar para todos',delMe:'Eliminar para mí',editH:'Editar mensaje',editL:'Mensaje',
 online:'en línea',lastSeen:'últ. vez ',conn:'conectando…',off:'sin conexión, reintentando…',typing:' está escribiendo…',typingN:' personas escribiendo…',people:' personas',onlyYou:'solo tú por ahora, invita a alguien',
@@ -328,7 +332,7 @@ shareH:'Invite someone',shareP:'Send the link by WhatsApp, Telegram, Messenger o
 peopleH:'People',reqH:'Want to join',memH:'In the chat',accept:'Accept',deny:'Decline',remove:'Remove',lock:'Close invitations (decline new requests)',creator:'Creator',youTag:'you',
 menuH:'Options',invRow:'Invite people',invite:'Invite',renRow:'Your name',rename:'Change',ttl:'Disappearing messages',ttlOpts:[['0','Off'],['3600000','1 hour'],['86400000','24 hours'],['604800000','7 days']],notif:'Alerts on this device',sound:'Sound',lang:'Language',clear:'Clear chat on this device',clearB:'Clear',
 menuS:'Hidden keeps the history only on your devices. The server keeps encrypted messages for up to 12 hours, and photos and voice notes for up to 3 hours.',
-msg:'Message',ph:'Message',send:'Send or record a voice note',photo:'Send a photo',recX:'Discard voice note',recOk:'Send voice note',recOn:'Recording…',viewX:'Close photo',viewOpt:'Photo options',photoH:'Send photo',capL:'Caption (optional)',once:'View once',onceS:'The other person can open it only once. Then it disappears from their chat. It does not prevent screenshots.',onceMsg:'View-once photo',onceTap:'Tap to view',onceOpened:'Opened',onceSent:'Sent',onceNote:'View-once photo: after closing it you cannot see it again.',sendB:'Send',holdTip:'Press and hold a message to see its options',
+msg:'Message',ph:'type…',send:'Send message',mic:'Record a voice note',photo:'Send a photo',recX:'Discard voice note',recOk:'Send voice note',recOn:'Recording…',viewX:'Close photo',viewOpt:'Photo options',photoH:'Send photo',capL:'Caption (optional)',once:'View once',onceS:'The other person can open it only once. Then it disappears from their chat. It does not prevent screenshots.',onceMsg:'View-once photo',onceTap:'Tap to view',onceOpened:'Opened',onceSent:'Sent',onceNote:'View-once photo: after closing it you cannot see it again.',sendB:'Send',holdTip:'Press and hold a message to see its options',
 search:'Search',q:'Search the chat',qClose:'Close',
 reply:'Reply',copyT:'Copy text',pin:'Pin',unpin:'Unpin',edit:'Edit',delAll:'Delete for everyone',delMe:'Delete for me',editH:'Edit message',editL:'Message',
 online:'online',lastSeen:'last seen ',conn:'connecting…',off:'offline, retrying…',typing:' is typing…',typingN:' people typing…',people:' people',onlyYou:'just you for now, invite someone',
@@ -388,7 +392,7 @@ function applyLang(){
   const map={tHomeH:'homeH',tHomeP:'homeP',bCreate:'create',tHomeS:'homeS',tJoinH:'joinH',tJoinP:'joinP',tJoinL:'joinL',bJoinRand:'rand',bJoin:'join',tWaitH:'waitH',tWaitP:'waitP',bResend:'resend',bOutHome:'home',
   tNameH:'nameH',tNameL:'nameL',bNameRand:'rand',bNameOk:'ok',tEditH:'editH',tEditL:'editL',bEditNo:'cancel',bEditOk:'ok',tShareH:'shareH',tShareP:'shareP',tLinkL:'linkL',bCopy:'copy',bShareNative:'more',bShareX:'close',tShareS:'shareS',
   tPeopleH:'peopleH',tReqH:'reqH',tMemH:'memH',tLock:'lock',bInvite2:'invite',bPeopleX:'close',tMenuH:'menuH',tInvRow:'invRow',bInvite:'invite',tRenRow:'renRow',bRename:'rename',tTtl:'ttl',tNotif:'notif',tSound:'sound',tLang:'lang',tClear:'clear',bClear:'clearB',tMenuS:'menuS',bMenuX:'close',
-  tTxtL:'msg',tHideL:'hideL',tPinRow:'pinRow',tBlur:'blur',tCurt:'curt',tGhost:'ghost',tLockH:'lockH',tLockP:'lockP',tPinL:'pinL',bUnlock:'unlock',bForgot:'forgot',tPinH:'pinH',tPinP:'pinP',tPin1:'pin1',tPin2:'pin2',bPinNo:'cancel',bPinOk:'ok',dTitle:'decoyT',dDone:'decoyDone',tBack:'back',tListH:'listH',bNew:'newChat',tArchRow:'archRow',tAliasRow:'aliasRow',bAlias:'aliasB',tAliasH:'aliasH',tAliasP:'aliasP',tAliasL:'aliasL',bAliasNo:'cancel',bAliasOk:'ok',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
+  tTxtL:'msg',tMicL:'mic',tHideL:'hideL',tPinRow:'pinRow',tBlur:'blur',tCurt:'curt',tGhost:'ghost',tLockH:'lockH',tLockP:'lockP',tPinL:'pinL',bUnlock:'unlock',bForgot:'forgot',tPinH:'pinH',tPinP:'pinP',tPin1:'pin1',tPin2:'pin2',bPinNo:'cancel',bPinOk:'ok',dTitle:'decoyT',dDone:'decoyDone',tBack:'back',tListH:'listH',bNew:'newChat',tArchRow:'archRow',tAliasRow:'aliasRow',bAlias:'aliasB',tAliasH:'aliasH',tAliasP:'aliasP',tAliasL:'aliasL',bAliasNo:'cancel',bAliasOk:'ok',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
   for(const id in map)$(id).textContent=t(map[id]);
   $('feats').innerHTML=t('feats').map(f=>'<li>'+esc(f)+'</li>').join('');
   $('txt').placeholder=t('ph');$('dText').placeholder=t('decoyPh');document.title=t('tabTitle');$('bHide').setAttribute('aria-label',t('hideL'));$('q').placeholder=t('q');
@@ -404,7 +408,9 @@ let toastT;function toast(s){const el=$('toast');el.textContent=s;el.classList.a
 function ask(h,p){return new Promise(ok=>{$('askH').textContent=h;$('askP').textContent=p;const d=$('dAsk');const done=v=>{d.close();$('askOk').onclick=$('askNo').onclick=null;ok(v)};$('askOk').onclick=()=>done(true);$('askNo').onclick=()=>done(false);d.onclose=()=>ok(false);d.showModal()})}
 function hue(id){let x=0;for(const c of String(id))x=(x*31+c.charCodeAt(0))>>>0;return x%360}
 const dark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
-const nameColor=id=>'hsl('+hue(id)+' 28% 72%)';
+const nameColor=id=>'hsl('+hue(id)+' 55% 72%)';
+const hm24=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const handle=n=>String(n||'?').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_');
 const hm=ts=>new Date(ts).toLocaleTimeString(lang,{hour:'numeric',minute:'2-digit'});
 
 /* ---------- red (ntfy.sh) ---------- */
@@ -558,7 +564,7 @@ function render(){
     const cls='msg'+(peekSet.has(m.id)?' peek':'')+(mine?' me':'')+(m.del?' gone':'')+(m.st==='f'?' fail':'')+(rx?' rx':'')+(shown.has(m.id)||!shown.size?'':' new');
     fresh.add(m.id);
     let inner='';
-    if(!mine&&nOthers>1||!mine&&!memberName(m.from))inner+='<span class="who" style="color:'+nameColor(m.from)+'">'+esc(m.n)+'</span>';
+    inner+='<span class="pr">['+esc(hm24(m.ts))+'] <span class="who"'+(mine?'':' style="color:'+nameColor(m.from)+'"')+'>'+esc(handle(mine?(S.name||t('you')):m.n))+'</span><span class="sym">'+(mine?'$':'&gt;')+'</span></span>';
     if(m.del)inner+=esc(t('deleted'));
     else{
       if(m.reply){const r=msgs.find(x=>x.id===m.reply);if(r)inner+='<span class="quote" data-go="'+esc(r.id)+'"><b style="color:'+nameColor(r.from)+'">'+esc(r.from===me?t('you'):r.n)+'</b>'+esc(preview(r))+'</span>'}
@@ -567,7 +573,7 @@ function render(){
       if(m.voice)inner+=blobs[m.id]?'<audio controls preload="metadata" src="'+blobs[m.id]+'"></audio>':'<span class="ph" style="display:block;font-size:13px;color:var(--mute);padding:6px 0">🎤 '+esc(blobs[m.id]===false?t('expired'):t('loading'))+'</span>';
       if(m.t)inner+=hlText(linkify(m.t));
     }
-    let meta=(m.edited&&!m.del?esc(t('edited'))+' · ':'')+(m.exp?'⏱ ':'')+esc(hm(m.ts));
+    let meta=(m.edited&&!m.del?esc(t('edited')):'')+(m.exp?' ⏱':'');
     if(m.st==='f')meta=esc(t('failed'));
     else if(mine&&!m.del){const seen=nOthers&&seenAll>=m.ts,some=seenAny>=m.ts;meta+=m.st==='p'?' <span class="tick" aria-label="'+esc(t('sending'))+'">◷</span>':' <span class="tick'+(seen?' seen':'')+'" aria-hidden="true">'+(some?'✓✓':'✓')+'</span>'}
     if(S.pin===m.id)meta='📌 '+meta;
@@ -795,10 +801,11 @@ $('replyX').onclick=()=>setReply(null);
 
 /* ---------- escribir, emojis, buscar ---------- */
 const ta=$('txt');
-function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';const has=!!ta.value.trim();$('icSend').hidden=!has;$('icMic').hidden=has}
+function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';$('bSend').disabled=!ta.value.trim()}
+$('bMic').onclick=()=>startRec();
 ta.addEventListener('input',()=>{grow();const now=Date.now();if(ta.value.trim()&&!prefs.ghost&&now-lastTypingSent>4000&&S&&S.status==='member'){lastTypingSent=now;sendChat({type:'typing',n:S.name},false).catch(()=>{})}});
 ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('composer').requestSubmit()}});
-$('composer').addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v){startRec();return}newMsg({t:v.slice(0,1500)});ta.value='';grow();$('emojis').hidden=true});
+$('composer').addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;newMsg({t:v.slice(0,1500)});ta.value='';grow();$('emojis').hidden=true});
 $('emojis').innerHTML=EMO.map(e=>'<button type="button" aria-label="'+e+'">'+e+'</button>').join('');
 $('bEmoji').onclick=()=>{$('emojis').hidden=!$('emojis').hidden};
 $('emojis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=ta.selectionStart??ta.value.length,en=ta.selectionEnd??s;ta.value=ta.value.slice(0,s)+b.textContent+ta.value.slice(en);ta.selectionStart=ta.selectionEnd=s+b.textContent.length;grow();if(matchMedia('(pointer:fine)').matches)ta.focus()});
