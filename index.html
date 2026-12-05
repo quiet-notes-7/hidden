@@ -176,16 +176,20 @@ dialog .card{border:0;box-shadow:none}
 .cover{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
 .cover[hidden]{display:none}
 #curtain{background:#000}
-.calc{place-items:end center;padding:0;background:#000;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-.calc .cw{width:100%;max-width:420px;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
-.calc .disp{color:#fff;font-size:clamp(56px,18vw,84px);font-weight:300;text-align:right;padding:0 10px 8px;white-space:nowrap;overflow:hidden;text-overflow:clip;-webkit-user-select:none;user-select:none;min-height:1.2em;line-height:1.2}
-.calc .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.calc .keys button{aspect-ratio:1;border:0;border-radius:50%;font-size:clamp(26px,8vw,34px);background:#333;color:#fff;font-family:inherit}
-.calc .keys button.f{background:#a5a5a5;color:#000}
-.calc .keys button.o{background:#ff9f0a;color:#fff}
-.calc .keys button.o[aria-pressed=true]{background:#fff;color:#ff9f0a}
-.calc .keys button.z{grid-column:span 2;aspect-ratio:auto;border-radius:999px;text-align:left;padding-left:12%}
-.calc .keys button:active{filter:brightness(1.3)}
+.calc{place-items:end center;padding:0;background:linear-gradient(180deg,#0d5bd1 0%,#0a46a8 45%,#07307a 100%);font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+.calc .cw{width:100%;max-width:420px;padding:16px clamp(16px,6vw,28px) calc(22px + env(safe-area-inset-bottom))}
+.calc .exp{color:rgba(255,255,255,.62);font-size:22px;font-weight:500;text-align:right;padding:0 8px;min-height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:none;user-select:none}
+.calc .disp{color:#fff;font-size:76px;font-weight:600;letter-spacing:-.02em;text-align:right;padding:0 8px 14px;white-space:nowrap;overflow:hidden;-webkit-user-select:none;user-select:none;min-height:1.2em;line-height:1.2;font-variant-numeric:tabular-nums}
+.calc .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3.6vw,18px)}
+.calc .keys button{aspect-ratio:1;min-height:56px;border:1px solid rgba(255,255,255,.13);border-radius:50%;font-size:clamp(28px,8.4vw,36px);font-weight:700;background:linear-gradient(180deg,rgba(40,40,44,.92),rgba(22,22,26,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 8px rgba(0,0,0,.25);color:#fff;font-family:inherit;line-height:1;transition:background-color .12s,transform .08s,filter .12s;touch-action:manipulation}
+.calc .keys button.f{color:#c7dcff;font-size:clamp(22px,6.6vw,28px)}
+.calc .keys button[data-k=neg]{font-size:clamp(30px,9vw,38px)}
+.calc .keys button.o{color:#8fc7ff;font-size:clamp(32px,9.4vw,40px)}
+.calc .keys button.o[aria-pressed=true]{background:#fff;color:#0a46a8}
+.calc .keys button.eq{background:linear-gradient(180deg,#4cc463,#2e9a46);border-color:rgba(160,255,170,.55);color:#fff;font-size:clamp(34px,10vw,42px)}
+.calc .keys button:active{transform:scale(.95);filter:brightness(1.35)}
+.calc .keys button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.calc .keys button{transition:none}.calc .keys button:active{transform:none}}
 .decoy{place-items:stretch;padding:0;background:#f6f6f4;color:#1c1c1e;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;color-scheme:light}
 .decoy .dtop{padding:calc(14px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e3e3e0;-webkit-user-select:none;user-select:none}
 .decoy h3{margin:0;font-size:28px;font-weight:700}
@@ -307,7 +311,7 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 <div class="viewer" id="viewer" hidden><img id="viewImg" alt=""><div class="vb"><button class="hb" id="viewOpt" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span class="sr" id="tViewOpt"></span></button><button class="hb" id="viewX" type="button"><span aria-hidden="true">✕</span><span class="sr" id="tViewX"></span></button></div><p class="vnote" id="viewNote" hidden></p></div>
 <dialog id="dPhoto"><form class="card" id="fPhoto" method="dialog"><h2 id="tPhotoH"></h2><img class="pprev" id="photoPrev" alt="" width="400" height="300"><label for="photoCap" id="tCapL"></label><input class="field" id="photoCap" maxlength="1500" autocomplete="off"><div class="set"><span id="tOnce"></span><button class="sw" id="swOnce" type="button" role="switch" aria-checked="false" aria-labelledby="tOnce"></button></div><p class="small" id="tOnceS" style="margin-top:8px"></p><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bPhotoNo"></button><button class="btn" value="ok" id="bPhotoOk"></button></div></form></dialog>
 <div class="cover" id="curtain" hidden aria-hidden="true"></div>
-<div class="cover calc" id="calc" hidden><div class="cw"><div class="disp" id="cDisp" aria-live="polite">0</div><div class="keys" id="cKeys"><button type="button" class="f" data-k="ac">C</button><button type="button" class="f" data-k="neg">±</button><button type="button" class="f" data-k="pct">%</button><button type="button" class="o" data-k="/">÷</button><button type="button" class="" data-k="7">7</button><button type="button" class="" data-k="8">8</button><button type="button" class="" data-k="9">9</button><button type="button" class="o" data-k="*">×</button><button type="button" class="" data-k="4">4</button><button type="button" class="" data-k="5">5</button><button type="button" class="" data-k="6">6</button><button type="button" class="o" data-k="-">−</button><button type="button" class="" data-k="1">1</button><button type="button" class="" data-k="2">2</button><button type="button" class="" data-k="3">3</button><button type="button" class="o" data-k="+">+</button><button type="button" class="z" data-k="0">0</button><button type="button" class="" data-k=".">,</button><button type="button" class="o" data-k="=">=</button></div></div></div>
+<div class="cover calc" id="calc" hidden><div class="cw"><div class="exp" id="cExp" aria-hidden="true"></div><div class="disp" id="cDisp" aria-live="polite">0</div><div class="keys" id="cKeys"><button type="button" class="f" data-k="ac" aria-label="C">AC</button><button type="button" class="f" data-k="bk" aria-label="Borrar">⌫</button><button type="button" class="f" data-k="pct" aria-label="Por ciento">%</button><button type="button" class="o" data-k="/" aria-label="Dividir">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="o" data-k="*" aria-label="Multiplicar">×</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="o" data-k="-" aria-label="Restar">−</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="o" data-k="+" aria-label="Sumar">+</button><button type="button" class="f" data-k="neg" aria-label="Cambiar signo">±</button><button type="button" data-k="0">0</button><button type="button" data-k="." aria-label="Decimal">,</button><button type="button" class="eq" data-k="=" aria-label="Igual">=</button></div></div></div>
 <div class="cover lock" id="lock" hidden><form class="card" id="fLock" autocomplete="off"><h2 id="tLockH"></h2><p id="tLockP"></p><label class="sr" for="pinIn" id="tPinL"></label><input class="pin" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><div class="rowb"><button class="btn" id="bUnlock" type="submit"></button></div><button class="archt" id="bForgot" type="button" style="margin-top:10px"></button></form></div>
 <dialog id="dPin"><form class="card" id="fPin" method="dialog"><h2 id="tPinH"></h2><p id="tPinP"></p><label for="pin1" id="tPin1"></label><input class="pin" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label for="pin2" id="tPin2" style="margin-top:10px"></label><input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label for="pin3" id="tPin3" style="margin-top:10px"></label><input class="pin" id="pin3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><p class="small" id="tPin3S" style="margin:6px 0 0"></p><div class="set"><span id="tCamo"></span><button class="sw" id="swCamo" type="button" role="switch" aria-checked="true" aria-labelledby="tCamo"></button></div><div class="set"><span id="tWipe"></span><button class="sw" id="swWipe" type="button" role="switch" aria-checked="false" aria-labelledby="tWipe"></button></div><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bPinNo"></button><button class="btn" value="ok" id="bPinOk"></button></div></form></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -898,25 +902,38 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=D
 addEventListener('blur',()=>curtain(true));addEventListener('focus',()=>curtain(false));
 addEventListener('pagehide',()=>curtain(true));
 // calculadora (señuelo y camuflaje)
-const CALC={cur:'0',acc:null,op:null,fresh:true,typed:''};
-function cShow(){const v=CALC.cur;const n=Number(v);$('cDisp').textContent=(v.endsWith('.')||v.includes('.')&&v.endsWith('0')?v:(isFinite(n)?String(+n.toPrecision(12)):'Error')).replace('.',lang==='es'?',':'.');for(const b of document.querySelectorAll('#cKeys .o'))b.setAttribute('aria-pressed',String(CALC.fresh&&CALC.op===b.dataset.k&&CALC.acc!==null))}
-function cCalc(a,b,op){return op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?(b===0?NaN:a/b):b}
+const CALC={cur:'0',acc:null,op:null,fresh:true,typed:'',last:null,err:false};
+const OPS={'+':'+','-':'−','*':'×','/':'÷'};
+function cNum(n){if(!isFinite(n))return 'Error';if(n===0)return '0';const a=Math.abs(n);if(a>=1e15||a<1e-9)return n.toExponential(6).replace(/\.?0+e/,'e');return String(+n.toPrecision(12))}
+function cFmt(v){if(v==='Error')return v;if(/e/.test(v))return v.replace('.',lang==='es'?',':'.');const neg=v.startsWith('-');const [i,f]=(neg?v.slice(1):v).split('.');const g=lang==='es'?'.':',',d=lang==='es'?',':'.';
+  return (neg?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,g)+(f!==undefined?d+f:'')}
+function cShow(){const v=CALC.err?'Error':CALC.cur;const txt=cFmt(v);const el=$('cDisp');el.textContent=txt;const L=txt.length;el.style.fontSize=(L<=6?76:L<=8?62:L<=10?50:L<=13?40:32)+'px';
+  for(const b of document.querySelectorAll('#cKeys .o'))b.setAttribute('aria-pressed',String(CALC.fresh&&CALC.op===b.dataset.k&&CALC.acc!==null));
+  const ac=document.querySelector('#cKeys [data-k="ac"]');const full=CALC.cur==='0'||CALC.fresh;ac.textContent=full?'AC':'C';ac.setAttribute('aria-label',full?'Borrar todo':'Borrar número')}
+function cCalc(a,b,op){const r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?(b===0?NaN:a/b):b;return +r.toPrecision(14)}
+function cSet(n){const v=cNum(n);if(v==='Error'){CALC.err=true;CALC.cur='0';CALC.acc=null;CALC.op=null;CALC.last=null}else CALC.cur=v}
 async function cKey(k){
-  if(/^[0-9]$/.test(k)){CALC.cur=CALC.fresh||CALC.cur==='0'?k:(CALC.cur.length<12?CALC.cur+k:CALC.cur);CALC.fresh=false;CALC.typed=(CALC.typed+k).slice(-8)}
-  else if(k==='.'){if(CALC.fresh){CALC.cur='0.';CALC.fresh=false}else if(!CALC.cur.includes('.'))CALC.cur+='.';CALC.typed=''}
-  else if(k==='ac'){CALC.cur='0';CALC.acc=null;CALC.op=null;CALC.fresh=true;CALC.typed=''}
-  else if(k==='neg'){CALC.cur=String(-Number(CALC.cur));CALC.typed=''}
-  else if(k==='pct'){CALC.cur=String(Number(CALC.cur)/100);CALC.typed=''}
-  else if('+-*/'.includes(k)){if(CALC.op&&!CALC.fresh&&CALC.acc!==null)CALC.cur=String(cCalc(CALC.acc,Number(CALC.cur),CALC.op));CALC.acc=Number(CALC.cur);CALC.op=k;CALC.fresh=true;CALC.typed=''}
+  if(CALC.err&&k!=='ac'&&!/^[0-9.]$/.test(k))return;
+  if(CALC.err){CALC.err=false;CALC.cur='0';CALC.fresh=true;$('cExp').textContent=''}
+  if(/^[0-9]$/.test(k)){if(CALC.fresh){CALC.cur=k;CALC.typed=k;if(CALC.op===null)$('cExp').textContent=''}else{const digits=CALC.cur.replace(/[-.]/g,'').length;if(digits<15){CALC.cur=CALC.cur==='0'?k:CALC.cur+k;CALC.typed=(CALC.typed+k).slice(-8)}}CALC.fresh=false}
+  else if(k==='.'){if(CALC.fresh){CALC.cur='0.';CALC.fresh=false;if(CALC.op===null)$('cExp').textContent=''}else if(!CALC.cur.includes('.')&&!/e/.test(CALC.cur))CALC.cur+='.';CALC.typed=''}
+  else if(k==='bk'){if(!CALC.fresh){CALC.cur=CALC.cur.length>1&&CALC.cur!=='-0'?CALC.cur.slice(0,-1):'0';if(CALC.cur==='-'||CALC.cur==='')CALC.cur='0';CALC.typed=CALC.typed.slice(0,-1)}}
+  else if(k==='ac'){if(!CALC.fresh&&CALC.cur!=='0'){CALC.cur='0';CALC.typed='';CALC.fresh=true}else{CALC.cur='0';CALC.acc=null;CALC.op=null;CALC.fresh=true;CALC.typed='';CALC.last=null;$('cExp').textContent=''}}
+  else if(k==='neg'){if(CALC.cur!=='0')CALC.cur=CALC.cur.startsWith('-')?CALC.cur.slice(1):'-'+CALC.cur;else if(CALC.fresh){CALC.cur='-0';CALC.fresh=false}CALC.typed=''}
+  else if(k==='pct'){const b=Number(CALC.cur);cSet(CALC.acc!==null&&(CALC.op==='+'||CALC.op==='-')?CALC.acc*b/100:b/100);CALC.fresh=false;CALC.typed=''}
+  else if('+-*/'.includes(k)){if(CALC.op&&!CALC.fresh&&CALC.acc!==null){cSet(cCalc(CALC.acc,Number(CALC.cur),CALC.op))}if(CALC.err){cShow();return}CALC.acc=Number(CALC.cur);CALC.op=k;CALC.fresh=true;CALC.typed='';CALC.last=null;$('cExp').textContent=cFmt(cNum(CALC.acc))+' '+OPS[k]}
   else if(k==='='){const code=CALC.op===null?CALC.typed:'';CALC.typed='';
     if(code.length>=4&&CALC.cur===code&&vault()){const r=await tryCode(code,true);if(r==='ok')return}
-    if(CALC.op!==null&&CALC.acc!==null){CALC.cur=String(cCalc(CALC.acc,Number(CALC.cur),CALC.op));CALC.acc=null;CALC.op=null}CALC.fresh=true}
+    let a,b,op;if(CALC.op!==null&&CALC.acc!==null){a=CALC.acc;op=CALC.op;b=CALC.fresh?CALC.acc:Number(CALC.cur);CALC.last={op,b}}else if(CALC.last){a=Number(CALC.cur);op=CALC.last.op;b=CALC.last.b}
+    if(op){cSet(cCalc(a,b,op));$('cExp').textContent=CALC.err?'':cFmt(cNum(a))+' '+OPS[op]+' '+cFmt(cNum(b))+' ='}
+    CALC.acc=null;CALC.op=null;CALC.fresh=true}
   cShow()}
+new MutationObserver(()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=$('calc').hidden?'#0a0a0c':'#0d5bd1'}).observe($('calc'),{attributes:true,attributeFilter:['hidden']});
 $('cKeys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cKey(b.dataset.k)});
 let cTap=0;$('cDisp').addEventListener('click',()=>{const n=Date.now();if(n-cTap<450&&!vault()&&booted){$('calc').hidden=true}cTap=n});
 function showCalc(){for(const d of document.querySelectorAll('dialog[open]'))d.close();$('viewer').hidden=true;cKey('ac');$('calc').hidden=false}
 $('bHide').onclick=async()=>{if(vault()){await lockNow()}else{showCalc();toast(t('decoyBack'))}};
-addEventListener('keydown',e=>{if(!$('calc').hidden){const m={Enter:'=',Escape:'ac','/':'/','*':'*','-':'-','+':'+',',':'.','.':'.'};const k=/^[0-9]$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();cKey(k)}}});
+addEventListener('keydown',e=>{if(!$('calc').hidden){const m={Enter:'=','=':'=',Escape:'ac',Delete:'ac',Backspace:'bk','%':'pct','/':'/','*':'*',x:'*',X:'*','-':'-','+':'+',',':'.','.':'.'};const k=/^[0-9]$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();cKey(k)}}});
 // bóveda: PIN que cifra los datos de este dispositivo
 async function deriveVK(pin,salt,iter){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u.dec(salt),iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function pinHash(pin,salt){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return b64u.enc(h)}
