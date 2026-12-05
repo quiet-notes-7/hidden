@@ -202,7 +202,7 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 <header>
   <button class="hb" id="bBack" type="button" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="sr" id="tBack"></span></button>
   <div class="mark" id="hMark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a9b8c9" stroke-width="1.8" stroke-linecap="round"><path d="M3 12s3.5-6 9-6c2 0 3.7.8 5 1.8M21 12s-3.5 6-9 6c-2 0-3.7-.8-5-1.8"/><path d="M4 20 20 4"/></svg></div>
-  <div class="ttl"><b id="hTitle">Hidden</b><span id="hSub"></span></div>
+  <div class="ttl"><b id="hTitle"></b><span id="hSub"></span></div>
   <button class="hb" id="bSearch" type="button" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button class="hb" id="bPeople" type="button" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg><span class="badge" id="reqBadge" hidden></span></button>
   <button class="hb" id="bHide" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20 20 4"/></svg><span class="sr" id="tHideL"></span></button>
@@ -316,16 +316,16 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 {
 const T={
 es:{homeH:'Habla en privado, solo con quien tú elijas',homeP:'Crea un chat, comparte el enlace y acepta a cada persona antes de que pueda leer o escribir. Sin cuentas, sin fotos de perfil, desde cualquier país.',
-create:'Crear chat oculto',homeS:'Cifrado de extremo a extremo: ni el servidor puede leer los mensajes.',
+create:'Crear chat',homeS:'Cifrado de extremo a extremo: ni el servidor puede leer los mensajes.',
 feats:['Aprobación de cada persona','Responder','Reacciones','Editar y borrar','Fijar mensaje','Fotos','Fotos de una sola vez','Notas de voz','Escribiendo…','Visto ✓✓','En línea','Mensajes temporales','Buscar','PIN','Pantalla señuelo','Modo fantasma'],
-joinH:'Te invitaron a un chat oculto',joinP:'Elige un nombre (puede ser anónimo) y pide entrar. Quien creó el chat debe aceptarte antes de que puedas leer o escribir.',joinL:'Tu nombre en este chat',rand:'Otro al azar',join:'Pedir entrar',
+joinH:'Te invitaron a un chat',joinP:'Elige un nombre (puede ser anónimo) y pide entrar. Quien creó el chat debe aceptarte antes de que puedas leer o escribir.',joinL:'Tu nombre en este chat',rand:'Otro al azar',join:'Pedir entrar',
 waitH:'Esperando que te acepten',waitP:'Tu solicitud llegó. En cuanto quien creó el chat te acepte, se abrirá la conversación aquí mismo. Puedes dejar esta página abierta.',resend:'Enviar la solicitud otra vez',
 deniedH:'No te aceptaron',deniedP:'Quien creó este chat no aceptó tu solicitud.',removedH:'Ya no estás en este chat',removedP:'Quien creó el chat te quitó de la conversación.',home:'Ir al inicio',
 nameH:'Tu nombre',nameL:'Cómo te verán los demás',ok:'Guardar',cancel:'Cancelar',
 shareH:'Invitar a alguien',shareP:'Envía el enlace por WhatsApp, Telegram, Messenger o donde quieras. Quien lo abra quedará en espera hasta que tú lo aceptes.',linkL:'Enlace del chat',copy:'Copiar enlace',more:'Más opciones',close:'Cerrar',shareS:'Tener el enlace no basta para entrar: tú decides quién pasa.',
 peopleH:'Personas',reqH:'Quieren entrar',memH:'En el chat',accept:'Aceptar',deny:'Rechazar',remove:'Quitar',lock:'Cerrar invitaciones (rechazar nuevas solicitudes)',creator:'Creador',youTag:'tú',
 menuH:'Opciones',invRow:'Invitar personas',invite:'Invitar',renRow:'Tu nombre',rename:'Cambiar',ttl:'Mensajes temporales',ttlOpts:[['0','Desactivados'],['3600000','1 hora'],['86400000','24 horas'],['604800000','7 días']],notif:'Avisos en este dispositivo',sound:'Sonido',lang:'Idioma',clear:'Vaciar chat en este dispositivo',clearB:'Vaciar',
-menuS:'Hidden guarda el historial solo en tus dispositivos. El servidor guarda los mensajes cifrados hasta 12 horas, y las fotos y notas de voz hasta 3 horas.',
+menuS:'El historial se guarda solo en tus dispositivos. El servidor guarda los mensajes cifrados hasta 12 horas, y las fotos y notas de voz hasta 3 horas.',
 msg:'Mensaje',ph:'escribe…',send:'Enviar mensaje',mic:'Grabar nota de voz',photo:'Enviar foto',recX:'Descartar nota de voz',recOk:'Enviar nota de voz',recOn:'Grabando…',viewX:'Cerrar foto',viewOpt:'Opciones de la foto',photoH:'Enviar foto',capL:'Texto (opcional)',once:'Ver una sola vez',onceS:'La otra persona podrá abrirla una sola vez. Después desaparece de su chat. No evita capturas de pantalla.',onceMsg:'Foto de una sola vez',onceTap:'Toca para ver',onceOpened:'Abierta',onceSent:'Enviada',onceNote:'Foto de una sola vez: al cerrarla ya no podrás verla de nuevo.',sendB:'Enviar',holdTip:'Mantén pulsado un mensaje para ver sus opciones',
 search:'Buscar',q:'Buscar en el chat',qClose:'Cerrar',
 reply:'Responder',copyT:'Copiar texto',pin:'Fijar',unpin:'Quitar fijado',edit:'Editar',delAll:'Eliminar para todos',delMe:'Eliminar para mí',editH:'Editar mensaje',editL:'Mensaje',
@@ -339,16 +339,16 @@ askRemove:'¿Quitar a esta persona?',askRemoveP:'Ya no podrá leer los mensajes 
 newMsg:'Nuevo mensaje',tabTitle:'Calculadora',pin3:'PIN de pánico (opcional)',pin3S:'Si alguien te obliga a abrirla, escribe este PIN: se borra todo en silencio.',camo:'Abrir como calculadora (escribe tu PIN y = para entrar)',wipe:'Borrar todo tras 10 intentos fallidos',pinSame:'El PIN de pánico debe ser distinto',pinOffAsk:'Escribe tu PIN para desactivar la protección',pinOnCamo:'Listo. Desde ahora se abre como calculadora: escribe tu PIN y luego =',secOn:'Protección activada: tus mensajes en este dispositivo quedan cifrados con tu PIN.',wipeLeft:' intentos antes de borrar todo',decoyBack:'Toca dos veces la pantalla de la calculadora para volver.',hideL:'Ocultar pantalla ahora',pinRow:'PIN, cifrado y camuflaje',blur:'Desenfocar mensajes (toca para ver)',curt:'Tapar la pantalla al salir de la app',ghost:'Modo fantasma (no mostrar en línea, visto ni escribiendo)',lockH:'Bloqueado',lockP:'Escribe tu PIN para entrar.',pinL:'PIN',unlock:'Entrar',forgot:'Olvidé mi PIN',pinH:'Crear PIN',pinP:'De 4 a 8 números. Cifra tus chats en este dispositivo y se pide al abrir y al volver a la app. Si lo olvidas, no se puede recuperar.',pin1:'PIN nuevo',pin2:'Repite el PIN',pinBad:'PIN incorrecto',pinWait:'Demasiados intentos. Espera 30 segundos.',pinShort:'Usa de 4 a 8 números',pinMismatch:'Los PIN no coinciden',pinOn:'PIN activado',pinOff:'PIN desactivado',askForgot:'¿Borrar todo en este dispositivo?',askForgotP:'Se borran tus chats y mensajes de este dispositivo y el PIN. Las demás personas conservan los suyos.',decoyTip:'Para volver, toca dos veces el título.',decoyT:'Notas',decoyDone:'Listo',decoyPh:'Nota nueva',hiddenMembers:' personas en este chat',back:'Mis chats',listH:'Mis chats',newChat:'Nuevo chat',arch:'Archivados',archRow:'Archivar este chat (se guarda, no se borra)',archB:'Archivar',unarch:'Desarchivar',aliasRow:'Nombre del chat',aliasB:'Cambiar',aliasH:'Nombre del chat',aliasP:'Solo se ve en este dispositivo. Por ejemplo: Ana, Trabajo, Familia.',aliasL:'Nombre del chat',newChatT:'Chat nuevo',stPending:'Esperando que te acepten',stDenied:'No te aceptaron',stRemoved:'Ya no estás en este chat',wantIn:' quiere entrar',wantInN:' quieren entrar',archived:'Chat archivado',newMsg1:' mensaje nuevo',newMsgsN:' mensajes nuevos',unarchived:'Chat desarchivado',from:'de ',lockedOn:'Invitaciones cerradas',
 animals:['Colibrí','Jaguar','Cóndor','Delfín','Lince','Búho','Tucán','Zorro','Halcón','Manatí','Puma','Gacela'],adj:['azul','sereno','veloz','alegre','curioso','valiente','tranquilo','brillante']},
 en:{homeH:'Talk privately, only with the people you choose',homeP:'Create a chat, share the link and approve each person before they can read or write. No accounts, no profile photos, from any country.',
-create:'Create a hidden chat',homeS:'End-to-end encrypted: not even the server can read the messages.',
+create:'Create a chat',homeS:'End-to-end encrypted: not even the server can read the messages.',
 feats:['Approve each person','Reply','Reactions','Edit and delete','Pin a message','Photos','View-once photos','Voice notes','Typing…','Seen ✓✓','Online','Disappearing messages','Search','PIN','Decoy screen','Ghost mode'],
-joinH:'You were invited to a hidden chat',joinP:'Pick a name (it can be anonymous) and ask to join. The chat creator must accept you before you can read or write.',joinL:'Your name in this chat',rand:'Another random one',join:'Ask to join',
+joinH:'You were invited to a chat',joinP:'Pick a name (it can be anonymous) and ask to join. The chat creator must accept you before you can read or write.',joinL:'Your name in this chat',rand:'Another random one',join:'Ask to join',
 waitH:'Waiting to be accepted',waitP:'Your request arrived. As soon as the chat creator accepts you, the conversation will open right here. You can keep this page open.',resend:'Send the request again',
 deniedH:'You were not accepted',deniedP:'The creator of this chat did not accept your request.',removedH:'You are no longer in this chat',removedP:'The chat creator removed you from the conversation.',home:'Go to start',
 nameH:'Your name',nameL:'How others will see you',ok:'Save',cancel:'Cancel',
 shareH:'Invite someone',shareP:'Send the link by WhatsApp, Telegram, Messenger or anywhere. Whoever opens it will wait until you accept them.',linkL:'Chat link',copy:'Copy link',more:'More options',close:'Close',shareS:'Having the link is not enough to get in: you decide who joins.',
 peopleH:'People',reqH:'Want to join',memH:'In the chat',accept:'Accept',deny:'Decline',remove:'Remove',lock:'Close invitations (decline new requests)',creator:'Creator',youTag:'you',
 menuH:'Options',invRow:'Invite people',invite:'Invite',renRow:'Your name',rename:'Change',ttl:'Disappearing messages',ttlOpts:[['0','Off'],['3600000','1 hour'],['86400000','24 hours'],['604800000','7 days']],notif:'Alerts on this device',sound:'Sound',lang:'Language',clear:'Clear chat on this device',clearB:'Clear',
-menuS:'Hidden keeps the history only on your devices. The server keeps encrypted messages for up to 12 hours, and photos and voice notes for up to 3 hours.',
+menuS:'The history is kept only on your devices. The server keeps encrypted messages for up to 12 hours, and photos and voice notes for up to 3 hours.',
 msg:'Message',ph:'type…',send:'Send message',mic:'Record a voice note',photo:'Send a photo',recX:'Discard voice note',recOk:'Send voice note',recOn:'Recording…',viewX:'Close photo',viewOpt:'Photo options',photoH:'Send photo',capL:'Caption (optional)',once:'View once',onceS:'The other person can open it only once. Then it disappears from their chat. It does not prevent screenshots.',onceMsg:'View-once photo',onceTap:'Tap to view',onceOpened:'Opened',onceSent:'Sent',onceNote:'View-once photo: after closing it you cannot see it again.',sendB:'Send',holdTip:'Press and hold a message to see its options',
 search:'Search',q:'Search the chat',qClose:'Close',
 reply:'Reply',copyT:'Copy text',pin:'Pin',unpin:'Unpin',edit:'Edit',delAll:'Delete for everyone',delMe:'Delete for me',editH:'Edit message',editL:'Message',
@@ -374,7 +374,8 @@ const store={get(k,d){if(VK&&!PLAIN.has(k)){if(!MEM.has(k))return d;try{return J
  del(k){MEM.delete(k);dirty.delete(k);try{localStorage.removeItem(k)}catch(e){}}};
 async function flush(){if(flushing)await flushing;flushing=(async()=>{const ks=[...dirty];dirty.clear();for(const k of ks){if(!VK||!MEM.has(k))continue;try{localStorage.setItem(k,'E1.'+await seal(VK,{v:MEM.get(k)}))}catch(e){}}})();await flushing;flushing=null}
 const vault=()=>{try{const v=JSON.parse(localStorage.getItem('oc.vault')||'null');return v&&v.salt?v:null}catch(e){return null}};
-let lang=store.get('oc.lang',(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+const navLang=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
+let lang=store.get('oc.lang',null)||(location.hash.length>40&&!localStorage.getItem('oc.vault')?navLang:'es');
 const t=k=>T[lang][k];
 const b64u={enc:b=>{const a=new Uint8Array(b);let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  dec:s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
@@ -629,7 +630,7 @@ function markSeen(){if(document.hidden||!atBottom||!S||S.status!=='member')retur
 
 function header(){
   const sub=$('hSub');sub.className='';$('reqBadge').hidden=!(isAdmin()&&S.reqs.length);$('reqBadge').textContent=isAdmin()?S.reqs.length:'';
-  if(!R||!S||S.status!=='member'){$('hTitle').textContent='Hidden';sub.textContent=R&&status!=='on'?t(status):'';return}
+  if(!R||!S||S.status!=='member'){$('hTitle').textContent='';sub.textContent=R&&status!=='on'?t(status):'';return}
   $('hTitle').textContent=chatTitle(R.id,S);
   if(status!=='on'){sub.textContent=t(status);return}
   const now=Date.now(),ty=Object.entries(typers).filter(([k,v])=>v.until>now&&k!==me);
@@ -717,7 +718,7 @@ async function enter(){
   applyLang();connect();
 }
 
-$('bCreate').onclick=async()=>{
+$('bCreate').onclick=async()=>{if(!store.get('oc.lang',null))store.set('oc.lang',lang);
   const id=b64u.enc(rnd(12)),lk=b64u.enc(rnd(32)),ck=b64u.enc(rnd(32)),kp=await newPair();
   const name=randName();
   const s={role:'admin',status:'member',name,priv:kp.priv,pub:kp.pub,keys:{1:ck},v:1,admin:me,title:'',members:[{id:me,n:name,pub:kp.pub}],reqs:[],denied:[],removed:[],locked:false,ttl:0,pin:null,inTs:Date.now()};
@@ -725,7 +726,7 @@ $('bCreate').onclick=async()=>{
   setTimeout(()=>openName(true),400);
 };
 $('bJoinRand').onclick=()=>{$('joinName').value=randName()};
-$('fJoin').addEventListener('submit',async e=>{e.preventDefault();const n=$('joinName').value.trim().replace(/\s+/g,' ').slice(0,24);if(!n)return;
+$('fJoin').addEventListener('submit',async e=>{e.preventDefault();if(!store.get('oc.lang',null))store.set('oc.lang',lang);const n=$('joinName').value.trim().replace(/\s+/g,' ').slice(0,24);if(!n)return;
   $('bJoin').disabled=true;
   try{if(!S.priv){const kp=await newPair();S.priv=kp.priv;S.pub=kp.pub}
     S.name=n;S.status='pending';saveS();await sendLobby({type:'req',from:me,n,pub:S.pub});show('sWait')}
