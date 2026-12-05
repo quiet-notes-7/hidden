@@ -15,175 +15,202 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Calculadora</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: silencioso y reservado; nada llama la atención, nada delata a nadie.
-IDEA: una habitación a oscuras: solo se ve lo que tú decides iluminar.
-PICTURE: la conversación misma sobre negro grafito; en la portada, un ojo cerrado.
-COLOUR and TYPE: negro de consola #000, texto gris #d4d4d4, verde #7ee787 para mi línea de comando, rojo tenue solo para alertas; JetBrains Mono.
-LAYOUT: barra fija, mensajes al centro (máx. 780px), caja de escribir abajo; diálogos en una columna.
+Blackout · diseño "negro suave, cálido y silencioso"
+Nada delata: sin marca visible, colores sobrios, un solo acento violeta.
+Letra del propio sistema (sin cargar fuentes de terceros).
 */
 :root{color-scheme:dark;
---bg:#000;--paper:#0f0f10;--ink:#d4d4d4;--mute:#7a7a83;--top:#0a0a0c;--top2:#1c1c21;--mine:#1e2733;--theirs:#17171b;
---acc:#e5484d;--mint:#a9b8c9;--line:#262626;--prompt:#7ee787;--dot:rgba(255,255,255,.022);--blue:#7aa7ff;--btn:#e4e4e7;--btnInk:#0a0a0c}
-
+--bg:#0B0B0F;--paper:#15151B;--surf:#1C1C24;--ink:#ECECF1;--mute:#8A8A99;--top:#0F0F14;--top2:#1C1C24;--mine:#2D2858;--theirs:#1C1C24;
+--acc:#FF5C6C;--mint:#A89BFF;--line:#262630;--prompt:#A89BFF;--dot:transparent;--blue:#8FB3FF;--btn:#6E5CF0;--btnInk:#fff;--r:18px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
 button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--prompt);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
-header{background:var(--top);border-bottom:1px solid var(--line);color:var(--ink);padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;flex:none;z-index:5}
-.mark{width:40px;height:40px;flex:none;border-radius:12px;background:var(--top2);display:grid;place-items:center}
-.ttl{flex:1;line-height:1.25}
-.ttl b{display:block;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttl span{font-size:13px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+header{background:rgba(15,15,20,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);color:var(--ink);padding:calc(6px + env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));display:flex;align-items:center;gap:6px;flex:none;z-index:5;min-height:56px}
+.mark{width:36px;height:36px;flex:none;border-radius:11px;background:var(--surf);display:grid;place-items:center}
+.ttl{flex:1;line-height:1.2;padding-left:4px}
+.ttl b{display:block;font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.ttl span{font-size:12.5px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl span.typ{color:var(--mint)}
-.hb{position:relative;min-width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);display:inline-grid;place-items:center;padding:0 8px;font-size:14px;font-weight:700}
-.hb:hover{background:var(--top2)}
-.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
-.pinbar{flex:none;display:flex;align-items:center;gap:10px;background:var(--paper);border-bottom:1px solid var(--line);padding:6px max(12px,4vw);font-size:14px}
-.pinbar button.go{flex:1;text-align:left;border:0;background:none;padding:6px 0;min-height:40px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.pinbar b{color:var(--acc);margin-right:6px}
-.searchbar{flex:none;display:flex;flex-direction:column;gap:8px;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(12px,4vw)}
-.searchbar .sr1{display:flex;gap:8px}.searchbar select{flex:1;min-width:0;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 10px;font:inherit;font-size:16px}
-.searchbar .sr2{display:flex;gap:8px;align-items:center}.searchbar .sr2 span{flex:1;min-width:0;font-size:13px;color:var(--mute)}.searchbar .sr2 .btn{width:auto;min-height:44px;padding:0 12px;font-size:14px}
-.searchbar input{flex:1;min-width:0;height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 12px;font-size:16px}
+.hb{position:relative;min-width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);display:inline-grid;place-items:center;padding:0 8px;font-size:14px;font-weight:600;transition:background-color .15s}
+.hb:hover{background:var(--surf)}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.pinbar{flex:none;display:flex;align-items:center;gap:10px;background:var(--paper);border-bottom:1px solid var(--line);padding:4px max(12px,4vw);font-size:14px;color:var(--mute)}
+.pinbar button.go{flex:1;text-align:left;border:0;background:none;padding:6px 0;min-height:44px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.pinbar b{color:var(--mint);margin-right:6px;font-weight:600}
+.searchbar{flex:none;display:flex;flex-direction:column;gap:8px;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(12px,4vw)}
+.searchbar .sr1{display:flex;gap:8px}.searchbar select{flex:1;min-width:0;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 10px;font-size:16px}
+.searchbar .sr2{display:flex;gap:8px;align-items:center}.searchbar .sr2 span{flex:1;min-width:0;font-size:13px;color:var(--mute)}.searchbar .sr2 .btn{width:auto;min-height:44px;padding:0 14px;font-size:14px}
+.searchbar input{flex:1;min-width:0;height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 14px;font-size:16px}
 main{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
-.wall{flex:1;overflow-y:auto;overscroll-behavior:contain;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:18px 18px;padding:14px max(10px,4vw) 10px}
-.list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:4px}
-.day,.sys{align-self:stretch;font-size:12.5px;color:var(--mute);background:none;padding:2px 10px;margin:8px 0 2px;text-align:left}
-.day::before{content:'-- '}.day::after{content:' --'}.sys::before{content:'# '}
-.note{align-self:stretch;text-align:left;font-size:12.5px;color:var(--mute);background:none;border:1px dashed var(--line);border-radius:4px;padding:8px 10px;margin-bottom:6px}
-.msg{position:relative;max-width:100%;padding:3px 8px 3px 10px;border-radius:4px;background:transparent;border-left:2px solid transparent;align-self:stretch;font-size:15px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.msg.me{border-left-color:rgba(126,231,135,.45)}
-.msg:hover,.msg:focus-visible{background:#0d0d0e}
-.pr{color:var(--mute);white-space:nowrap}.pr .sym{color:var(--mute);margin-right:.5ch}.msg.me .pr .who,.msg.me .pr .sym{color:var(--prompt)}
-.msg.hl{box-shadow:0 0 0 3px var(--acc)}
+.wall{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px max(10px,3vw) 12px;background:radial-gradient(120% 60% at 50% 0%,rgba(110,92,240,.07),transparent 60%)}
+.list{max-width:760px;margin:0 auto;display:flex;flex-direction:column}
+.day{align-self:center;font-size:12px;font-weight:600;color:var(--mute);background:var(--surf);border-radius:999px;padding:4px 12px;margin:14px 0 8px}
+.sys{align-self:center;max-width:88%;text-align:center;font-size:12.5px;color:var(--mute);background:rgba(28,28,36,.6);border-radius:12px;padding:4px 12px;margin:6px 0}
+.note{align-self:center;max-width:340px;text-align:center;font-size:12px;color:var(--mute);background:rgba(28,28,36,.6);border-radius:12px;padding:6px 12px;margin:4px 0 8px;line-height:1.4}
+.note::before{content:"🔒 "}
+.msg{position:relative;max-width:min(80%,520px);padding:7px 11px 6px;border-radius:var(--r);background:var(--theirs);align-self:flex-start;font-size:16px;line-height:1.38;overflow-wrap:anywhere;white-space:pre-wrap;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin-top:8px;transition:filter .15s}
+.msg.me{align-self:flex-end;background:var(--mine)}
+.msg.cont{margin-top:2px}
+.msg:not(.cont):not(.me){border-top-left-radius:6px}
+.msg.me:not(.cont){border-top-right-radius:6px}
+.msg:hover{filter:brightness(1.12)}
+.msg:focus-visible{outline:2px solid var(--prompt);outline-offset:2px}
+.msg .who{display:block;font-size:13px;font-weight:650;margin-bottom:1px}
+.msg.hl{box-shadow:0 0 0 2px var(--mint)}
 .msg.gone{font-style:italic;color:var(--mute)}
-.who{display:inline;font-weight:700}
-.meta{float:right;margin:3px 0 0 10px;font-size:11.5px;color:var(--mute);white-space:nowrap;display:inline-flex;gap:3px;align-items:center}
-.tick{color:var(--mute)}.tick.seen{color:var(--blue)}
-.msg.fail .meta{color:var(--acc)}
-.quote{display:block;border-left:2px solid var(--mint);background:rgba(127,127,127,.08);border-radius:2px;padding:4px 8px;margin:2px 0 5px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.quote b{display:block;font-size:12.5px}
+.meta{float:right;margin:7px 0 -3px 10px;font-size:11px;color:rgba(236,236,241,.55);white-space:nowrap;display:inline-flex;gap:4px;align-items:center;line-height:1;position:relative;top:1px}
+.tick{color:rgba(236,236,241,.55)}.tick.seen{color:var(--blue)}
+.msg.fail{background:#3a1e25}.msg.fail .meta{color:var(--acc)}
+.quote{display:block;border-left:3px solid var(--mint);background:rgba(0,0,0,.22);border-radius:8px;padding:5px 9px;margin:2px 0 6px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.quote b{display:block;font-size:12.5px;font-weight:650}
 .msg a{color:var(--blue);-webkit-user-select:text;user-select:text}
-.media{display:block;margin:2px -4px 4px;border-radius:10px;overflow:hidden;background:rgba(127,127,127,.15);min-height:60px;max-width:300px}
+.media{display:block;margin:-3px -7px 4px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);min-height:60px;max-width:300px}
 .media img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
 .media .ph{display:grid;place-items:center;height:140px;font-size:13px;color:var(--mute);padding:10px;text-align:center}
 audio{display:block;width:250px;max-width:100%;height:40px;margin:2px 0}
-.rxs{position:static;display:inline-flex;margin-left:1ch;vertical-align:1px;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1px 6px;font-size:13px;line-height:20px;white-space:nowrap}
-.new{animation:pop .16s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.new{animation:none}}
+.rxs{position:absolute;bottom:-14px;right:8px;display:inline-flex;gap:2px;background:var(--surf);border:2px solid var(--bg);border-radius:12px;padding:0 6px;font-size:13px;line-height:20px;white-space:nowrap}
+.msg.rx{margin-bottom:14px}
+.msg.me .rxs{right:auto;left:8px}
+.new{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.new{animation:none}.msg{transition:none}}
 .empty{text-align:center;color:var(--mute);margin:10vh auto 0;max-width:340px}
-.fab{position:absolute;right:max(14px,4vw);bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.fab{position:absolute;right:max(14px,4vw);bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .fab .badge{top:-6px;right:-4px}
-.typing{max-width:780px;margin:0 auto;font-size:13px;color:var(--mute);min-height:0}
-.composer{flex:none;background:var(--paper);border-top:1px solid var(--line);padding:8px max(10px,4vw) calc(8px + env(safe-area-inset-bottom))}
-.composer .in{max-width:780px;margin:0 auto}
+.typing{max-width:760px;margin:0 auto;font-size:13px;color:var(--mute);min-height:0}
+.composer{flex:none;background:rgba(15,15,20,.94);border-top:1px solid var(--line);padding:8px max(8px,3vw) calc(8px + env(safe-area-inset-bottom))}
+.composer .in{max-width:760px;margin:0 auto}
 .replybox{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .replybox .quote{flex:1;margin:0}
-.row1{display:flex;gap:6px;align-items:flex-end}
-.ib{width:44px;height:44px;flex:none;border-radius:10px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center}
-.ib:hover{background:var(--top2)}
-.mic{border:1px solid var(--line);color:var(--ink)}
-.send:disabled{opacity:.3;cursor:default}
-@media(max-width:600px){#bEmoji{display:none}}
-textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;caret-color:var(--prompt);font-size:16px;line-height:1.35;max-height:140px;min-height:44px}
-.send{width:48px;height:48px;flex:none;border-radius:10px;border:0;background:var(--btn);color:var(--btnInk);display:grid;place-items:center}
-.rec{flex:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:22px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row1{display:flex;gap:4px;align-items:flex-end}
+.ib{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;transition:background-color .15s,color .15s}
+.ib:hover{background:var(--surf);color:var(--ink)}
+.ib.plus[aria-expanded=true]{color:var(--ink);background:var(--surf)}
+.mic{color:var(--ink)}
+.tbox{flex:1;display:flex;align-items:flex-end;background:var(--surf);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 4px 0 0}
+.tbox:focus-within{border-color:#3a3550}
+.tbox .ib{width:40px;height:42px}
+textarea{flex:1;resize:none;border:0;background:transparent;border-radius:22px;padding:10px 6px 10px 14px;caret-color:var(--mint);font-size:16px;line-height:1.35;max-height:140px;min-height:42px;outline:none}
+.tbox textarea:focus-visible{outline:none}
+.send{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--btn);color:var(--btnInk);display:grid;place-items:center;transition:transform .12s}
+.send:active{transform:scale(.92)}
+.send:disabled{opacity:.35;cursor:default}
+.rec{flex:1;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;background:var(--surf);border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .recdot{width:10px;height:10px;border-radius:50%;background:var(--acc)}
-.emojis{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));max-height:200px;overflow-y:auto;margin-bottom:8px;border:1px solid var(--line);border-radius:14px;padding:4px}
-.emojis button{height:44px;border:0;background:none;font-size:24px;border-radius:10px}
-.emojis button:hover{background:var(--bg)}
-.screen{flex:1;display:grid;place-items:center;padding:24px max(16px,5vw);overflow-y:auto;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:18px 18px}
-.card{width:100%;max-width:450px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 22px}
-.card h1{font-size:clamp(28px,6vw,38px);line-height:1.08;margin:14px 0 10px;text-wrap:balance}
-.card h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+.emojis{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));max-height:200px;overflow-y:auto;margin-bottom:8px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px}
+.emojis button{height:44px;border:0;background:none;font-size:24px;border-radius:12px}
+.emojis button:hover{background:var(--surf)}
+.plusmenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:10px 6px}
+.plusmenu button,.plusmenu label{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:72px;border:0;background:none;border-radius:14px;font-size:12px;color:var(--mute);padding:6px 2px;cursor:pointer;text-align:center;font-weight:500;margin:0}
+.plusmenu button:hover,.plusmenu label:hover{background:var(--surf);color:var(--ink)}
+.plusmenu i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surf);color:var(--ink);font-style:normal;font-size:20px}
+.plusmenu [aria-pressed=true] i{background:var(--btn);color:#fff}
+.screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px max(16px,5vw);overflow-y:auto}
+.card{width:100%;max-width:440px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+.card h1{font-size:clamp(26px,6vw,32px);line-height:1.12;margin:16px 0 8px;text-wrap:balance;letter-spacing:-.02em;font-weight:700}
+.card h2{font-size:22px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em;font-weight:700}
 .card p{color:var(--mute);margin:0 0 16px}
-.pic{height:140px;border-radius:16px;background:var(--top);position:relative;overflow:hidden}
+.pic{height:120px;border-radius:18px;background:var(--surf);position:relative;overflow:hidden}
 .pic svg{position:absolute;inset:0;width:100%;height:100%}
 .feats{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
-.feats li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
-label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.feats li{font-size:12.5px;background:var(--surf);border-radius:999px;padding:4px 10px;color:var(--mute)}
+details.more{margin:0 0 16px}details.more summary{cursor:pointer;color:var(--mint);font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}details.more summary::-webkit-details-marker{display:none}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .field{width:100%;height:50px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:0 14px;font-size:16px}
 .rowb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .rowb>*{flex:1 1 140px}
-.btn{width:100%;min-height:50px;border-radius:14px;border:0;background:var(--btn);color:var(--btnInk);font-weight:700;padding:0 18px;font-size:16px;display:grid;place-items:center;text-decoration:none;text-align:center}
-.btn.alt{background:transparent!important;color:var(--ink);border:1px solid var(--line)}
-.btn.acc{background:var(--top2)!important;color:var(--ink);border:1px solid var(--line)}
-.btn.danger{background:transparent!important;color:var(--acc);border:1px solid var(--acc)}
+.btn{width:100%;min-height:50px;border-radius:14px;border:0;background:var(--btn);color:var(--btnInk);font-weight:650;padding:0 18px;font-size:16px;display:grid;place-items:center;text-decoration:none;text-align:center;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--surf)!important;color:var(--ink);border:0}
+.btn.acc{background:var(--surf)!important;color:var(--ink);border:0}
+.btn.danger{background:transparent!important;color:var(--acc);border:1px solid rgba(255,92,108,.5)}
 .small{font-size:13px;color:var(--mute);margin-top:12px}
 .link{display:flex;gap:8px;margin:6px 0 4px}
-.link input{flex:1;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:14px}
-dialog{border:0;border-radius:22px;padding:0;background:var(--paper);color:var(--ink);width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(5,10,14,.6)}
-dialog .card{border:0;box-shadow:none}
+.link input{flex:1;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:14px;color:var(--mute);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+dialog{border:0;border-radius:24px;padding:0;background:var(--paper);color:var(--ink);width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 32px);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,5,10,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog .card{border:0;box-shadow:none;background:transparent}
+dialog[open]{animation:dlg .18s ease-out}@keyframes dlg{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.btn,.send{transition:none}}
 .sheet{padding:10px}
 .rxrow{display:flex;justify-content:space-between;gap:4px;padding:6px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .rxrow button{width:48px;height:48px;border:0;background:none;font-size:26px;border-radius:50%}
-.rxrow button[aria-pressed=true]{background:var(--bg)}
-.act{display:flex;width:100%;align-items:center;gap:12px;min-height:48px;border:0;background:none;border-radius:12px;padding:0 14px;text-align:left;font-size:16px}
-.act:hover{background:var(--bg)}
+.rxrow button[aria-pressed=true]{background:var(--surf)}
+.act{display:flex;width:100%;align-items:center;gap:12px;min-height:50px;border:0;background:none;border-radius:14px;padding:0 14px;text-align:left;font-size:16px}
+.act:hover{background:var(--surf)}
 .act.red{color:var(--acc)}
 .prev{font-size:14px;color:var(--mute);padding:4px 14px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .people{list-style:none;margin:0 0 12px;padding:0}
 .people li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .people li span{flex:1}
 .people small{color:var(--mute);display:block}
-.people button{min-height:44px;border-radius:12px;padding:0 12px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
-.people button.ok{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.people button{min-height:44px;border-radius:12px;padding:0 12px;border:0;background:var(--surf);font-weight:600;font-size:14px}
+.people button.ok{background:var(--btn);color:var(--btnInk)}
 .people button.no{color:var(--acc)}
-.init{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--ink);background:var(--top2)!important;flex:none!important;font-size:15px}
-.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.set select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
-.sw{width:52px;height:32px;border-radius:16px;border:0;background:var(--line);position:relative;flex:none}
-.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
-.sw[aria-checked=true]{background:#5b6b80}.sw[aria-checked=true]::after{transform:translateX(20px)}
-@media (prefers-reduced-motion:reduce){.sw::after{transition:none}}
-.viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;z-index:20;padding:20px}
-.viewer img{max-width:100%;max-height:100%;border-radius:8px}
+.init{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:var(--ink);background:var(--surf)!important;flex:none!important;font-size:15px}
+.sec{margin:18px 0 2px;font-size:12px;font-weight:650;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;min-height:52px;border-bottom:1px solid var(--line);font-size:15px}
+.set>span,.set>label{flex:1}
+.set select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 10px;max-width:58%}
+.set .btn{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}
+.sw{width:52px;height:32px;border-radius:16px;border:0;background:#33333d;position:relative;flex:none;transition:background-color .15s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw[aria-checked=true]{background:var(--btn)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+@media (prefers-reduced-motion:reduce){.sw::after,.sw{transition:none}}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);display:grid;place-items:center;z-index:20;padding:20px}
+.viewer img{max-width:100%;max-height:100%;border-radius:10px}
 .viewer .vb{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:8px}.viewer .vb button{color:#fff;background:rgba(255,255,255,.14)}
 .viewer .vnote{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-size:14px;opacity:.85;padding:0 16px}
-.once{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px 6px 6px;margin:2px -4px 4px;border-radius:12px;background:rgba(127,127,127,.14);font-weight:700;font-size:14.5px}
-.once i{width:34px;height:34px;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.once{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px 4px 4px;margin:0 -4px 2px;border-radius:14px;background:rgba(0,0,0,.2);font-weight:600;font-size:14.5px}
+.once i{width:32px;height:32px;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
 .once.done{font-weight:500;color:var(--mute)}
 .once.go{cursor:pointer}
 .pw{cursor:pointer}.pw:focus-visible{outline:2px solid var(--prompt);outline-offset:2px}
-.badge.dot{min-width:10px;width:10px;height:10px;padding:0;top:8px;right:8px;background:var(--prompt)}
-.set.upd span{color:var(--prompt);font-weight:700}
-.ver{opacity:.6;text-align:center;-webkit-user-select:none;user-select:none;cursor:default;padding:6px 0}
-.stats{list-style:none;margin:8px 0;padding:0}.stats li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.stats b{font-variant-numeric:tabular-nums}.stats li.h{border:0;padding-top:16px;font-weight:700;color:var(--mute)}
+.badge.dot{min-width:10px;width:10px;height:10px;padding:0;top:8px;right:8px;background:var(--mint)}
+.set.upd{background:rgba(110,92,240,.12);border-radius:14px;padding:8px 12px;border:0;margin-bottom:6px}
+.set.upd span{color:var(--mint);font-weight:650}
+.ver{opacity:.55;text-align:center;-webkit-user-select:none;user-select:none;cursor:default;padding:8px 0;font-size:12px}
+.stats{list-style:none;margin:8px 0;padding:0}.stats li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.stats b{font-variant-numeric:tabular-nums}.stats li.h{border:0;padding-top:16px;font-weight:650;color:var(--mute)}
 .oncev{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;color:var(--ink);max-height:50vh;overflow:auto;-webkit-user-select:none;user-select:none}
-.ib.oncet span[aria-hidden]{width:24px;height:24px;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-size:12px;font-weight:800}
-.ib.oncet[aria-pressed=true]{color:var(--prompt)}
-.ib.oncet[aria-pressed=true] span[aria-hidden]{border-style:solid;background:var(--prompt);color:#000}
 .pprev{display:block;width:100%;height:auto;max-height:46dvh;object-fit:contain;border-radius:14px;background:var(--bg);margin-bottom:12px}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--btn);color:var(--btnInk);border-radius:12px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%;text-align:center}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#ECECF1;color:#0B0B0F;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .toast.show{opacity:1}
-.home{width:100%;max-width:560px;display:flex;flex-direction:column;gap:16px;align-self:start}
-.lhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-.lhead h2{margin:0}
+.home{width:100%;max-width:640px;display:flex;flex-direction:column;gap:16px;align-self:center;flex:1}
+#sHome{justify-content:flex-start;padding-top:8px}
+#sHome .home>.card#listCard{background:transparent;border:0;padding:0;border-radius:0}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 4px 8px}
+.lhead h2{margin:0;font-size:30px;letter-spacing:-.02em}
 .lhead .btn{width:auto}
+.fabnew{position:fixed;right:max(18px,calc(50vw - 300px));bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:18px;border:0;background:var(--btn);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(110,92,240,.35);z-index:4}
 .chats{list-style:none;margin:0;padding:0}
 .chats li{border-bottom:1px solid var(--line)}
 .chats li:last-child{border-bottom:0}
-.citem{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 4px;border:0;background:none;text-align:left;text-decoration:none;color:inherit;border-radius:12px}
-.citem:hover{background:var(--bg)}
+.citem{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 8px;border:0;background:none;text-align:left;text-decoration:none;color:inherit;border-radius:16px}
+.citem:hover{background:var(--paper)}
 .citem .tx{flex:1;line-height:1.3}
-.citem b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.citem small{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.citem .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;font-size:12px;color:var(--mute)}
-.cnt{min-width:22px;height:22px;border-radius:11px;background:var(--btn);color:var(--btnInk);font-weight:800;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.citem b{display:block;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem small{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.citem .rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;font-size:12px;color:var(--mute)}
+.cnt{min-width:22px;height:22px;border-radius:11px;background:var(--btn);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;padding:0 6px}
 .cnt.req{background:var(--acc);color:#fff}
-.cinit{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:var(--mute);background:var(--top2)!important;border:1px solid var(--line);flex:none;font-size:18px}
-.archt{border:0;background:none;color:var(--mute);font-weight:700;min-height:44px;padding:0 4px;font-size:14px}
+.cinit{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:var(--ink);background:var(--surf)!important;flex:none;font-size:19px}
+@media(max-width:600px){#bSearch{display:none!important}}
+.archt{border:0;background:none;color:var(--mute);font-weight:600;min-height:44px;padding:0 8px;font-size:14px}
+.tip{background:rgba(110,92,240,.12);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:14px;color:var(--ink)}
+.tip b{color:var(--mint)}
+.tip ol{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.disg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.disg a,.disg button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:18px;background:var(--surf);border:2px solid transparent;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;min-height:44px}
+.disg [aria-current=true]{border-color:var(--btn)}
+.disg img{width:56px;height:56px;border-radius:14px}
 .cover{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
 .cover[hidden]{display:none}
 #curtain{background:#000}
@@ -225,6 +252,22 @@ dialog .card{border:0;box-shadow:none}
 .decoy h3{margin:0;font-size:28px;font-weight:700}
 .decoy .dbody{padding:18px;color:#8a8a8e;font-size:16px}
 .decoy textarea{width:100%;min-height:50vh;border:0;background:transparent;color:#1c1c1e;font-size:17px;resize:none;padding:0}
+.notes{display:block;padding:0;background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color-scheme:light;overflow:hidden}
+.notes .nw,.notes .ned{position:absolute;inset:0;display:flex;flex-direction:column;max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom))}
+.notes .ned{background:#fff;max-width:none}
+.notes .ntop h3{margin:30px 0 8px;font-size:34px;font-weight:700;letter-spacing:-.02em;-webkit-user-select:none;user-select:none}
+.notes .nsearch{height:40px;border:0;border-radius:10px;background:#e3e3e8;padding:0 12px;font-size:16px;color:#1c1c1e;margin-bottom:14px}
+.notes .nlist{list-style:none;margin:0;padding:0;background:#fff;border-radius:12px;overflow:auto;flex:none;max-height:calc(100% - 200px)}
+.notes .nlist li{border-bottom:1px solid #e5e5ea}.notes .nlist li:last-child{border:0}
+.notes .nlist button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 16px;min-height:60px;color:#1c1c1e}
+.notes .nlist b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notes .nlist small{display:block;font-size:14px;color:#8a8a8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notes .nbar{margin-top:auto;display:flex;align-items:center;justify-content:center;position:relative;min-height:48px;font-size:12px;color:#3c3c43}
+.notes .nbar button{position:absolute;right:0;width:48px;height:48px;border:0;background:none;color:#d4a20b;display:grid;place-items:center}
+.notes .nedtop{display:flex;justify-content:space-between;min-height:44px;margin-bottom:6px}
+.notes .nedtop button{border:0;background:none;color:#d4a20b;font-size:17px;font-weight:600;min-height:44px;padding:0 4px}
+.notes textarea{flex:1;border:0;background:transparent;color:#1c1c1e;font-size:17px;line-height:1.45;resize:none;padding:4px 2px;max-height:none;outline:none;caret-color:#d4a20b}
+.notes button:focus-visible,.notes input:focus-visible{outline:2px solid #d4a20b;outline-offset:2px}
 .lock .card{max-width:340px;text-align:center}
 .pin{width:100%;height:56px;border:1px solid var(--line);background:var(--bg);border-radius:14px;text-align:center;font-size:26px;letter-spacing:.4em;padding:0 8px}
 .blurred .msg:not(.peek):not(.sys){filter:blur(7px)}
@@ -253,8 +296,9 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
       <div class="pic" aria-hidden="true" style="background:#0d0d10;border:1px solid var(--line)"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="l" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#a9b8c9" stop-opacity=".16"/><stop offset="1" stop-color="#a9b8c9" stop-opacity="0"/></radialGradient></defs><rect width="400" height="140" fill="url(#l)"/><path d="M130 66q70 46 140 0" fill="none" stroke="#a9b8c9" stroke-width="3" stroke-linecap="round"/><g stroke="#a9b8c9" stroke-width="2.4" stroke-linecap="round" opacity=".7"><path d="M150 80l-10 14M176 89l-5 16M200 92v17M224 89l5 16M250 80l10 14"/></g></svg></div>
       <h1 id="tHomeH"></h1>
       <p id="tHomeP"></p>
-      <ul class="feats" id="feats"></ul>
+      <details class="more"><summary id="tFeatsL"></summary><ul class="feats" id="feats"></ul></details>
       <button class="btn" id="bCreate" type="button"></button>
+      <form id="fPaste" style="margin-top:14px" autocomplete="off"><label for="pasteIn" id="tPasteL" style="font-weight:500;color:var(--mute)"></label><div style="display:flex;gap:8px"><input class="field" id="pasteIn" inputmode="url" spellcheck="false" style="height:46px"><button class="btn alt" id="bPaste" type="submit" style="width:auto;min-height:46px"></button></div></form>
       <p class="small" id="tHomeS"></p>
     </div>
    </div>
@@ -266,6 +310,7 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
       <p id="tJoinP"></p>
       <label for="joinName" id="tJoinL"></label>
       <input class="field" id="joinName" maxlength="24" required spellcheck="false">
+      <div class="tip" id="iosTip" hidden><span id="tIosTip"></span><div class="rowb"><button class="btn alt" id="bCopyInv" type="button"></button></div></div>
       <div class="rowb"><button class="btn alt" id="bJoinRand" type="button"></button><button class="btn" id="bJoin" type="submit"></button></div>
     </form>
   </section>
@@ -291,13 +336,11 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 <form class="composer" id="composer" hidden autocomplete="off">
   <div class="in">
     <div class="replybox" id="replybox" hidden><div class="quote" id="replyQ"></div><button class="ib" id="replyX" type="button"><span aria-hidden="true">✕</span></button></div>
-    <div class="emojis" id="emojis" hidden></div>
+    <div class="emojis" id="emojis" hidden></div><button id="bEmoji" type="button" hidden></button>
+    <div class="plusmenu" id="plusMenu" hidden><label id="pmPhoto"><i aria-hidden="true">🖼️</i><span id="tPmPhoto"></span><input type="file" id="fileIn" accept="image/*" class="sr"></label><button type="button" id="pmOnceP"><i aria-hidden="true">①</i><span id="tPmOnceP"></span></button><button type="button" id="bOnceT" aria-pressed="false"><i aria-hidden="true">💬</i><span id="tOnceTL"></span></button><button type="button" id="pmEmoji"><i aria-hidden="true">🙂</i><span id="tPmEmoji"></span></button></div>
     <div class="row1" id="rowText">
-      <button class="ib" id="bEmoji" type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
-      <button class="ib oncet" id="bOnceT" type="button" aria-pressed="false"><span aria-hidden="true">1</span><span class="sr" id="tOnceTL"></span></button>
-      <label class="sr" for="txt" id="tTxtL"></label>
-      <textarea id="txt" rows="1" maxlength="1500" enterkeyhint="send"></textarea>
-      <label class="ib" id="bPhoto" style="cursor:pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="sr" id="tPhotoL"></span><input type="file" id="fileIn" accept="image/*" class="sr"></label>
+      <button class="ib plus" id="bPlus" type="button" aria-expanded="false" aria-controls="plusMenu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="sr" id="tPlusL"></span></button>
+      <div class="tbox"><label class="sr" for="txt" id="tTxtL"></label><textarea id="txt" rows="1" maxlength="1500" enterkeyhint="send"></textarea><label class="ib" id="bPhoto" for="fileIn" style="cursor:pointer"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="sr" id="tPhotoL"></span></label></div>
       <button class="ib mic" id="bMic" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="sr" id="tMicL"></span></button>
       <button class="send" id="bSend" type="submit" disabled><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg><span class="sr" id="tSendL"></span></button>
     </div>
@@ -321,20 +364,27 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 
 <dialog id="dMenu"><div class="card"><h2 id="tMenuH"></h2>
   <div class="set upd" id="rowUpd" hidden><span id="tUpdRow"></span><button class="btn" id="bUpd" type="button" style="width:auto"></button></div>
+  <h3 class="sec" id="tSecChat"></h3>
   <div class="set" id="rowInvite"><span id="tInvRow"></span><button class="btn" id="bInvite" type="button" style="width:auto"></button></div>
+  <div class="set" id="rowSearch"><span id="tSearchRow"></span><button class="btn alt" id="bSearch2" type="button" style="width:auto">🔍</button></div>
   <div class="set" id="rowRename"><span id="tRenRow"></span><button class="btn alt" id="bRename" type="button" style="width:auto"></button></div>
+  <div class="set" id="rowAlias"><span id="tAliasRow"></span><button class="btn alt" id="bAlias" type="button" style="width:auto"></button></div>
   <div class="set" id="rowTtl"><label for="ttlSel" id="tTtl" style="margin:0;font-weight:500;font-size:16px"></label><select id="ttlSel"></select></div>
-  <div class="set"><span id="tNotif"></span><button class="sw" id="swNotif" type="button" role="switch" aria-checked="false" aria-labelledby="tNotif"></button></div>
-  <div class="set"><span id="tSound"></span><button class="sw" id="swSound" type="button" role="switch" aria-checked="true" aria-labelledby="tSound"></button></div>
+  <div class="set" id="rowArch"><span id="tArchRow"></span><button class="btn alt" id="bArch" type="button" style="width:auto"></button></div>
+  <div class="set" id="rowClear"><span id="tClear"></span><button class="btn danger" id="bClear" type="button" style="width:auto"></button></div>
+  <h3 class="sec" id="tSecPriv"></h3>
   <div class="set"><span id="tPinRow"></span><button class="sw" id="swPin" type="button" role="switch" aria-checked="false" aria-labelledby="tPinRow"></button></div>
   <div class="set" id="rowLockA"><label for="lockSel" id="tLockA" style="margin:0;font-weight:500;font-size:16px"></label><select id="lockSel"></select></div>
   <div class="set"><span id="tBlur"></span><button class="sw" data-pref="blur" type="button" role="switch" aria-checked="false" aria-labelledby="tBlur"></button></div>
   <div class="set"><span id="tCurt"></span><button class="sw" data-pref="curtain" type="button" role="switch" aria-checked="true" aria-labelledby="tCurt"></button></div>
   <div class="set"><span id="tGhost"></span><button class="sw" data-pref="ghost" type="button" role="switch" aria-checked="false" aria-labelledby="tGhost"></button></div>
+  <div class="set"><span id="tPeek"></span><button class="sw" data-pref="peek" type="button" role="switch" aria-checked="false" aria-labelledby="tPeek"></button></div>
+  <h3 class="sec" id="tSecDev"></h3>
+  <div class="set"><span id="tNotif"></span><button class="sw" id="swNotif" type="button" role="switch" aria-checked="false" aria-labelledby="tNotif"></button></div>
+  <div class="set"><span id="tSound"></span><button class="sw" id="swSound" type="button" role="switch" aria-checked="true" aria-labelledby="tSound"></button></div>
   <div class="set"><label for="langSel" id="tLang" style="margin:0;font-weight:500;font-size:16px"></label><select id="langSel"><option value="es">Español</option><option value="en">English</option></select></div>
-  <div class="set" id="rowAlias"><span id="tAliasRow"></span><button class="btn alt" id="bAlias" type="button" style="width:auto"></button></div>
-  <div class="set" id="rowArch"><span id="tArchRow"></span><button class="btn alt" id="bArch" type="button" style="width:auto"></button></div>
-  <div class="set" id="rowClear"><span id="tClear"></span><button class="btn danger" id="bClear" type="button" style="width:auto"></button></div>
+  <div class="set" id="rowBackup"><span id="tBkRow"></span><button class="btn alt" id="bBackup" type="button" style="width:auto"></button></div>
+  <div class="set" id="rowDisg"><span id="tDgRow"></span><button class="btn alt" id="bDisg" type="button" style="width:auto"></button></div>
   <p class="small" id="tMenuS"></p>
   <p class="small ver" id="verL"></p>
   <button class="btn alt" id="bMenuX" type="button"></button></div></dialog>
@@ -342,11 +392,14 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 <dialog id="dAlias"><form class="card" id="fAlias" method="dialog"><h2 id="tAliasH"></h2><p id="tAliasP"></p><label class="sr" for="aliasIn" id="tAliasL"></label><input class="field" id="aliasIn" maxlength="30" autocomplete="off"><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bAliasNo"></button><button class="btn" value="ok" id="bAliasOk"></button></div></form></dialog>
 <dialog id="dOnceT"><div class="card"><h2 id="tOnceTH">1</h2><p class="oncev" id="onceTxtV"></p><p class="small" id="tOnceTN"></p><button class="btn" id="bOnceTX" type="button"></button></div></dialog>
 <dialog id="dStats"><div class="card"><h2 id="tStH"></h2><ul class="stats" id="statList"></ul><p class="small" id="tStNote"></p><button class="btn alt" id="bStX" type="button"></button></div></dialog>
+<dialog id="dBk"><div class="card"><h2 id="tBkH"></h2><p id="tBkP"></p><label for="bkPass" id="tBkPass"></label><input class="field" id="bkPass" type="password" autocomplete="new-password" minlength="6"><div class="set"><span id="tBkMedia"></span><button class="sw" id="swBkMedia" type="button" role="switch" aria-checked="true" aria-labelledby="tBkMedia"></button></div><div class="rowb"><button class="btn" id="bBkExp" type="button"></button><label class="btn alt" for="bkFile" style="margin:0;cursor:pointer"><span id="tBkImp"></span></label><input type="file" id="bkFile" class="sr"></div><p class="small" id="tBkS"></p><button class="btn alt" id="bBkX" type="button" style="margin-top:8px"></button></div></dialog>
+<dialog id="dDisg"><div class="card"><h2 id="tDgH"></h2><p id="tDgP"></p><div class="disg"><a id="dgCalc" href="./"><img src="icon-192.png" alt="" width="56" height="56"><span id="tDgCalc"></span></a><a id="dgNotes" href="notas/"><img src="notas/icon-192.png" alt="" width="56" height="56"><span id="tDgNotes"></span></a></div><p class="small" id="tDgS"></p><button class="btn alt" id="bDgX" type="button"></button></div></dialog>
 <dialog id="dAsk"><div class="card"><h2 id="askH"></h2><p id="askP"></p><div class="rowb"><button class="btn alt" id="askNo" type="button"></button><button class="btn" id="askOk" type="button"></button></div></div></dialog>
 
 <div class="viewer" id="viewer" hidden><img id="viewImg" alt=""><div class="vb"><button class="hb" id="viewOpt" type="button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span class="sr" id="tViewOpt"></span></button><button class="hb" id="viewX" type="button"><span aria-hidden="true">✕</span><span class="sr" id="tViewX"></span></button></div><p class="vnote" id="viewNote" hidden></p></div>
 <dialog id="dPhoto"><form class="card" id="fPhoto" method="dialog"><h2 id="tPhotoH"></h2><img class="pprev" id="photoPrev" alt="" width="400" height="300"><label for="photoCap" id="tCapL"></label><input class="field" id="photoCap" maxlength="1500" autocomplete="off"><div class="set"><span id="tOnce"></span><button class="sw" id="swOnce" type="button" role="switch" aria-checked="false" aria-labelledby="tOnce"></button></div><p class="small" id="tOnceS" style="margin-top:8px"></p><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bPhotoNo"></button><button class="btn" value="ok" id="bPhotoOk"></button></div></form></dialog>
 <div class="cover" id="curtain" hidden aria-hidden="true"></div>
+<div class="cover notes" id="notes" hidden><div class="nw" id="nMain"><div class="ntop"><h3 id="nTitle"></h3></div><label class="sr" for="nSearch" id="tNSearchL"></label><input class="nsearch" id="nSearch" type="search" autocomplete="off"><ul class="nlist" id="nList"></ul><div class="nbar"><span id="nCount"></span><button type="button" id="nNew"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div></div><div class="ned" id="nEd" hidden><div class="nedtop"><button type="button" id="nBack"></button><button type="button" id="nDone"></button></div><label class="sr" for="nText">Nota</label><textarea id="nText"></textarea></div></div>
 <div class="cover calc" id="calc" hidden><div class="cw"><div class="ctabs" id="cTabs" role="tablist"><button type="button" role="tab" data-m="b" id="cTabB"></button><button type="button" role="tab" data-m="s" id="cTabS"></button><button type="button" role="tab" data-m="c" id="cTabC"></button></div><div class="cconv" id="cConv" hidden><label class="sr" for="cCat" id="tCCat"></label><select id="cCat"></select><div class="r"><label class="sr" for="cFrom" id="tCFrom"></label><select id="cFrom"></select><button type="button" class="swap" id="cSwap"><span aria-hidden="true">⇄</span></button><label class="sr" for="cTo" id="tCTo"></label><select id="cTo"></select></div></div><div class="exp" id="cExp" aria-hidden="true"></div><div class="disp" id="cDisp" aria-live="polite">0</div><div class="cout" id="cOut" hidden aria-live="polite"></div><div class="skeys" id="cSci" hidden><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="sq">x²</button><button type="button" data-k="pow">xʸ</button><button type="button" data-k="sqrt">√</button><button type="button" data-k="sin">sin</button><button type="button" data-k="cos">cos</button><button type="button" data-k="tan">tan</button><button type="button" data-k="pi">π</button><button type="button" data-k="e">e</button><button type="button" data-k="ln">ln</button><button type="button" data-k="log">log</button><button type="button" data-k="inv">1/x</button><button type="button" data-k="fact">x!</button><button type="button" data-k="cbrt">∛</button><button type="button" data-k="2nd">2nd</button><button type="button" data-k="deg">Deg</button><button type="button" data-k="abs">|x|</button><button type="button" data-k="cube">x³</button><button type="button" data-k="rand">Rand</button></div><div class="keys" id="cKeys"><button type="button" class="f" data-k="ac">AC</button><button type="button" class="f" data-k="bk">⌫</button><button type="button" class="f" data-k="pct">%</button><button type="button" class="o" data-k="/">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="o" data-k="*">×</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="o" data-k="-">−</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="o" data-k="+">+</button><button type="button" class="f" data-k="neg">±</button><button type="button" data-k="0">0</button><button type="button" data-k=".">,</button><button type="button" class="eq" data-k="=">=</button></div></div></div>
 <div class="cover lock" id="lock" hidden><form class="card" id="fLock" autocomplete="off"><h2 id="tLockH"></h2><p id="tLockP"></p><label class="sr" for="pinIn" id="tPinL"></label><input class="pin" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><div class="rowb"><button class="btn" id="bUnlock" type="submit"></button></div><button class="archt" id="bForgot" type="button" style="margin-top:10px"></button></form></div>
 <dialog id="dPin"><form class="card" id="fPin" method="dialog"><h2 id="tPinH"></h2><p id="tPinP"></p><label for="pin1" id="tPin1"></label><input class="pin" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label for="pin2" id="tPin2" style="margin-top:10px"></label><input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label for="pin3" id="tPin3" style="margin-top:10px"></label><input class="pin" id="pin3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><p class="small" id="tPin3S" style="margin:6px 0 0"></p><div class="set"><span id="tCamo"></span><button class="sw" id="swCamo" type="button" role="switch" aria-checked="true" aria-labelledby="tCamo"></button></div><div class="set"><span id="tWipe"></span><button class="sw" id="swWipe" type="button" role="switch" aria-checked="false" aria-labelledby="tWipe"></button></div><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bPinNo"></button><button class="btn" value="ok" id="bPinOk"></button></div></form></dialog>
@@ -376,7 +429,7 @@ copied:'Copiado',copyFail:'Mantén pulsado el enlace para copiarlo',bad:'Este en
 newReq:' quiere entrar al chat',joined:' entró al chat',left:' salió del chat',ttlSet:'Mensajes temporales: ',pinned:'Fijado',
 micNo:'No se pudo usar el micrófono. Revisa los permisos del navegador.',notifNo:'Este navegador no permite avisos. En iPhone, agrega la página a la pantalla de inicio.',tooBig:'La foto es demasiado grande.',upFail:'No se pudo subir el archivo.',
 askRemove:'¿Quitar a esta persona?',askRemoveP:'Ya no podrá leer los mensajes nuevos. Se cambia la llave del chat para todos los demás.',askClear:'¿Vaciar el chat en este dispositivo?',askClearP:'Se borra solo tu copia. Las demás personas conservan la suya.',yes:'Sí',no:'No',
-cBas:'Básica',cSci:'Científica',cConv:'Convertir',cCat:'Tipo de medida',cFrom:'Convertir de',cTo:'Convertir a',cSwap:'Intercambiar unidades',cClear:'Borrar',cBk:'Borrar último',cDiv:'Dividir',cMul:'Multiplicar',cSub:'Restar',cAdd:'Sumar',cNeg:'Cambiar signo',cDec:'Decimal',cEq:'Igual',onceL:'Enlace de un solo uso',onceLS:'Sirve solo para la primera persona que lo abra. Si lo reenvía, a otra persona no le funciona. Cada vez que tocas Invitar se crea uno nuevo.',usedH:'Este enlace ya fue usado',usedP:'Era de un solo uso. Pídele a quien te lo envió un enlace nuevo.',lockA:'Bloquear al salir de la app',lockAOpts:[['0','Al instante'],['15000','A los 15 segundos'],['60000','Al minuto'],['300000','A los 5 minutos']],updRow:'Hay una actualización',updB:'Actualizar',ver:'Versión ',stH:'Visitas (anónimas)',stOpen:'Veces que se abrió',stDev:'Teléfonos o computadoras distintos',stInv:'Enlaces de invitación abiertos',stReq:'Solicitudes para entrar',stNew:'Chats creados',stIos:'Desde iPhone',stAnd:'Desde Android',stPc:'Desde computadora',stApp:'Abierta como app instalada',stDays:'Últimos 7 días',stNote:'Solo son números. No se guardan nombres, mensajes ni quién es cada persona. Incluye tus propias visitas.',stErr:'No se pudo cargar. Revisa tu conexión.',stLoad:'Cargando…',qWho:'Persona',qAll:'Todas las personas',qFirst:'⇤ Primero',qLast:'Último ⇥',qFirstL:'Ir al primer mensaje',qLastL:'Ir al último mensaje',qN1:' mensaje',qN:' mensajes',qNone:'Sin mensajes',qTip:'Toca un mensaje para verlo en la conversación.',newMsg:'Nuevo mensaje',tabTitle:'Calculadora',pin3:'PIN de pánico (opcional)',pin3S:'Si alguien te obliga a abrirla, escribe este PIN: se borra todo en silencio.',camo:'Abrir como calculadora (escribe tu PIN y = para entrar)',wipe:'Borrar todo tras 10 intentos fallidos',pinSame:'El PIN de pánico debe ser distinto',pinOffAsk:'Escribe tu PIN para desactivar la protección',pinOnCamo:'Listo. Desde ahora se abre como calculadora: escribe tu PIN y luego =',secOn:'Protección activada: tus mensajes en este dispositivo quedan cifrados con tu PIN.',wipeLeft:' intentos antes de borrar todo',decoyBack:'Toca dos veces la pantalla de la calculadora para volver.',hideL:'Ocultar pantalla ahora',pinRow:'PIN, cifrado y camuflaje',blur:'Desenfocar mensajes (toca para ver)',curt:'Tapar la pantalla al salir de la app',ghost:'Modo fantasma (no mostrar en línea, visto ni escribiendo)',lockH:'Bloqueado',lockP:'Escribe tu PIN para entrar.',pinL:'PIN',unlock:'Entrar',forgot:'Olvidé mi PIN',pinH:'Crear PIN',pinP:'De 4 a 8 números. Cifra tus chats en este dispositivo y se pide al abrir y al volver a la app. Si lo olvidas, no se puede recuperar.',pin1:'PIN nuevo',pin2:'Repite el PIN',pinBad:'PIN incorrecto',pinWait:'Demasiados intentos. Espera 30 segundos.',pinShort:'Usa de 4 a 8 números',pinMismatch:'Los PIN no coinciden',pinOn:'PIN activado',pinOff:'PIN desactivado',askForgot:'¿Borrar todo en este dispositivo?',askForgotP:'Se borran tus chats y mensajes de este dispositivo y el PIN. Las demás personas conservan los suyos.',decoyTip:'Para volver, toca dos veces el título.',decoyT:'Notas',decoyDone:'Listo',decoyPh:'Nota nueva',hiddenMembers:' personas en este chat',back:'Mis chats',listH:'Mis chats',newChat:'Nuevo chat',arch:'Archivados',archRow:'Archivar este chat (se guarda, no se borra)',archB:'Archivar',unarch:'Desarchivar',aliasRow:'Nombre del chat',aliasB:'Cambiar',aliasH:'Nombre del chat',aliasP:'Solo se ve en este dispositivo. Por ejemplo: Ana, Trabajo, Familia.',aliasL:'Nombre del chat',newChatT:'Chat nuevo',stPending:'Esperando que te acepten',stDenied:'No te aceptaron',stRemoved:'Ya no estás en este chat',wantIn:' quiere entrar',wantInN:' quieren entrar',archived:'Chat archivado',newMsg1:' mensaje nuevo',newMsgsN:' mensajes nuevos',unarchived:'Chat desarchivado',from:'de ',lockedOn:'Invitaciones cerradas',
+cBas:'Básica',cSci:'Científica',cConv:'Convertir',cCat:'Tipo de medida',cFrom:'Convertir de',cTo:'Convertir a',cSwap:'Intercambiar unidades',cClear:'Borrar',cBk:'Borrar último',cDiv:'Dividir',cMul:'Multiplicar',cSub:'Restar',cAdd:'Sumar',cNeg:'Cambiar signo',cDec:'Decimal',cEq:'Igual',onceL:'Enlace de un solo uso',onceLS:'Sirve solo para la primera persona que lo abra. Si lo reenvía, a otra persona no le funciona. Cada vez que tocas Invitar se crea uno nuevo.',usedH:'Este enlace ya fue usado',usedP:'Era de un solo uso. Pídele a quien te lo envió un enlace nuevo.',lockA:'Bloquear al salir de la app',lockAOpts:[['0','Al instante'],['15000','A los 15 segundos'],['60000','Al minuto'],['300000','A los 5 minutos']],updRow:'Hay una actualización',updB:'Actualizar',ver:'Versión ',stH:'Visitas (anónimas)',stOpen:'Veces que se abrió',stDev:'Teléfonos o computadoras distintos',stInv:'Enlaces de invitación abiertos',stReq:'Solicitudes para entrar',stNew:'Chats creados',stIos:'Desde iPhone',stAnd:'Desde Android',stPc:'Desde computadora',stApp:'Abierta como app instalada',stDays:'Últimos 7 días',stNote:'Solo son números. No se guardan nombres, mensajes ni quién es cada persona. Incluye tus propias visitas.',stErr:'No se pudo cargar. Revisa tu conexión.',stLoad:'Cargando…',qWho:'Persona',qAll:'Todas las personas',qFirst:'⇤ Primero',qLast:'Último ⇥',qFirstL:'Ir al primer mensaje',qLastL:'Ir al último mensaje',qN1:' mensaje',qN:' mensajes',qNone:'Sin mensajes',qTip:'Toca un mensaje para verlo en la conversación.',emojiL:'Emoji',moreL:'Más opciones',searchRow:'Buscar mensajes',secChat:'Este chat',secPriv:'Privacidad',secDev:'Este teléfono',peekL:'Mostrar el texto en la lista de chats',about:'Blackout',hide2:'Toca dos veces arriba para ocultar al instante',homeH2:'Habla solo con quien elijas',homeP2:'Sin cuenta, sin número y sin rastro. Tú decides quién entra.',featsL:'Ver todo lo que incluye',newChatsL:'Nuevo chat',bkRow:'Copia de seguridad cifrada',bkB:'Abrir',dgRow:'Ícono en la pantalla de inicio',dgB:'Elegir',tapOpen:'Toca para abrir',bkP:'Guarda tus chats en un archivo protegido con una contraseña. Sirve para pasarlos a otro teléfono o no perderlos.',bkPass:'Contraseña del archivo (mínimo 6 caracteres)',bkMedia:'Incluir fotos y audios',bkExp:'Guardar copia',bkImp:'Cargar copia',bkS:'Sin esa contraseña nadie puede abrir el archivo, ni tú: guárdala bien.',bkShort:'Usa una contraseña de al menos 6 caracteres',bkDone:'Copia guardada',bkBad:'Contraseña incorrecta o archivo dañado',bkAsk:'¿Cargar esta copia?',bkAskP:'Se agregan los chats de la copia a este teléfono. Lo que ya tienes con el mismo chat se reemplaza.',bkOk:'Copia cargada',bkBusy:'Procesando…',dgP:'Elige cómo aparece en tu pantalla de inicio. Al abrirlo se verá esa app y funcionará de verdad; tu PIN abre los chats.',dgS:'Luego: en iPhone toca Compartir → Agregar a inicio. En Android toca ⋮ → Agregar a la pantalla principal. En iPhone cada ícono guarda sus chats por separado: usa uno solo.',dgCalc:'Calculadora',dgNotes:'Notas',dgNow:'Actual',iosTip:'Más privado en iPhone: primero agrega esta página a tu pantalla de inicio (Compartir → Agregar a inicio), ábrela desde el ícono y pega ahí este enlace.',pasteL:'¿Te enviaron un enlace? Pégalo aquí',pasteB:'Abrir',pasteBad:'Ese enlace no es válido',notesT:'Notas',nSearch:'Buscar',nNew:'Nueva nota',nBack:'Notas',nDone:'OK',nCount1:' nota',nCountN:' notas',nEmpty:'Nota vacía',nSeed1:'Lista del súper\nLeche\nPan\nHuevos\nArroz\nFruta',nSeed2:'Ideas\nOrganizar el escritorio\nLlamar al dentista el lunes',newMsg:'Nuevo mensaje',tabTitle:'Calculadora',pin3:'PIN de pánico (opcional)',pin3S:'Si alguien te obliga a abrirla, escribe este PIN: se borra todo en silencio.',camo:'Abrir como calculadora (escribe tu PIN y = para entrar)',wipe:'Borrar todo tras 10 intentos fallidos',pinSame:'El PIN de pánico debe ser distinto',pinOffAsk:'Escribe tu PIN para desactivar la protección',pinOnCamo:'Listo. Desde ahora se abre como calculadora: escribe tu PIN y luego =',secOn:'Protección activada: tus mensajes en este dispositivo quedan cifrados con tu PIN.',wipeLeft:' intentos antes de borrar todo',decoyBack:'Toca dos veces la pantalla de la calculadora para volver.',hideL:'Ocultar pantalla ahora',pinRow:'PIN, cifrado y camuflaje',blur:'Desenfocar mensajes (toca para ver)',curt:'Tapar la pantalla al salir de la app',ghost:'Modo fantasma (no mostrar en línea, visto ni escribiendo)',lockH:'Bloqueado',lockP:'Escribe tu PIN para entrar.',pinL:'PIN',unlock:'Entrar',forgot:'Olvidé mi PIN',pinH:'Crear PIN',pinP:'De 4 a 8 números. Cifra tus chats en este dispositivo y se pide al abrir y al volver a la app. Si lo olvidas, no se puede recuperar.',pin1:'PIN nuevo',pin2:'Repite el PIN',pinBad:'PIN incorrecto',pinWait:'Demasiados intentos. Espera 30 segundos.',pinShort:'Usa de 4 a 8 números',pinMismatch:'Los PIN no coinciden',pinOn:'PIN activado',pinOff:'PIN desactivado',askForgot:'¿Borrar todo en este dispositivo?',askForgotP:'Se borran tus chats y mensajes de este dispositivo y el PIN. Las demás personas conservan los suyos.',decoyTip:'Para volver, toca dos veces el título.',decoyT:'Notas',decoyDone:'Listo',decoyPh:'Nota nueva',hiddenMembers:' personas en este chat',back:'Mis chats',listH:'Mis chats',newChat:'Nuevo chat',arch:'Archivados',archRow:'Archivar este chat (se guarda, no se borra)',archB:'Archivar',unarch:'Desarchivar',aliasRow:'Nombre del chat',aliasB:'Cambiar',aliasH:'Nombre del chat',aliasP:'Solo se ve en este dispositivo. Por ejemplo: Ana, Trabajo, Familia.',aliasL:'Nombre del chat',newChatT:'Chat nuevo',stPending:'Esperando que te acepten',stDenied:'No te aceptaron',stRemoved:'Ya no estás en este chat',wantIn:' quiere entrar',wantInN:' quieren entrar',archived:'Chat archivado',newMsg1:' mensaje nuevo',newMsgsN:' mensajes nuevos',unarchived:'Chat desarchivado',from:'de ',lockedOn:'Invitaciones cerradas',
 animals:['Colibrí','Jaguar','Cóndor','Delfín','Lince','Búho','Tucán','Zorro','Halcón','Manatí','Puma','Gacela'],adj:['azul','sereno','veloz','alegre','curioso','valiente','tranquilo','brillante']},
 en:{homeH:'Talk privately, only with the people you choose',homeP:'Create a chat, share the link and approve each person before they can read or write. No accounts, no profile photos, from any country.',
 create:'Create a chat',homeS:'End-to-end encrypted: not even the server can read the messages.',
@@ -399,7 +452,7 @@ copied:'Copied',copyFail:'Press and hold the link to copy it',bad:'This link is 
 newReq:' wants to join the chat',joined:' joined the chat',left:' left the chat',ttlSet:'Disappearing messages: ',pinned:'Pinned',
 micNo:'Could not use the microphone. Check the browser permissions.',notifNo:'This browser does not allow alerts. On iPhone, add the page to the Home Screen.',tooBig:'The photo is too large.',upFail:'Could not upload the file.',
 askRemove:'Remove this person?',askRemoveP:'They will no longer read new messages. The chat key changes for everyone else.',askClear:'Clear the chat on this device?',askClearP:'Only your copy is deleted. Others keep theirs.',yes:'Yes',no:'No',
-cBas:'Basic',cSci:'Scientific',cConv:'Convert',cCat:'Measurement type',cFrom:'Convert from',cTo:'Convert to',cSwap:'Swap units',cClear:'Clear',cBk:'Delete last',cDiv:'Divide',cMul:'Multiply',cSub:'Subtract',cAdd:'Add',cNeg:'Change sign',cDec:'Decimal',cEq:'Equals',onceL:'One-time link',onceLS:'It works only for the first person who opens it. If they forward it, it will not work for anyone else. A new one is created every time you tap Invite.',usedH:'This link was already used',usedP:'It was a one-time link. Ask the person who sent it for a new link.',lockA:'Lock when leaving the app',lockAOpts:[['0','Immediately'],['15000','After 15 seconds'],['60000','After 1 minute'],['300000','After 5 minutes']],updRow:'An update is available',updB:'Update',ver:'Version ',stH:'Visits (anonymous)',stOpen:'Times opened',stDev:'Different phones or computers',stInv:'Invitation links opened',stReq:'Requests to join',stNew:'Chats created',stIos:'From iPhone',stAnd:'From Android',stPc:'From a computer',stApp:'Opened as an installed app',stDays:'Last 7 days',stNote:'Only numbers. No names, messages or identities are stored. Includes your own visits.',stErr:'Could not load. Check your connection.',stLoad:'Loading…',qWho:'Person',qAll:'Everyone',qFirst:'⇤ First',qLast:'Last ⇥',qFirstL:'Go to the first message',qLastL:'Go to the last message',qN1:' message',qN:' messages',qNone:'No messages',qTip:'Tap a message to see it in the conversation.',newMsg:'New message',tabTitle:'Calculator',pin3:'Panic PIN (optional)',pin3S:'If someone forces you to open it, enter this PIN: everything is silently erased.',camo:'Open as a calculator (type your PIN and = to enter)',wipe:'Erase everything after 10 failed attempts',pinSame:'The panic PIN must be different',pinOffAsk:'Enter your PIN to turn protection off',pinOnCamo:'Done. From now on it opens as a calculator: type your PIN and then =',secOn:'Protection on: your messages on this device are encrypted with your PIN.',wipeLeft:' attempts left before erasing everything',decoyBack:'Double-tap the calculator display to return.',hideL:'Hide screen now',pinRow:'PIN, encryption and disguise',blur:'Blur messages (tap to see)',curt:'Cover the screen when leaving the app',ghost:'Ghost mode (hide online, seen and typing)',lockH:'Locked',lockP:'Enter your PIN to continue.',pinL:'PIN',unlock:'Enter',forgot:'I forgot my PIN',pinH:'Create PIN',pinP:'4 to 8 digits. It encrypts your chats on this device and is asked when opening and returning to the app. If you forget it, it cannot be recovered.',pin1:'New PIN',pin2:'Repeat the PIN',pinBad:'Wrong PIN',pinWait:'Too many attempts. Wait 30 seconds.',pinShort:'Use 4 to 8 digits',pinMismatch:'PINs do not match',pinOn:'PIN enabled',pinOff:'PIN disabled',askForgot:'Erase everything on this device?',askForgotP:'Your chats, messages and PIN on this device are erased. Others keep theirs.',decoyTip:'To return, tap the title twice.',decoyT:'Notes',decoyDone:'Done',decoyPh:'New note',hiddenMembers:' people in this chat',back:'My chats',listH:'My chats',newChat:'New chat',arch:'Archived',archRow:'Archive this chat (kept, not deleted)',archB:'Archive',unarch:'Unarchive',aliasRow:'Chat name',aliasB:'Change',aliasH:'Chat name',aliasP:'Only shown on this device. For example: Ana, Work, Family.',aliasL:'Chat name',newChatT:'New chat',stPending:'Waiting to be accepted',stDenied:'You were not accepted',stRemoved:'You are no longer in this chat',wantIn:' wants to join',wantInN:' want to join',archived:'Chat archived',newMsg1:' new message',newMsgsN:' new messages',unarchived:'Chat unarchived',from:'from ',lockedOn:'Invitations closed',
+cBas:'Basic',cSci:'Scientific',cConv:'Convert',cCat:'Measurement type',cFrom:'Convert from',cTo:'Convert to',cSwap:'Swap units',cClear:'Clear',cBk:'Delete last',cDiv:'Divide',cMul:'Multiply',cSub:'Subtract',cAdd:'Add',cNeg:'Change sign',cDec:'Decimal',cEq:'Equals',onceL:'One-time link',onceLS:'It works only for the first person who opens it. If they forward it, it will not work for anyone else. A new one is created every time you tap Invite.',usedH:'This link was already used',usedP:'It was a one-time link. Ask the person who sent it for a new link.',lockA:'Lock when leaving the app',lockAOpts:[['0','Immediately'],['15000','After 15 seconds'],['60000','After 1 minute'],['300000','After 5 minutes']],updRow:'An update is available',updB:'Update',ver:'Version ',stH:'Visits (anonymous)',stOpen:'Times opened',stDev:'Different phones or computers',stInv:'Invitation links opened',stReq:'Requests to join',stNew:'Chats created',stIos:'From iPhone',stAnd:'From Android',stPc:'From a computer',stApp:'Opened as an installed app',stDays:'Last 7 days',stNote:'Only numbers. No names, messages or identities are stored. Includes your own visits.',stErr:'Could not load. Check your connection.',stLoad:'Loading…',qWho:'Person',qAll:'Everyone',qFirst:'⇤ First',qLast:'Last ⇥',qFirstL:'Go to the first message',qLastL:'Go to the last message',qN1:' message',qN:' messages',qNone:'No messages',qTip:'Tap a message to see it in the conversation.',emojiL:'Emoji',moreL:'More options',searchRow:'Search messages',secChat:'This chat',secPriv:'Privacy',secDev:'This phone',peekL:'Show message text in the chat list',about:'Blackout',hide2:'Double-tap the top bar to hide instantly',homeH2:'Talk only with who you choose',homeP2:'No account, no number, no trace. You decide who gets in.',featsL:'See everything included',newChatsL:'New chat',bkRow:'Encrypted backup',bkB:'Open',dgRow:'Home screen icon',dgB:'Choose',tapOpen:'Tap to open',bkP:'Save your chats in a password-protected file. Use it to move them to another phone or to avoid losing them.',bkPass:'File password (at least 6 characters)',bkMedia:'Include photos and audio',bkExp:'Save backup',bkImp:'Load backup',bkS:'Without that password nobody can open the file, not even you: keep it safe.',bkShort:'Use a password of at least 6 characters',bkDone:'Backup saved',bkBad:'Wrong password or damaged file',bkAsk:'Load this backup?',bkAskP:'The chats in the backup are added to this phone. Anything you already have for the same chat is replaced.',bkOk:'Backup loaded',bkBusy:'Working…',dgP:'Choose how it appears on your home screen. When opened it shows that app and it really works; your PIN opens the chats.',dgS:'Then: on iPhone tap Share → Add to Home Screen. On Android tap ⋮ → Add to Home screen. On iPhone each icon keeps its chats separately: use only one.',dgCalc:'Calculator',dgNotes:'Notes',dgNow:'Current',iosTip:'More private on iPhone: first add this page to your home screen (Share → Add to Home Screen), open it from the icon and paste this link there.',pasteL:'Got a link? Paste it here',pasteB:'Open',pasteBad:'That link is not valid',notesT:'Notes',nSearch:'Search',nNew:'New note',nBack:'Notes',nDone:'Done',nCount1:' note',nCountN:' notes',nEmpty:'Empty note',nSeed1:'Groceries\nMilk\nBread\nEggs\nRice\nFruit',nSeed2:'Ideas\nTidy up the desk\nCall the dentist on Monday',newMsg:'New message',tabTitle:'Calculator',pin3:'Panic PIN (optional)',pin3S:'If someone forces you to open it, enter this PIN: everything is silently erased.',camo:'Open as a calculator (type your PIN and = to enter)',wipe:'Erase everything after 10 failed attempts',pinSame:'The panic PIN must be different',pinOffAsk:'Enter your PIN to turn protection off',pinOnCamo:'Done. From now on it opens as a calculator: type your PIN and then =',secOn:'Protection on: your messages on this device are encrypted with your PIN.',wipeLeft:' attempts left before erasing everything',decoyBack:'Double-tap the calculator display to return.',hideL:'Hide screen now',pinRow:'PIN, encryption and disguise',blur:'Blur messages (tap to see)',curt:'Cover the screen when leaving the app',ghost:'Ghost mode (hide online, seen and typing)',lockH:'Locked',lockP:'Enter your PIN to continue.',pinL:'PIN',unlock:'Enter',forgot:'I forgot my PIN',pinH:'Create PIN',pinP:'4 to 8 digits. It encrypts your chats on this device and is asked when opening and returning to the app. If you forget it, it cannot be recovered.',pin1:'New PIN',pin2:'Repeat the PIN',pinBad:'Wrong PIN',pinWait:'Too many attempts. Wait 30 seconds.',pinShort:'Use 4 to 8 digits',pinMismatch:'PINs do not match',pinOn:'PIN enabled',pinOff:'PIN disabled',askForgot:'Erase everything on this device?',askForgotP:'Your chats, messages and PIN on this device are erased. Others keep theirs.',decoyTip:'To return, tap the title twice.',decoyT:'Notes',decoyDone:'Done',decoyPh:'New note',hiddenMembers:' people in this chat',back:'My chats',listH:'My chats',newChat:'New chat',arch:'Archived',archRow:'Archive this chat (kept, not deleted)',archB:'Archive',unarch:'Unarchive',aliasRow:'Chat name',aliasB:'Change',aliasH:'Chat name',aliasP:'Only shown on this device. For example: Ana, Work, Family.',aliasL:'Chat name',newChatT:'New chat',stPending:'Waiting to be accepted',stDenied:'You were not accepted',stRemoved:'You are no longer in this chat',wantIn:' wants to join',wantInN:' want to join',archived:'Chat archived',newMsg1:' new message',newMsgsN:' new messages',unarchived:'Chat unarchived',from:'from ',lockedOn:'Invitations closed',
 animals:['Hummingbird','Jaguar','Condor','Dolphin','Lynx','Owl','Toucan','Fox','Hawk','Manatee','Puma','Gazelle'],adj:['Blue','Calm','Swift','Happy','Curious','Brave','Quiet','Bright']}
 };
 const EMO=['😀','😂','🥹','😊','😍','😘','😎','🤔','😅','😢','😭','😡','👍','👎','👏','🙏','💪','🤝','❤️','🔥','🎉','✅','👀','😴','🙌','🤗','😉','🥳','💯','✨','🌹','⭐'];
@@ -407,7 +460,8 @@ const RX=['👍','❤️','😂','😮','😢','🙏'];
 const SERVER='https://ntfy.sh/';
 const $=id=>document.getElementById(id);
 const PLAIN=new Set(['oc.lang','oc.prefs','oc.vault','oc.fails','oc.cnt']);
-const APPV='2026.12.05-2';
+const DISG=document.documentElement.dataset.d==='notas'?'notas':'calc';const ROOT=new URL('./',document.baseURI).href;
+const APPV='2026.12.05-3';
 let VK=null;const MEM=new Map(),dirty=new Set();let flushT=null,flushing=null;
 const store={get(k,d){if(VK&&!PLAIN.has(k)){if(!MEM.has(k))return d;try{return JSON.parse(MEM.get(k))}catch(e){return d}}
   try{const v=localStorage.getItem(k);return v==null||v.startsWith('E1.')?d:JSON.parse(v)}catch(e){return d}},
@@ -459,17 +513,17 @@ function show(id){for(const s of ['sHome','sJoin','sWait','sOut','sChat'])$(s).h
 
 function applyLang(){
   document.documentElement.lang=lang;
-  const map={tHomeH:'homeH',tHomeP:'homeP',bCreate:'create',tHomeS:'homeS',tJoinH:'joinH',tJoinP:'joinP',tJoinL:'joinL',bJoinRand:'rand',bJoin:'join',tWaitH:'waitH',tWaitP:'waitP',bResend:'resend',bOutHome:'home',
+  const map={tHomeH:'homeH2',tHomeP:'homeP2',bCreate:'create',tHomeS:'homeS',tJoinH:'joinH',tJoinP:'joinP',tJoinL:'joinL',bJoinRand:'rand',bJoin:'join',tWaitH:'waitH',tWaitP:'waitP',bResend:'resend',bOutHome:'home',
   tNameH:'nameH',tNameL:'nameL',bNameRand:'rand',bNameOk:'ok',tEditH:'editH',tEditL:'editL',bEditNo:'cancel',bEditOk:'ok',tShareH:'shareH',tShareP:'shareP',tLinkL:'linkL',bCopy:'copy',bShareNative:'more',bShareX:'close',tShareS:'shareS',
   tPeopleH:'peopleH',tReqH:'reqH',tMemH:'memH',tLock:'lock',bInvite2:'invite',bPeopleX:'close',tMenuH:'menuH',tInvRow:'invRow',bInvite:'invite',tRenRow:'renRow',bRename:'rename',tTtl:'ttl',tNotif:'notif',tSound:'sound',tLang:'lang',tClear:'clear',bClear:'clearB',tMenuS:'menuS',bMenuX:'close',
-  tTxtL:'msg',tQWho:'qWho',qFirst:'qFirst',qLast:'qLast',tOnceL:'onceL',tOnceLS:'onceLS',tLockA:'lockA',tUpdRow:'updRow',bUpd:'updB',tStH:'stH',tStNote:'stNote',bStX:'close',tOnceTL:'onceTL',tOnceTN:'onceTN',bOnceTX:'close',tMicL:'mic',tHideL:'hideL',tPinRow:'pinRow',tBlur:'blur',tCurt:'curt',tGhost:'ghost',tLockH:'lockH',tLockP:'lockP',tPinL:'pinL',bUnlock:'unlock',bForgot:'forgot',tPinH:'pinH',tPinP:'pinP',tPin1:'pin1',tPin2:'pin2',bPinNo:'cancel',bPinOk:'ok',tPin3:'pin3',tPin3S:'pin3S',tCamo:'camo',tWipe:'wipe',tBack:'back',tListH:'listH',bNew:'newChat',tArchRow:'archRow',tAliasRow:'aliasRow',bAlias:'aliasB',tAliasH:'aliasH',tAliasP:'aliasP',tAliasL:'aliasL',bAliasNo:'cancel',bAliasOk:'ok',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
+  tTxtL:'msg',tSecChat:'secChat',tSecPriv:'secPriv',tSecDev:'secDev',tSearchRow:'searchRow',tPeek:'peekL',tBkRow:'bkRow',bBackup:'bkB',tDgRow:'dgRow',bDisg:'dgB',tFeatsL:'featsL',tPmPhoto:'photoMsg',tPmOnceP:'onceMsg',tPmEmoji:'emojiL',tPlusL:'moreL',tBkH:'bkRow',tBkP:'bkP',tBkPass:'bkPass',tBkMedia:'bkMedia',bBkExp:'bkExp',tBkImp:'bkImp',tBkS:'bkS',bBkX:'close',tDgH:'dgRow',tDgP:'dgP',tDgS:'dgS',bDgX:'close',tIosTip:'iosTip',bCopyInv:'copy',tPasteL:'pasteL',bPaste:'pasteB',tQWho:'qWho',qFirst:'qFirst',qLast:'qLast',tOnceL:'onceL',tOnceLS:'onceLS',tLockA:'lockA',tUpdRow:'updRow',bUpd:'updB',tStH:'stH',tStNote:'stNote',bStX:'close',tOnceTL:'onceTxt',tOnceTN:'onceTN',bOnceTX:'close',tMicL:'mic',tHideL:'hideL',tPinRow:'pinRow',tBlur:'blur',tCurt:'curt',tGhost:'ghost',tLockH:'lockH',tLockP:'lockP',tPinL:'pinL',bUnlock:'unlock',bForgot:'forgot',tPinH:'pinH',tPinP:'pinP',tPin1:'pin1',tPin2:'pin2',bPinNo:'cancel',bPinOk:'ok',tPin3:'pin3',tPin3S:'pin3S',tCamo:'camo',tWipe:'wipe',tBack:'back',tListH:'listH',bNew:'newChat',tArchRow:'archRow',tAliasRow:'aliasRow',bAlias:'aliasB',tAliasH:'aliasH',tAliasP:'aliasP',tAliasL:'aliasL',bAliasNo:'cancel',bAliasOk:'ok',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
   for(const id in map)$(id).textContent=t(map[id]);
   $('feats').innerHTML=t('feats').map(f=>'<li>'+esc(f)+'</li>').join('');
-  $('txt').placeholder=t('ph');document.title=t('tabTitle');$('bHide').setAttribute('aria-label',t('hideL'));$('q').placeholder=t('q');$('qFirst').setAttribute('aria-label',t('qFirstL'));$('qLast').setAttribute('aria-label',t('qLastL'));
+  $('txt').placeholder=t('ph');document.title=disgTitle();$('bHide').setAttribute('aria-label',t('hideL'));$('q').placeholder=t('q');$('qFirst').setAttribute('aria-label',t('qFirstL'));$('qLast').setAttribute('aria-label',t('qLastL'));
   $('bSearch').setAttribute('aria-label',t('search'));$('bPeople').setAttribute('aria-label',t('peopleH'));$('bMenu').setAttribute('aria-label',t('menuH'));
   $('bEmoji').setAttribute('aria-label','Emoji');$('replyX').setAttribute('aria-label',t('cancel'));$('pinX').setAttribute('aria-label',t('unpin'));$('fab').setAttribute('aria-label','↓');
   $('ttlSel').innerHTML=t('ttlOpts').map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');if(S)$('ttlSel').value=ttlKey(S);
-  $('lockSel').innerHTML=t('lockAOpts').map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');$('lockSel').value=String(prefs.lockAfter??15000);$('verL').textContent=t('ver')+APPV;
+  $('lockSel').innerHTML=t('lockAOpts').map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');$('lockSel').value=String(prefs.lockAfter??15000);$('verL').textContent=t('about')+' · '+t('ver')+APPV;
   $('langSel').value=lang;try{cLabels();cShow()}catch(e){}
   if(S&&S.status==='denied'&&S.why==='used'){$('tOutH').textContent=t('usedH');$('tOutP').textContent=t('usedP')}else if(S&&S.status==='denied'){$('tOutH').textContent=t('deniedH');$('tOutP').textContent=t('deniedP')}else{$('tOutH').textContent=t('removedH');$('tOutP').textContent=t('removedP')}
   if(R&&S&&S.status==='member')render();header();
@@ -629,7 +683,7 @@ function render(){
   const others=Object.entries(seenBy).filter(([k])=>k!==me).map(([,v])=>v);
   const seenAll=others.length?Math.min(...others):0,seenAny=others.length?Math.max(...others):0;
   const nOthers=(S.members||[]).filter(x=>x.id!==me).length;
-  let h='<div class="note">'+esc(t('note'))+'</div>',lastDay='';
+  let h='<div class="note">'+esc(t('note'))+'</div>',lastDay='',prevM=null;
   const q=searchQ.toLowerCase();
   const filt=!!(q||searchWho);const list=filt?msgs.filter(m=>!m.sys&&(!searchWho||m.from===searchWho)&&(!q||!m.del&&!m.once&&(m.t.toLowerCase().includes(q)||(!searchWho&&m.n.toLowerCase().includes(q))))):msgs;
   if(filt){const n=list.length,dd=ts=>new Date(ts).toLocaleDateString(lang,{day:'numeric',month:'short',year:'numeric'});$('qCount').textContent=n?n+(n===1?t('qN1'):t('qN'))+' · '+dd(list[0].ts)+(n>1&&dd(list[n-1].ts)!==dd(list[0].ts)?' – '+dd(list[n-1].ts):''):t('qNone');qList=list}else{$('qCount').textContent=t('qTip');qList=msgs.filter(m=>!m.sys)}
@@ -637,13 +691,14 @@ function render(){
   if(!list.length)h+='<p class="empty">'+esc(filt?'—':t('empty'))+'</p>';
   const fresh=new Set();
   for(const m of list){
-    const dl=dayLabel(m.ts);if(dl!==lastDay){h+='<div class="day">'+esc(dl)+'</div>';lastDay=dl}
-    if(m.sys){h+='<div class="sys">'+esc(m.t)+'</div>';continue}
+    const dl=dayLabel(m.ts);if(dl!==lastDay){h+='<div class="day">'+esc(dl)+'</div>';lastDay=dl;prevM=null}
+    if(m.sys){h+='<div class="sys">'+esc(m.t)+'</div>';prevM=null;continue}
     const mine=m.from===me,rx=m.rx&&Object.keys(m.rx).length;
-    const cls='msg'+(peekSet.has(m.id)?' peek':'')+(mine?' me':'')+(m.del?' gone':'')+(m.st==='f'?' fail':'')+(rx?' rx':'')+(m.id===hlId?' hl':'')+(shown.has(m.id)||!shown.size?'':' new');
+    const cont=!!(prevM&&prevM.from===m.from&&m.ts-prevM.ts<3e5);prevM=m;
+    const cls='msg'+(cont?' cont':'')+(peekSet.has(m.id)?' peek':'')+(mine?' me':'')+(m.del?' gone':'')+(m.st==='f'?' fail':'')+(rx?' rx':'')+(m.id===hlId?' hl':'')+(shown.has(m.id)||!shown.size?'':' new');
     fresh.add(m.id);
     let inner='';
-    inner+='<span class="pr">['+esc(hm24(m.ts))+'] <span class="who"'+(mine?'':' style="color:'+nameColor(m.from)+'"')+'>'+esc(handle(mine?(S.name||t('you')):m.n))+'</span><span class="sym">'+(mine?'$':'&gt;')+'</span></span>';
+    if(!mine&&!cont&&nOthers>1)inner+='<span class="who" style="color:'+nameColor(m.from)+'">'+esc(m.n)+'</span>';
     if(m.del)inner+=esc(t('deleted'));
     else{
       if(m.reply){const r=msgs.find(x=>x.id===m.reply);if(r)inner+='<span class="quote" data-go="'+esc(r.id)+'"><b style="color:'+nameColor(r.from)+'">'+esc(r.from===me?t('you'):r.n)+'</b>'+esc(preview(r))+'</span>'}
@@ -653,7 +708,8 @@ function render(){
       if(m.voice)inner+=blobs[m.id]?'<audio controls preload="metadata" src="'+blobs[m.id]+'"></audio>':'<span class="ph" style="display:block;font-size:13px;color:var(--mute);padding:6px 0">🎤 '+esc(blobs[m.id]===false?t('expired'):t('loading'))+'</span>';
       if(m.t&&!m.once)inner+=hlText(linkify(m.t));
     }
-    let meta=(m.edited&&!m.del?esc(t('edited')):'')+(m.exp&&(!m.rd||m.rdGo||!mine)&&m.exp-now<6e5?' <span class="cd" data-exp="'+m.exp+'">⏱ '+cdTxt(m.exp-now)+'</span>':m.rd?' <span title="'+esc(t('rdWait'))+'">⏱👁</span>':m.exp?' ⏱':'');
+    let meta=(m.edited&&!m.del?esc(t('edited'))+' ':'')+(m.exp&&(!m.rd||m.rdGo||!mine)&&m.exp-now<6e5?' <span class="cd" data-exp="'+m.exp+'">⏱ '+cdTxt(m.exp-now)+'</span>':m.rd?' <span title="'+esc(t('rdWait'))+'">⏱👁</span>':m.exp?' ⏱':'');
+    meta+=(meta?' ':'')+esc(hm24(m.ts));
     if(m.st==='f')meta=esc(t('failed'));
     else if(mine&&!m.del){const seen=nOthers&&seenAll>=m.ts,some=seenAny>=m.ts;meta+=m.st==='p'?' <span class="tick" aria-label="'+esc(t('sending'))+'">◷</span>':' <span class="tick'+(seen?' seen':'')+'" aria-hidden="true">'+(some?'✓✓':'✓')+'</span>'}
     if(S.pin===m.id)meta='📌 '+meta;
@@ -714,7 +770,7 @@ function chatRow(it){const s=store.get('oc.s.'+it.id,null);if(!s||s.status==='ne
   const title=chatTitle(it.id,s);
   let sub='',when=last?last.ts:(s.inTs||it.add||0);
   if(s.status==='pending')sub=t('stPending');else if(s.status==='denied')sub=t('stDenied');else if(s.status==='removed')sub=t('stRemoved');
-  else if(last)sub=(last.from===me?t('you')+': ':'')+preview(last);else sub=t('empty');
+  else if(last)sub=prefs.peek?(last.from===me?t('you')+': ':'')+preview(last):t('tapOpen');else sub=t('empty');
   const local=ms.filter(m=>!m.sys&&m.from!==me&&m.ts>(s.readTs||0)).length;
   const n=local+((polled[it.id]&&polled[it.id].n)||0);
   const pn=(polled[it.id]&&polled[it.id].n)||0;if(pn&&s.status==='member')sub=pn+(pn>1?t('newMsgsN'):t('newMsg1'));
@@ -770,7 +826,7 @@ async function enter(){
   if(S.status==='member'){await useKey();enterChat()}
   else if(S.status==='pending')show('sWait');
   else if(S.status==='denied'||S.status==='removed'){showOut()}
-  else{$('joinName').value=S.name||randName();show('sJoin')}
+  else{$('joinName').value=S.name||randName();$('iosTip').hidden=!(isIOS()&&!isApp());show('sJoin')}
   applyLang();connect();
 }
 
@@ -798,7 +854,11 @@ $('fName').addEventListener('submit',e=>{const v=$('nameIn').value.trim().replac
   if(isAdmin())sendChat({type:'members',list:S.members.map(x=>({id:x.id,n:x.n}))}).catch(()=>{});
   sched();if($('dName').dataset.first)setTimeout(openShare,250)});
 let shareTok='';
-function link(){return location.origin+location.pathname+'#'+R.id+'.'+R.raw+(shareTok?'.'+shareTok:'')}
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+$('bCopyInv').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast(t('copied'))}catch(e){toast(t('copyFail'))}};
+$('fPaste').addEventListener('submit',e=>{e.preventDefault();const v=$('pasteIn').value.trim();const i=v.indexOf('#');const h=i>=0?v.slice(i+1):v;if(/^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{43}(\.[A-Za-z0-9_-]{6,16})?$/.test(h)){$('pasteIn').value='';location.hash=h}else toast(t('pasteBad'))});
+function link(){return ROOT+'#'+R.id+'.'+R.raw+(shareTok?'.'+shareTok:'')}
 function newTok(){if(!S.onceL){shareTok='';return}shareTok=b64u.enc(rnd(9));S.toks=S.toks||{};S.toks[shareTok]=0;const ks=Object.keys(S.toks);if(ks.length>300)for(const k of ks.slice(0,ks.length-300))delete S.toks[k];saveS()}
 function fillShare(){const l=link();$('linkIn').value=l;$('bWa').href='https://wa.me/?text='+encodeURIComponent(t('wa')+l);$('bTg').href='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(t('wa').replace(/: $/,''));$('swOnceL').setAttribute('aria-checked',String(!!S.onceL))}
 function openShare(){newTok();fillShare();$('bShareNative').hidden=!navigator.share;$('dMenu').close();$('dPeople').close();$('dShare').showModal()}
@@ -820,7 +880,7 @@ $('bInvite2').onclick=openShare;$('bInvite').onclick=openShare;
 $('dPeople').addEventListener('click',e=>{const w=e.target.closest('[data-who]');if(w){$('dPeople').close();openSearch(w.dataset.who);return}const b=e.target.closest('button');if(!b)return;if(b.dataset.acc)accept(b.dataset.acc);if(b.dataset.den)deny(b.dataset.den);if(b.dataset.rem)removeMember(b.dataset.rem)});
 $('swLock').onclick=()=>{S.locked=!S.locked;saveS();peopleUI();toast(S.locked?t('lockedOn'):'✓')};
 
-$('bMenu').onclick=()=>{const inChat=S&&S.status==='member';for(const id of ['rowInvite','rowRename','rowTtl','rowClear','rowAlias','rowArch'])$(id).hidden=!inChat;if(R){const it=getIndex().find(x=>x.id===R.id);$('bArch').textContent=it&&it.arch?t('unarch'):t('archB')}$('rowInvite').hidden=!inChat||!isAdmin();
+$('bMenu').onclick=()=>{const inChat=S&&S.status==='member';for(const id of ['rowInvite','rowRename','rowTtl','rowClear','rowAlias','rowArch','rowSearch','tSecChat'])$(id).hidden=!inChat;if(R){const it=getIndex().find(x=>x.id===R.id);$('bArch').textContent=it&&it.arch?t('unarch'):t('archB')}$('rowInvite').hidden=!inChat||!isAdmin();
   if(inChat)$('ttlSel').value=ttlKey(S);$('swNotif').setAttribute('aria-checked',String(prefs.notif&&'Notification' in window&&Notification.permission==='granted'));$('swSound').setAttribute('aria-checked',String(prefs.sound));syncPrefSw();$('rowLockA').hidden=!vault();$('lockSel').value=String(prefs.lockAfter??15000);updUI();$('dMenu').showModal()};
 $('bMenuX').onclick=()=>$('dMenu').close();
 $('bRename').onclick=()=>{$('dMenu').close();openName(false)};
@@ -897,12 +957,19 @@ $('replyX').onclick=()=>setReply(null);
 
 /* ---------- escribir, emojis, buscar ---------- */
 const ta=$('txt');
-function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';$('bSend').disabled=!ta.value.trim()}
+function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';const has=!!ta.value.trim();$('bSend').disabled=!has;$('bSend').hidden=!has;$('bMic').hidden=has}
 $('bMic').onclick=()=>startRec();
 ta.addEventListener('input',()=>{grow();const now=Date.now();if(ta.value.trim()&&!prefs.ghost&&now-lastTypingSent>4000&&S&&S.status==='member'){lastTypingSent=now;sendChat({type:'typing',n:S.name},false).catch(()=>{})}});
 ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('composer').requestSubmit()}});
 let onceT=false;function setOnceT(on){onceT=on;$('bOnceT').setAttribute('aria-pressed',String(on));ta.placeholder=on?t('phOnce'):t('ph')}
-$('bOnceT').onclick=()=>{setOnceT(!onceT);if(onceT)toast(t('onceTL'));ta.focus()};
+$('bOnceT').onclick=()=>{setOnceT(!onceT);plus(false);if(onceT)toast(t('onceTL'));ta.focus()};
+function plus(on){$('plusMenu').hidden=!on;$('bPlus').setAttribute('aria-expanded',String(on));if(on)$('emojis').hidden=true}
+$('bPlus').onclick=()=>plus($('plusMenu').hidden);
+$('pmEmoji').onclick=()=>{plus(false);$('emojis').hidden=!$('emojis').hidden};
+$('pmOnceP').onclick=()=>{pendOnce=true;plus(false);$('fileIn').click()};
+$('pmPhoto').addEventListener('click',()=>{pendOnce=false;setTimeout(()=>plus(false),0)});
+$('bPhoto').addEventListener('click',()=>{pendOnce=false});
+let pendOnce=false;
 $('composer').addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;newMsg(onceT?{t:v.slice(0,1500),once:true}:{t:v.slice(0,1500)});setOnceT(false);ta.value='';grow();$('emojis').hidden=true});
 $('emojis').innerHTML=EMO.map(e=>'<button type="button" aria-label="'+e+'">'+e+'</button>').join('');
 $('bEmoji').onclick=()=>{$('emojis').hidden=!$('emojis').hidden};
@@ -916,6 +983,7 @@ $('qFirst').onclick=()=>{if(qList.length)goTo(qList[0].id)};
 $('qLast').onclick=()=>{if(qList.length)goTo(qList[qList.length-1].id)};
 $('q').addEventListener('input',()=>{searchQ=$('q').value.trim();render()});
 $('qX').onclick=closeSearch;
+$('bSearch2').onclick=()=>{$('dMenu').close();openSearch()};
 $('fab').onclick=()=>{unread=0;toBottom()};
 $('wall').addEventListener('scroll',()=>{const w=$('wall');const ab=w.scrollHeight-w.scrollTop-w.clientHeight<90;if(ab!==atBottom){atBottom=ab;fabUI();if(ab)markSeen()}},{passive:true});
 
@@ -927,7 +995,7 @@ $('fileIn').onchange=async()=>{const f=$('fileIn').files[0];$('fileIn').value=''
     const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);
     const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.78));if(!blob)throw 0;
     if(pend&&pend.url)URL.revokeObjectURL(pend.url);pend={blob,w,h,url:URL.createObjectURL(blob)};
-    $('photoPrev').src=pend.url;$('photoPrev').width=w;$('photoPrev').height=h;$('photoCap').value=ta.value.trim();$('swOnce').setAttribute('aria-checked','false');$('dPhoto').showModal();
+    $('photoPrev').src=pend.url;$('photoPrev').width=w;$('photoPrev').height=h;$('photoCap').value=ta.value.trim();$('swOnce').setAttribute('aria-checked',String(pendOnce));pendOnce=false;$('dPhoto').showModal();
   }catch(e){toast(t('upFail'))}};
 $('swOnce').onclick=()=>{const b=$('swOnce');b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))};
 $('dPhoto').addEventListener('close',()=>{$('photoPrev').removeAttribute('src')});
@@ -962,13 +1030,13 @@ $('recOk').onclick=()=>{if(rec&&rec.state==='recording')rec.stop()};
 $('recX').onclick=()=>{recCancel=true;if(rec&&rec.state==='recording')rec.stop()};
 
 /* ---------- discreción ---------- */
-function applyBlur(){$('wall').classList.toggle('blurred',!!prefs.blur)}
+function applyBlur(){if($('sHome')&&!$('sHome').hidden)renderList();$('wall').classList.toggle('blurred',!!prefs.blur)}
 for(const b of document.querySelectorAll('[data-pref]')){b.onclick=()=>{const k=b.dataset.pref;prefs[k]=!prefs[k];store.set('oc.prefs',prefs);b.setAttribute('aria-checked',String(prefs[k]));applyBlur()}}
 function syncPrefSw(){for(const b of document.querySelectorAll('[data-pref]'))b.setAttribute('aria-checked',String(!!prefs[b.dataset.pref]));$('swPin').setAttribute('aria-checked',String(!!vault()))}
 // tapar la pantalla al salir
 function curtain(on){$('curtain').hidden=!(on&&prefs.curtain)}
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{const la=prefs.lockAfter??15000;if(document.hidden){hiddenAt=Date.now();curtain(true);if(VK&&la===0){flush();for(const d of document.querySelectorAll('dialog[open]'))d.close();$('viewer').hidden=true;cKey('ac');$('calc').hidden=false}}else{curtain(false);if(VK&&(la===0||Date.now()-hiddenAt>=la))lockNow()}});
+document.addEventListener('visibilitychange',()=>{const la=prefs.lockAfter??15000;if(document.hidden){hiddenAt=Date.now();curtain(true);if(VK&&la===0){flush();for(const d of document.querySelectorAll('dialog[open]'))d.close();$('viewer').hidden=true;coverOn()}}else{curtain(false);if(VK&&(la===0||Date.now()-hiddenAt>=la))lockNow()}});
 addEventListener('blur',()=>curtain(true));addEventListener('focus',()=>curtain(false));
 addEventListener('pagehide',()=>curtain(true));
 // calculadora (señuelo y camuflaje)
@@ -1089,12 +1157,63 @@ $('cFrom').onchange=()=>{CV.from=$('cFrom').value;cSaveCv()};
 $('cTo').onchange=()=>{CV.to=$('cTo').value;cSaveCv()};
 $('cSwap').onclick=()=>{[CV.from,CV.to]=[CV.to,CV.from];$('cFrom').value=CV.from;$('cTo').value=CV.to;cSaveCv()};
 cMode(CALC.mode);
-new MutationObserver(()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=$('calc').hidden?'#0a0a0c':'#0d5bd1'}).observe($('calc'),{attributes:true,attributeFilter:['hidden']});
+{const mo=new MutationObserver(()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=!$('calc').hidden?'#0d5bd1':!$('notes').hidden?'#f2f2f7':'#0B0B0F'});for(const id of ['calc','notes'])mo.observe($(id),{attributes:true,attributeFilter:['hidden']})}
 for(const id of ['cKeys','cSci'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)cKey(b.dataset.k)});
 let cTap=0;$('cDisp').addEventListener('click',()=>{const n=Date.now();if(n-cTap<450&&!vault()&&booted){$('calc').hidden=true}cTap=n});
-function showCalc(){for(const d of document.querySelectorAll('dialog[open]'))d.close();$('viewer').hidden=true;cKey('ac');$('calc').hidden=false}
+function showCalc(){for(const d of document.querySelectorAll('dialog[open]'))d.close();$('viewer').hidden=true;coverOn()}
+function disgTitle(){return DISG==='notas'?t('notesT'):t('tabTitle')}
+function coverOn(){if(DISG==='notas'){nShow();$('notes').hidden=false}else{cKey('ac');$('calc').hidden=false}}
+function coverOff(){$('calc').hidden=true;$('notes').hidden=true}
 $('bHide').onclick=async()=>{if(vault()){await lockNow()}else{showCalc();toast(t('decoyBack'))}};
 addEventListener('keydown',e=>{if(!$('calc').hidden){const m={Enter:'=','=':'=',Escape:'ac',Delete:'ac',Backspace:'bk','%':'pct','/':'/','*':'*',x:'*',X:'*','-':'-','+':'+',',':'.','.':'.','(':'(',')':')','^':'pow','!':'fact'};const k=/^[0-9]$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();cKey(k)}}});
+// señuelo Notas (funciona de verdad; las notas no se cifran ni se borran con el pánico)
+const NK='nt.notes';let nEdit=null;
+function nGet(){try{const l=JSON.parse(localStorage.getItem(NK));if(Array.isArray(l))return l}catch(e){}const now=Date.now();const l=[{id:uid(),t:t('nSeed1'),ts:now-864e5*2},{id:uid(),t:t('nSeed2'),ts:now-864e5*6}];try{localStorage.setItem(NK,JSON.stringify(l))}catch(e){}return l}
+function nSet(l){try{localStorage.setItem(NK,JSON.stringify(l))}catch(e){}}
+function nShow(){$('nEd').hidden=true;$('nMain').hidden=false;$('nTitle').textContent=t('notesT');$('nSearch').placeholder=t('nSearch');$('tNSearchL').textContent=t('nSearch');$('nNew').setAttribute('aria-label',t('nNew'));$('nBack').textContent='‹ '+t('nBack');$('nDone').textContent=t('nDone');
+  const q=$('nSearch').value.trim().toLowerCase();const l=nGet().sort((a,b)=>b.ts-a.ts).filter(n=>!q||n.t.toLowerCase().includes(q));
+  $('nList').innerHTML=l.map(n=>{const ln=n.t.split('\n');return '<li><button type="button" data-n="'+esc(n.id)+'"><b>'+esc(ln[0]||t('nEmpty'))+'</b><small>'+esc(new Date(n.ts).toLocaleDateString(lang,{day:'numeric',month:'numeric',year:'2-digit'}))+'  '+esc(ln.slice(1).join(' ').slice(0,80))+'</small></button></li>'}).join('');
+  $('nCount').textContent=l.length+(l.length===1?t('nCount1'):t('nCountN'))}
+function nOpen(id){const n=id&&nGet().find(x=>x.id===id);nEdit=n?n.id:null;$('nText').value=n?n.t:'';$('nMain').hidden=true;$('nEd').hidden=false;setTimeout(()=>$('nText').focus(),50)}
+async function nClose(){const v=$('nText').value;const code=v.trim();
+  if(/^[0-9]{4,8}$/.test(code)&&vault()){const r=await tryCode(code,true);if(r==='ok'){$('nText').value='';nEdit=null;return}if(r==='panic'){$('nText').value='';nEdit=null;nShow();location.hash='';location.reload();return}}
+  const l=nGet();if(nEdit){const n=l.find(x=>x.id===nEdit);if(n){if(v.trim()){n.t=v;n.ts=Date.now()}else l.splice(l.indexOf(n),1)}}else if(v.trim())l.push({id:uid(),t:v,ts:Date.now()});nSet(l);nEdit=null;nShow()}
+$('nList').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)nOpen(b.dataset.n)});
+$('nNew').onclick=()=>nOpen(null);$('nDone').onclick=nClose;$('nBack').onclick=nClose;$('nSearch').addEventListener('input',nShow);
+{let tp=0;$('nTitle').addEventListener('click',()=>{const n=Date.now();if(n-tp<450&&!vault()&&booted)$('notes').hidden=true;tp=n})}
+// copia de seguridad cifrada
+$('bBackup').onclick=()=>{$('dMenu').close();$('bkPass').value='';$('dBk').showModal()};
+$('bBkX').onclick=()=>$('dBk').close();
+$('swBkMedia').onclick=()=>{const b=$('swBkMedia');b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))};
+const BKSKIP=['oc.vault','oc.fails','oc.cnt'];
+$('bBkExp').onclick=async()=>{const pw=$('bkPass').value;if(pw.length<6){toast(t('bkShort'));return}
+  const b=$('bBkExp');b.disabled=true;toast(t('bkBusy'));
+  try{if(VK&&dirty.size)await flush();const ls={};
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('oc.')||BKSKIP.includes(k))continue;let v=VK&&MEM.has(k)?MEM.get(k):localStorage.getItem(k);if(v==null||v.startsWith('E1.'))continue;ls[k]=v}
+    const md={};if($('swBkMedia').getAttribute('aria-checked')==='true'){for(const k of await idb.keys()){const buf=await idb.get(k);if(buf)md[k]=b64u.enc(buf)}}
+    const salt=b64u.enc(rnd(16)),iter=210000,key=await deriveVK(pw,salt,iter);
+    const txt=JSON.stringify({f:'blk1',salt,iter,d:await seal(key,{v:1,ls,md})});
+    const name='respaldo-'+ymd(new Date())+'.bak',file=new File([txt],name,{type:'application/octet-stream'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e&&e.name==='AbortError'){b.disabled=false;return}}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+    toast(t('bkDone'))}catch(e){toast(t('upFail'))}
+  b.disabled=false};
+$('bkFile').onchange=async()=>{const f=$('bkFile').files[0];$('bkFile').value='';if(!f)return;const pw=$('bkPass').value;if(pw.length<6){toast(t('bkShort'));$('bkPass').focus();return}
+  try{const o=JSON.parse(await f.text());if(!o||o.f!=='blk1')throw 0;toast(t('bkBusy'));const key=await deriveVK(pw,o.salt,o.iter);const d=await unseal(key,o.d);if(!d||!d.ls){toast(t('bkBad'));return}
+    $('dBk').close();if(!await ask(t('bkAsk'),t('bkAskP')))return;
+    const old=getIndex();
+    for(const [k,v] of Object.entries(d.ls)){if(typeof v!=='string'||!k.startsWith('oc.')||BKSKIP.includes(k))continue;
+      if(k==='oc.list'){try{const l=JSON.parse(v);for(const it of l)if(!old.find(x=>x.id===it.id))old.push(it);}catch(e){continue}store.set('oc.list',old);continue}
+      if(VK&&!PLAIN.has(k)){MEM.set(k,v);dirty.add(k)}else localStorage.setItem(k,v)}
+    if(VK)await flush();
+    for(const [k,v] of Object.entries(d.md||{})){try{await idb.put(k,b64u.dec(v).buffer)}catch(e){}}
+    toast(t('bkOk'));setTimeout(()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()},900)}
+  catch(e){toast(t('bkBad'))}};
+// elegir disfraz
+$('bDisg').onclick=()=>{$('dMenu').close();$('tDgCalc').textContent=t('dgCalc')+(DISG==='calc'?' · '+t('dgNow'):'');$('tDgNotes').textContent=t('dgNotes')+(DISG==='notas'?' · '+t('dgNow'):'');$('dgCalc').href=ROOT;$('dgNotes').href=ROOT+'notas/';$('dgCalc').setAttribute('aria-current',String(DISG==='calc'));$('dgNotes').setAttribute('aria-current',String(DISG==='notas'));$('dDisg').showModal()};
+$('bDgX').onclick=()=>$('dDisg').close();
+// ocultar con doble toque en la barra de arriba
+document.querySelector('header').addEventListener('dblclick',e=>{if(!e.target.closest('button'))$('bHide').click()});
 // bóveda: PIN que cifra los datos de este dispositivo
 async function deriveVK(pin,salt,iter){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u.dec(salt),iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function pinHash(pin,salt){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return b64u.enc(h)}
@@ -1110,7 +1229,7 @@ async function tryCode(pin,fromCalc){const V=vault();if(!V)return 'none';
   for(const k of ocKeys()){let v;try{v=localStorage.getItem(k)}catch(e){continue}if(v==null)continue;
     if(v.startsWith('E1.')){const o=await unseal(VK,v.slice(3));if(o&&typeof o.v==='string')MEM.set(k,o.v)}else{MEM.set(k,v);dirty.add(k)}}
   if(dirty.size)await flush();
-  $('lock').hidden=true;$('calc').hidden=true;await boot();return 'ok'}
+  $('lock').hidden=true;coverOff();await boot();return 'ok'}
 async function enableVault(pin,panic,camo,wipe){
   const salt=b64u.enc(rnd(16)),iter=210000,key=await deriveVK(pin,salt,iter);
   const V={salt,iter,check:await seal(key,{ok:1}),camo:!!camo,wipe:!!wipe};
@@ -1126,7 +1245,7 @@ async function disableVault(pin){const V=vault();if(!V)return true;let key;try{k
   VK=null;MEM.clear();localStorage.removeItem('oc.vault');return true}
 let fails=0,waitUntil=0;
 async function lockNow(){if(!vault())return;await flush();try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()}
-function showLock(){const V=vault();if(V&&V.camo){cKey('ac');$('calc').hidden=false}else{$('lock').hidden=false;$('pinIn').value='';setTimeout(()=>$('pinIn').focus(),60)}}
+function showLock(){const V=vault();if(V&&V.camo){coverOn()}else{$('lock').hidden=false;$('pinIn').value='';setTimeout(()=>$('pinIn').focus(),60)}}
 $('fLock').addEventListener('submit',async e=>{e.preventDefault();if(!vault()){$('lock').hidden=true;return}
   if(Date.now()<waitUntil){toast(t('pinWait'));return}
   const pin=$('pinIn').value;$('pinIn').value='';$('bUnlock').disabled=true;const r=await tryCode(pin,false);$('bUnlock').disabled=false;
@@ -1172,11 +1291,11 @@ $('bStX').onclick=()=>$('dStats').close();
 function ping(){if(S&&S.status==='member'&&chatKey&&!document.hidden&&!prefs.ghost)sendChat({type:'ping',n:S.name},false).catch(()=>{})}
 setInterval(()=>{ping()},40000);
 setInterval(()=>{if(S&&S.status==='member'){sched();if(!$('dPeople').open)return;peopleUI()}},15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){unread=0;document.title=t('tabTitle');ping();markSeen();if(R&&!es)connect()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){unread=0;document.title=disgTitle();ping();markSeen();if(R&&!es)connect()}});
 addEventListener('hashchange',enter);
 addEventListener('online',()=>{if(R)connect()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sched);
-async function boot(){me=store.get('oc.me',null);if(!me){me=uid();store.set('oc.me',me)}booted=true;applyLang();applyBlur();checkUpd();await enter()}
+async function boot(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}me=store.get('oc.me',null);if(!me){me=uid();store.set('oc.me',me)}booted=true;applyLang();applyBlur();checkUpd();await enter()}
 addEventListener('pagehide',()=>{if(VK&&dirty.size)flush()});
 try{localStorage.removeItem('oc.pin')}catch(e){}
 countVisit();grow();applyLang();applyBlur();if(vault())showLock();else boot();
