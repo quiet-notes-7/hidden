@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3sP8WCTGNN+C21KRGK9s2Yu0ychqJM7+PcFDLcQmyMw='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://ntfy.sh; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-title" content="Calculadora">
@@ -214,12 +215,12 @@ dialog[open]{animation:dlg .18s ease-out}@keyframes dlg{from{opacity:0;transform
 .cover{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
 .cover[hidden]{display:none}
 #curtain{background:transparent;pointer-events:none}html.veil main,html.veil header,html.veil .pinbar,html.veil dialog,html.veil #viewer{visibility:hidden!important}
-.calc{display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:0;background:linear-gradient(180deg,#0d5bd1 0%,#0a46a8 45%,#07307a 100%);font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+.calc{display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:0;background:linear-gradient(180deg,#2c2c2f 0%,#212124 45%,#18181a 100%);font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
 .calc .cw{margin-top:auto;width:100%;max-width:420px;padding:calc(10px + env(safe-area-inset-top)) clamp(14px,5vw,28px) calc(18px + env(safe-area-inset-bottom))}
 .calc.sci .cw{max-width:480px}
 .calc .ctabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.24);margin-bottom:10px}
 .calc .ctabs button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:rgba(255,255,255,.78);font:inherit;font-size:15px;font-weight:700;transition:background-color .15s,color .15s}
-.calc .ctabs button[aria-selected=true]{background:rgba(255,255,255,.95);color:#0a46a8}
+.calc .ctabs button[aria-selected=true]{background:rgba(255,255,255,.95);color:#1c1c1e}
 .calc .ctabs button:focus-visible,.calc select:focus-visible,.calc .swap:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .calc .cconv{display:grid;gap:8px;margin-bottom:6px}
 .calc .cconv .r{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px;align-items:center}
@@ -230,19 +231,19 @@ dialog[open]{animation:dlg .18s ease-out}@keyframes dlg{from{opacity:0;transform
 .calc .disp{color:#fff;font-size:76px;font-weight:600;letter-spacing:-.02em;text-align:right;padding:0 8px 10px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-user-select:none;user-select:none;min-height:1.2em;line-height:1.2;font-variant-numeric:tabular-nums}
 .calc .disp::-webkit-scrollbar{display:none}
 .calc .disp small{font-size:.38em;font-weight:600;color:rgba(255,255,255,.7);margin-left:.3em;letter-spacing:0}
-.calc .cout{color:#bfe0ff;font-size:30px;font-weight:700;text-align:right;padding:0 8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calc .cout{color:#d1d1d6;font-size:30px;font-weight:700;text-align:right;padding:0 8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .calc .skeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.calc .skeys button{min-height:44px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(0,0,0,.26);color:#dbeaff;font:inherit;font-size:16px;font-weight:700;padding:0 2px;transition:background-color .12s,transform .08s}
-.calc .skeys button[aria-pressed=true]{background:#fff;color:#0a46a8}
+.calc .skeys button{min-height:44px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(0,0,0,.26);color:#e5e5ea;font:inherit;font-size:16px;font-weight:700;padding:0 2px;transition:background-color .12s,transform .08s}
+.calc .skeys button[aria-pressed=true]{background:#fff;color:#1c1c1e}
 .calc .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3.6vw,18px)}
 .calc .keys button{aspect-ratio:1;min-height:56px;border:1px solid rgba(255,255,255,.13);border-radius:50%;font-size:clamp(28px,8.4vw,36px);font-weight:700;background:linear-gradient(180deg,rgba(40,40,44,.92),rgba(22,22,26,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 8px rgba(0,0,0,.25);color:#fff;font-family:inherit;line-height:1;transition:background-color .12s,transform .08s,filter .12s;touch-action:manipulation}
 .calc.sci .keys,.calc.conv .keys{gap:10px}
 .calc.sci .keys button,.calc.conv .keys button{aspect-ratio:auto;height:clamp(52px,7vh,64px);border-radius:999px;font-size:clamp(24px,7vw,30px)}
 .calc.sci .disp{font-size:60px}
-.calc .keys button.f{color:#c7dcff;font-size:clamp(22px,6.6vw,28px)}
+.calc .keys button.f{color:#d1d1d6;font-size:clamp(22px,6.6vw,28px)}
 .calc .keys button[data-k=neg]{font-size:clamp(30px,9vw,38px)}
-.calc .keys button.o{color:#8fc7ff;font-size:clamp(32px,9.4vw,40px)}
-.calc .keys button.o[aria-pressed=true]{background:#fff;color:#0a46a8}
+.calc .keys button.o{color:#ffffff;font-size:clamp(32px,9.4vw,40px)}
+.calc .keys button.o[aria-pressed=true]{background:#fff;color:#1c1c1e}
 .calc .keys button.eq{background:linear-gradient(180deg,#4cc463,#2e9a46);border-color:rgba(160,255,170,.55);color:#fff;font-size:clamp(34px,10vw,42px)}
 .calc .keys button:active,.calc .skeys button:active{transform:scale(.95);filter:brightness(1.35)}
 .calc .keys button:focus-visible,.calc .skeys button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -342,7 +343,7 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
   </section>
 
   <section class="screen" id="sOut" hidden>
-    <div class="card"><h2 id="tOutH"></h2><p id="tOutP"></p><a class="btn alt" id="bOutHome" href="./"></a></div>
+    <div class="card"><h2 id="tOutH"></h2><p id="tOutP"></p><button class="btn alt" id="bOutHome" type="button"></button></div>
   </section>
 
   <section id="sChat" hidden style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
@@ -381,7 +382,7 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 <dialog id="dTips"><div class="card"><h2 id="tTipsH"></h2><ul class="tips" id="tipsList"></ul><button class="btn alt" id="bTipsX" type="button"></button></div></dialog>
 <dialog id="dEdit"><form class="card" id="fEdit" method="dialog"><h2 id="tEditH"></h2><label class="sr" for="editIn" id="tEditL"></label><textarea id="editIn" rows="4" maxlength="1500" style="width:100%;border-radius:14px"></textarea><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bEditNo"></button><button class="btn" id="bEditOk" value="ok"></button></div></form></dialog>
 
-<dialog id="dShare"><div class="card"><h2 id="tShareH"></h2><p id="tShareP"></p><div class="link"><label class="sr" for="linkIn" id="tLinkL"></label><input id="linkIn" readonly></div><div class="set"><span id="tOnceL"></span><button class="sw" id="swOnceL" type="button" role="switch" aria-checked="true" aria-labelledby="tOnceL"></button></div><p class="small" id="tOnceLS" style="margin:6px 0 10px"></p><div class="rowb"><button class="btn" id="bCopy" type="button"></button><a class="btn acc" id="bWa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn alt" id="bTg" href="#" target="_blank" rel="noopener">Telegram</a></div><div class="rowb"><button class="btn alt" id="bShareNative" type="button" hidden></button><button class="btn alt" id="bShareX" type="button"></button></div><p class="small" id="tShareS"></p></div></dialog>
+<dialog id="dShare"><div class="card"><h2 id="tShareH"></h2><p id="tShareP"></p><div class="link"><label class="sr" for="linkIn" id="tLinkL"></label><input id="linkIn" readonly></div><div class="set"><span id="tOnceL"></span><button class="sw" id="swOnceL" type="button" role="switch" aria-checked="true" aria-labelledby="tOnceL"></button></div><p class="small" id="tOnceLS" style="margin:6px 0 10px"></p><div class="rowb"><button class="btn" id="bCopy" type="button"></button><button class="btn acc" id="bShareNative" type="button" hidden></button></div><div class="rowb"><button class="btn alt" id="bShareX" type="button"></button></div><p class="small" id="tShareS"></p></div></dialog>
 
 <dialog id="dPeople"><div class="card"><h2 id="tPeopleH"></h2><div id="reqWrap"><p style="font-weight:700;margin:0 0 4px;color:var(--ink)" id="tReqH"></p><ul class="people" id="reqList"></ul></div><p style="font-weight:700;margin:0 0 4px;color:var(--ink)" id="tMemH"></p><ul class="people" id="memList"></ul><div class="set" id="lockRow"><span id="tLock"></span><button class="sw" id="swLock" type="button" role="switch" aria-checked="false" aria-labelledby="tLock"></button></div><div class="rowb"><button class="btn" id="bInvite2" type="button"></button><button class="btn alt" id="bPeopleX" type="button"></button></div></div></dialog>
 
@@ -429,7 +430,6 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 
 <dialog id="dAlias"><form class="card" id="fAlias" method="dialog"><h2 id="tAliasH"></h2><p id="tAliasP"></p><label class="sr" for="aliasIn" id="tAliasL"></label><input class="field" id="aliasIn" maxlength="30" autocomplete="off"><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bAliasNo"></button><button class="btn" value="ok" id="bAliasOk"></button></div></form></dialog>
 <dialog id="dOnceT"><div class="card"><h2 id="tOnceTH">1</h2><p class="oncev" id="onceTxtV"></p><p class="small" id="tOnceTN"></p><button class="btn" id="bOnceTX" type="button"></button></div></dialog>
-<dialog id="dStats"><div class="card"><h2 id="tStH"></h2><ul class="stats" id="statList"></ul><p class="small" id="tStNote"></p><button class="btn alt" id="bStX" type="button"></button></div></dialog>
 <dialog id="dBk"><div class="card"><h2 id="tBkH"></h2><p id="tBkP"></p><label for="bkPass" id="tBkPass"></label><input class="field" id="bkPass" type="password" autocomplete="new-password" minlength="6"><div class="set"><span id="tBkMedia"></span><button class="sw" id="swBkMedia" type="button" role="switch" aria-checked="true" aria-labelledby="tBkMedia"></button></div><div class="rowb"><button class="btn" id="bBkExp" type="button"></button><label class="btn alt" for="bkFile" style="margin:0;cursor:pointer"><span id="tBkImp"></span></label><input type="file" id="bkFile" class="sr"></div><p class="small" id="tBkS"></p><button class="btn alt" id="bBkX" type="button" style="margin-top:8px"></button></div></dialog>
 <dialog id="dDisg"><div class="card"><h2 id="tDgH"></h2><p id="tDgP"></p><div class="disg"><a id="dgCalc" href="./"><img src="icon-192.png" alt="" width="56" height="56"><span id="tDgCalc"></span></a><a id="dgNotes" href="notas/"><img src="notas/icon-192.png" alt="" width="56" height="56"><span id="tDgNotes"></span></a></div><p class="small" id="tDgS"></p><button class="btn alt" id="bDgX" type="button"></button></div></dialog>
 <dialog id="dAsk"><div class="card"><h2 id="askH"></h2><p id="askP"></p><div class="rowb"><button class="btn alt" id="askNo" type="button"></button><button class="btn" id="askOk" type="button"></button></div></div></dialog>
@@ -439,11 +439,12 @@ mark{background:#ffd76a;color:#000;border-radius:3px}
 <div class="cover" id="curtain" hidden aria-hidden="true"></div>
 <div class="cover notes" id="notes" hidden><div class="nw" id="nMain"><div class="ntop"><h3 id="nTitle"></h3></div><label class="sr" for="nSearch" id="tNSearchL"></label><input class="nsearch" id="nSearch" type="search" autocomplete="off"><ul class="nlist" id="nList"></ul><div class="nbar"><span id="nCount"></span><button type="button" id="nNew"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div></div><div class="ned" id="nEd" hidden><div class="nedtop"><button type="button" id="nBack"></button><button type="button" id="nDone"></button></div><label class="sr" for="nText">Nota</label><textarea id="nText"></textarea></div></div>
 <div class="cover calc" id="calc" hidden><div class="cw"><div class="ctabs" id="cTabs" role="tablist"><button type="button" role="tab" data-m="b" id="cTabB"></button><button type="button" role="tab" data-m="s" id="cTabS"></button><button type="button" role="tab" data-m="c" id="cTabC"></button></div><div class="cconv" id="cConv" hidden><label class="sr" for="cCat" id="tCCat"></label><select id="cCat"></select><div class="r"><label class="sr" for="cFrom" id="tCFrom"></label><select id="cFrom"></select><button type="button" class="swap" id="cSwap"><span aria-hidden="true">⇄</span></button><label class="sr" for="cTo" id="tCTo"></label><select id="cTo"></select></div></div><div class="exp" id="cExp" aria-hidden="true"></div><div class="disp" id="cDisp" aria-live="polite">0</div><div class="cout" id="cOut" hidden aria-live="polite"></div><div class="skeys" id="cSci" hidden><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="sq">x²</button><button type="button" data-k="pow">xʸ</button><button type="button" data-k="sqrt">√</button><button type="button" data-k="sin">sin</button><button type="button" data-k="cos">cos</button><button type="button" data-k="tan">tan</button><button type="button" data-k="pi">π</button><button type="button" data-k="e">e</button><button type="button" data-k="ln">ln</button><button type="button" data-k="log">log</button><button type="button" data-k="inv">1/x</button><button type="button" data-k="fact">x!</button><button type="button" data-k="cbrt">∛</button><button type="button" data-k="2nd">2nd</button><button type="button" data-k="deg">Deg</button><button type="button" data-k="abs">|x|</button><button type="button" data-k="cube">x³</button><button type="button" data-k="rand">Rand</button></div><div class="keys" id="cKeys"><button type="button" class="f" data-k="ac">AC</button><button type="button" class="f" data-k="bk">⌫</button><button type="button" class="f" data-k="pct">%</button><button type="button" class="o" data-k="/">÷</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="o" data-k="*">×</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="o" data-k="-">−</button><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="o" data-k="+">+</button><button type="button" class="f" data-k="neg">±</button><button type="button" data-k="0">0</button><button type="button" data-k=".">,</button><button type="button" class="eq" data-k="=">=</button></div></div></div>
-<div class="cover lock" id="lock" hidden><form class="card" id="fLock" autocomplete="off"><h2 id="tLockH"></h2><p id="tLockP"></p><label class="sr" for="pinIn" id="tPinL"></label><input class="pin" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><div class="rowb"><button class="btn" id="bUnlock" type="submit"></button></div><button class="archt" id="bForgot" type="button" style="margin-top:10px"></button></form></div>
-<dialog id="dPin"><form class="card" id="fPin" method="dialog"><h2 id="tPinH"></h2><p id="tPinP"></p><label for="pin0" id="tPin0" hidden></label><input class="pin" id="pin0" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" hidden><label for="pin1" id="tPin1"></label><input class="pin" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label for="pin2" id="tPin2" style="margin-top:10px"></label><input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><label for="pin3" id="tPin3" style="margin-top:10px"></label><input class="pin" id="pin3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><p class="small" id="tPin3S" style="margin:6px 0 0"></p><label for="pin4" id="tPin4" style="margin-top:10px"></label><input class="pin" id="pin4" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><p class="small" id="tPin4S" style="margin:6px 0 0"></p><div class="set" hidden><span id="tCamo"></span><button class="sw" id="swCamo" type="button" role="switch" aria-checked="true" aria-labelledby="tCamo"></button></div><div class="set"><span id="tWipe"></span><button class="sw" id="swWipe" type="button" role="switch" aria-checked="false" aria-labelledby="tWipe"></button></div><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bPinNo"></button><button class="btn" value="ok" id="bPinOk"></button></div></form></dialog>
+<div class="cover lock" id="lock" hidden><form class="card" id="fLock" autocomplete="off"><h2 id="tLockH"></h2><p id="tLockP"></p><label class="sr" for="pinIn" id="tPinL"></label><input class="pin" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off"><div class="rowb"><button class="btn" id="bUnlock" type="submit"></button></div><button class="archt" id="bForgot" type="button" style="margin-top:10px"></button></form></div>
+<dialog id="dPin"><form class="card" id="fPin" method="dialog"><h2 id="tPinH"></h2><p id="tPinP"></p><label for="pin0" id="tPin0" hidden></label><input class="pin" id="pin0" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" hidden><label for="pin1" id="tPin1"></label><input class="pin" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off"><label for="pin2" id="tPin2" style="margin-top:10px"></label><input class="pin" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off"><label for="pin3" id="tPin3" style="margin-top:10px"></label><input class="pin" id="pin3" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off"><p class="small" id="tPin3S" style="margin:6px 0 0"></p><label for="pin4" id="tPin4" style="margin-top:10px"></label><input class="pin" id="pin4" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off"><p class="small" id="tPin4S" style="margin:6px 0 0"></p><div class="set" hidden><span id="tCamo"></span><button class="sw" id="swCamo" type="button" role="switch" aria-checked="true" aria-labelledby="tCamo"></button></div><div class="set"><span id="tWipe"></span><button class="sw" id="swWipe" type="button" role="switch" aria-checked="false" aria-labelledby="tWipe"></button></div><div class="rowb"><button class="btn alt" value="cancel" formnovalidate id="bPinNo"></button><button class="btn" value="ok" id="bPinOk"></button></div></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+if(window.top!==window.self){document.documentElement.innerHTML='';throw new Error('frame')}
 {
 const T={
 es:{homeH:'Habla en privado, solo con quien tú elijas',homeP:'Crea un chat, comparte el enlace y acepta a cada persona antes de que pueda leer o escribir. Sin cuentas, sin fotos de perfil, desde cualquier país.',
@@ -453,7 +454,7 @@ joinH:'Te invitaron a un chat',joinP:'Elige un nombre (puede ser anónimo) y pid
 waitH:'Esperando que te acepten',waitP:'Tu solicitud llegó. En cuanto quien creó el chat te acepte, se abrirá la conversación aquí mismo. Puedes dejar esta página abierta.',resend:'Enviar la solicitud otra vez',
 deniedH:'No te aceptaron',deniedP:'Quien creó este chat no aceptó tu solicitud.',removedH:'Ya no estás en este chat',removedP:'Quien creó el chat te quitó de la conversación.',home:'Ir al inicio',
 nameH:'Tu nombre',nameL:'Cómo te verán los demás',ok:'Guardar',cancel:'Cancelar',
-shareH:'Invitar a alguien',shareP:'Envía el enlace por WhatsApp, Telegram, Messenger o donde quieras. Quien lo abra quedará en espera hasta que tú lo aceptes.',linkL:'Enlace del chat',copy:'Copiar enlace',more:'Más opciones',close:'Cerrar',shareS:'Tener el enlace no basta para entrar: tú decides quién pasa.',
+shareH:'Invitar a alguien',shareP:'Cópialo o compártelo por la app que quieras. Quien lo abra quedará en espera hasta que tú lo aceptes. Mejor envíalo por una app con cifrado de punta a punta.',shareB:'Compartir',linkL:'Enlace del chat',copy:'Copiar enlace',more:'Más opciones',close:'Cerrar',shareS:'Tener el enlace no basta para entrar: tú decides quién pasa.',oldChat:'Este chat es de una versión anterior y ya no recibe mensajes. Crea uno nuevo y comparte el enlace nuevo. Puedes quitar este del teléfono desde el menú.',oldH:'Chat de una versión anterior',oldP:'Pide a quien te invitó un enlace nuevo.',
 peopleH:'Personas',reqH:'Quieren entrar',memH:'En el chat',accept:'Aceptar',deny:'Rechazar',remove:'Quitar',lock:'Cerrar invitaciones (rechazar nuevas solicitudes)',creator:'Creador',youTag:'tú',
 menuH:'Opciones',invRow:'Invitar personas',invite:'Invitar',renRow:'Tu nombre',rename:'Cambiar',ttl:'Mensajes temporales',ttlOpts:[['0','Desactivados'],['t60000','1 minuto'],['t120000','2 minutos'],['t180000','3 minutos'],['t300000','5 minutos'],['t3600000','1 hora'],['t86400000','24 horas'],['t604800000','7 días'],['r30000','Al leerlo · 30 segundos'],['r60000','Al leerlo · 1 minuto'],['r300000','Al leerlo · 5 minutos']],onceTxt:'Mensaje de una vez',onceTL:'Enviar el próximo mensaje de una sola vez',phOnce:'mensaje de una vez…',onceTN:'Al cerrarlo se borra y no podrás verlo otra vez.',rdWait:'Se borra al leerlo',notif:'Avisos en este dispositivo',sound:'Sonido',lang:'Idioma',clear:'Vaciar chat en este dispositivo',clearB:'Vaciar',
 menuS:'El historial se guarda solo en tus dispositivos. El servidor guarda los mensajes cifrados hasta 12 horas, y las fotos y notas de voz hasta 3 horas.',
@@ -467,7 +468,7 @@ copied:'Copiado',copyFail:'Mantén pulsado el enlace para copiarlo',bad:'Este en
 newReq:' quiere entrar al chat',joined:' entró al chat',left:' salió del chat',ttlSet:'Mensajes temporales: ',pinned:'Fijado',
 micNo:'No se pudo usar el micrófono. Revisa los permisos del navegador.',notifNo:'Este navegador no permite avisos. En iPhone, agrega la página a la pantalla de inicio.',tooBig:'La foto es demasiado grande.',upFail:'No se pudo subir el archivo.',
 askRemove:'¿Quitar a esta persona?',askRemoveP:'Ya no podrá leer los mensajes nuevos. Se cambia la llave del chat para todos los demás.',askClear:'¿Vaciar el chat en este dispositivo?',askClearP:'Se borra solo tu copia. Las demás personas conservan la suya.',yes:'Sí',no:'No',
-cBas:'Básica',cSci:'Científica',cConv:'Convertir',cCat:'Tipo de medida',cFrom:'Convertir de',cTo:'Convertir a',cSwap:'Intercambiar unidades',cClear:'Borrar',cBk:'Borrar último',cDiv:'Dividir',cMul:'Multiplicar',cSub:'Restar',cAdd:'Sumar',cNeg:'Cambiar signo',cDec:'Decimal',cEq:'Igual',onceL:'Enlace de un solo uso',onceLS:'Sirve solo para la primera persona que lo abra. Si lo reenvía, a otra persona no le funciona. Cada vez que tocas Invitar se crea uno nuevo.',usedH:'Este enlace ya fue usado',usedP:'Era de un solo uso. Pídele a quien te lo envió un enlace nuevo.',lockA:'Bloquear al salir de la app',lockAOpts:[['0','Al instante'],['15000','A los 15 segundos'],['60000','Al minuto'],['300000','A los 5 minutos']],updRow:'Hay una actualización',updB:'Actualizar',ver:'Versión ',stH:'Visitas (anónimas)',stOpen:'Veces que se abrió',stDev:'Teléfonos o computadoras distintos',stInv:'Enlaces de invitación abiertos',stReq:'Solicitudes para entrar',stNew:'Chats creados',stIos:'Desde iPhone',stAnd:'Desde Android',stPc:'Desde computadora',stApp:'Abierta como app instalada',stDays:'Últimos 7 días',stNote:'Solo son números. No se guardan nombres, mensajes ni quién es cada persona. Incluye tus propias visitas.',stErr:'No se pudo cargar. Revisa tu conexión.',stLoad:'Cargando…',qWho:'Persona',qAll:'Todas las personas',qFirst:'⇤ Primero',qLast:'Último ⇥',qFirstL:'Ir al primer mensaje',qLastL:'Ir al último mensaje',qN1:' mensaje',qN:' mensajes',qNone:'Sin mensajes',qTip:'Toca un mensaje para verlo en la conversación.',emojiL:'Emoji',moreL:'Más opciones',searchRow:'Buscar mensajes',secChat:'Este chat',secPriv:'Privacidad',secDev:'Este teléfono',peekL:'Mostrar el texto en la lista de chats',about:'Blackout',hide2:'Toca dos veces arriba para ocultar al instante',homeH2:'Habla solo con quien elijas',homeP2:'Sin cuenta, sin número y sin rastro. Tú decides quién entra.',featsL:'Ver todo lo que incluye',newChatsL:'Nuevo chat',bkRow:'Copia de seguridad cifrada',bkB:'Abrir',dgRow:'Ícono en la pantalla de inicio',dgB:'Elegir',tapOpen:'Toca para abrir',bkP:'Guarda tus chats en un archivo protegido con una contraseña. Sirve para pasarlos a otro teléfono o no perderlos.',bkPass:'Contraseña del archivo (mínimo 6 caracteres)',bkMedia:'Incluir fotos y audios',bkExp:'Guardar copia',bkImp:'Cargar copia',bkS:'Sin esa contraseña nadie puede abrir el archivo, ni tú: guárdala bien.',bkShort:'Usa una contraseña de al menos 6 caracteres',bkDone:'Copia guardada',bkBad:'Contraseña incorrecta o archivo dañado',bkAsk:'¿Cargar esta copia?',bkAskP:'Se agregan los chats de la copia a este teléfono. Lo que ya tienes con el mismo chat se reemplaza.',bkOk:'Copia cargada',bkBusy:'Procesando…',dgP:'Elige cómo aparece en tu pantalla de inicio. Al abrirlo se verá esa app y funcionará de verdad; tu PIN abre los chats.',dgS:'Luego: en iPhone toca Compartir → Agregar a inicio. En Android toca ⋮ → Agregar a la pantalla principal. En iPhone cada ícono guarda sus chats por separado: usa uno solo.',dgCalc:'Calculadora',dgNotes:'Notas',dgNow:'Actual',iosTip:'Más privado en iPhone: primero agrega esta página a tu pantalla de inicio (Compartir → Agregar a inicio), ábrela desde el ícono y pega ahí este enlace.',pasteL:'¿Te enviaron un enlace? Pégalo aquí',pasteB:'Abrir',pasteBad:'Ese enlace no es válido',notesT:'Notas',nSearch:'Buscar',nNew:'Nueva nota',nBack:'Notas',nDone:'OK',nCount1:' nota',nCountN:' notas',nEmpty:'Nota vacía',nSeed1:'Lista del súper\nLeche\nPan\nHuevos\nArroz\nFruta',nSeed2:'Ideas\nOrganizar el escritorio\nLlamar al dentista el lunes',pmDoc:'Documento',pmPoll:'Encuesta',pmLoc:'Ubicación',pmStk:'Stickers',pmSched:'Programar',docMsg:'Documento',pollMsg:'Encuesta',locMsg:'Ubicación',stkMsg:'Sticker',fwd:'Reenviar',fwded:'Reenviado',fwdH:'Reenviar a…',fwdNone:'Todavía no tienes chats activos',pollH:'Nueva encuesta',pollQ:'Pregunta',pollOpt:'Opción ',pollAdd:'+ Agregar opción',pollMulti:'Permitir varias respuestas',pollOk:'Crear',pollNeed:'Escribe la pregunta y al menos 2 opciones',votes1:' voto',votesN:' votos',pollTip:'Toca una opción para votar',locAsk:'¿Enviar tu ubicación?',locAskP:'Se comparte tu ubicación de este momento, cifrada, solo con este chat.',locNo:'No se pudo obtener la ubicación',locOpen:'Ver en el mapa',schedH:'Programar mensaje',schedP:'Elige cuándo se envía. Llega aunque cierres la app.',schedWhen:'Enviar',schedOpts:[[0,'Elegir día y hora…'],[6e5,'En 10 minutos'],[18e5,'En 30 minutos'],[36e5,'En 1 hora'],[108e5,'En 3 horas'],[288e5,'En 8 horas']],schedDT:'Día y hora de envío',schedBad:'Elige una hora entre 1 minuto y 3 días desde ahora',schedCancel:'Cancelar envío programado',schedSendNow:'Enviar ahora',schedTip:'Consejo: mantén presionado el botón de enviar para programar.',schedFor:'Se enviará: ',schedOk:'Programar',schedNeed:'Primero escribe el mensaje',schedAt:'Programado · ',docBig:'El archivo pasa de 15 MB',docTap:'Toca para abrir',pin0:'PIN actual',pin4:'PIN señuelo (opcional)',pin4S:'Abre la app vacía, como si nunca la hubieras usado. Tus chats reales quedan ocultos y a salvo.',pinMust:'Crea tu PIN',pinMustP:'Este teléfono necesita un PIN para que nadie más abra tus chats. Para entrar lo escribes en la calculadora y tocas = (o en una nota y tocas OK).',pinChg:'Cambiar PIN',pinChgP:'Escribe tu PIN actual y el nuevo.',pinChgOk:'PIN cambiado',pinSame2:'El PIN señuelo debe ser distinto',kbL:'Teclado discreto (sin autocorrector ni sugerencias)',flipL:'Ocultar al voltear el teléfono boca abajo',flipNo:'Este teléfono no permite detectar el giro',scRow:'Código de seguridad',scB:'Ver',scH:'Código de seguridad',scP:'Compárenlo en persona o por llamada. Si es igual en los dos teléfonos, nadie más está en medio de la conversación.',tipsRow:'Consejos de privacidad',tipsB:'Ver',tipsL:['Después de instalar el ícono, borra este enlace del historial del navegador y del chat donde lo recibiste.','Usa el ícono de la pantalla de inicio, no el navegador.','Activa el Relay privado de iCloud o una VPN gratuita para ocultar tu dirección de internet.','Los documentos que descargas quedan en la app Archivos: bórralos después de verlos.','Nadie puede impedir una captura de pantalla: para lo delicado usa mensajes de una sola vez.','Ten mensajes temporales activados y un PIN de pánico.','Si alguien te obliga a abrirla, usa el PIN señuelo: se ve vacía.'],destroyRow:'Destruir chat para todos',destroyB:'Destruir',destroyAsk:'¿Destruir este chat?',destroyP:'Se borra de los teléfonos de todas las personas del chat, con sus fotos y archivos. No se puede deshacer.',destroyed:'Este chat ya no existe',dropRow:'Borrar chat de este teléfono',dropB:'Borrar',dropAsk:'¿Borrar este chat de tu teléfono?',dropP:'Se borran los mensajes, fotos y archivos de este teléfono. Las demás personas conservan su copia.',stOff:'El contador está apagado para más privacidad: la app no se conecta a ningún servicio de conteo.',secView:'Si alguien está a tu lado',hideTypeL:'Escritura oculta (••••)',holdL:'Ver solo mientras mantienes el dedo',idleL:'Tapar si no tocas la pantalla',idleOpts:[['0','Nunca'],['30000','30 segundos'],['60000','1 minuto'],['120000','2 minutos']],photoBL:'Fotos tapadas hasta tocarlas',dimL:'Pantalla discreta (letra pequeña, poco contraste)',triL:'Tapar al tocar con 3 dedos',initL:'Mostrar solo iniciales de los nombres',buzzL:'Avisar solo con vibración (Android)',showTxt:'Ver lo escrito',newMsg:'Nuevo mensaje',tabTitle:'Calculadora',pin3:'PIN de pánico (opcional)',pin3S:'Si alguien te obliga a abrirla, escribe este PIN: se borra todo en silencio.',camo:'Abrir como calculadora (escribe tu PIN y = para entrar)',wipe:'Borrar todo tras 10 intentos fallidos',pinSame:'El PIN de pánico debe ser distinto',pinOffAsk:'Escribe tu PIN para desactivar la protección',pinOnCamo:'Listo. Desde ahora se abre como calculadora: escribe tu PIN y luego =',secOn:'Protección activada: tus mensajes en este dispositivo quedan cifrados con tu PIN.',wipeLeft:' intentos antes de borrar todo',decoyBack:'Toca dos veces la pantalla de la calculadora para volver.',hideL:'Ocultar pantalla ahora',pinRow:'PIN, cifrado y camuflaje',blur:'Desenfocar mensajes (toca para ver y otra vez para tapar)',curt:'Tapar la pantalla al salir de la app',ghost:'Modo fantasma (no mostrar en línea, visto ni escribiendo)',lockH:'Bloqueado',lockP:'Escribe tu PIN para entrar.',pinL:'PIN',unlock:'Entrar',forgot:'Olvidé mi PIN',pinH:'Crear PIN',pinP:'De 4 a 8 números. Cifra tus chats en este dispositivo y se pide al abrir y al volver a la app. Si lo olvidas, no se puede recuperar.',pin1:'PIN nuevo',pin2:'Repite el PIN',pinBad:'PIN incorrecto',pinWait:'Demasiados intentos. Espera 30 segundos.',pinShort:'Usa de 4 a 8 números',pinMismatch:'Los PIN no coinciden',pinOn:'PIN activado',pinOff:'PIN desactivado',askForgot:'¿Borrar todo en este dispositivo?',askForgotP:'Se borran tus chats y mensajes de este dispositivo y el PIN. Las demás personas conservan los suyos.',decoyTip:'Para volver, toca dos veces el título.',decoyT:'Notas',decoyDone:'Listo',decoyPh:'Nota nueva',hiddenMembers:' personas en este chat',back:'Mis chats',listH:'Mis chats',newChat:'Nuevo chat',arch:'Archivados',archRow:'Archivar este chat (se guarda, no se borra)',archB:'Archivar',unarch:'Desarchivar',aliasRow:'Nombre del chat',aliasB:'Cambiar',aliasH:'Nombre del chat',aliasP:'Solo se ve en este dispositivo. Por ejemplo: Ana, Trabajo, Familia.',aliasL:'Nombre del chat',newChatT:'Chat nuevo',stPending:'Esperando que te acepten',stDenied:'No te aceptaron',stRemoved:'Ya no estás en este chat',wantIn:' quiere entrar',wantInN:' quieren entrar',archived:'Chat archivado',newMsg1:' mensaje nuevo',newMsgsN:' mensajes nuevos',unarchived:'Chat desarchivado',from:'de ',lockedOn:'Invitaciones cerradas',
+cBas:'Básica',cSci:'Científica',cConv:'Convertir',cCat:'Tipo de medida',cFrom:'Convertir de',cTo:'Convertir a',cSwap:'Intercambiar unidades',cClear:'Borrar',cBk:'Borrar último',cDiv:'Dividir',cMul:'Multiplicar',cSub:'Restar',cAdd:'Sumar',cNeg:'Cambiar signo',cDec:'Decimal',cEq:'Igual',onceL:'Enlace de un solo uso',onceLS:'Sirve solo para la primera persona que lo abra. Si lo reenvía, a otra persona no le funciona. Cada vez que tocas Invitar se crea uno nuevo.',usedH:'Este enlace ya fue usado',usedP:'Era de un solo uso. Pídele a quien te lo envió un enlace nuevo.',lockA:'Bloquear al salir de la app',lockAOpts:[['0','Al instante'],['15000','A los 15 segundos'],['60000','Al minuto'],['300000','A los 5 minutos']],updRow:'Hay una actualización',updB:'Actualizar',ver:'Versión ',stH:'Visitas (anónimas)',stOpen:'Veces que se abrió',stDev:'Teléfonos o computadoras distintos',stInv:'Enlaces de invitación abiertos',stReq:'Solicitudes para entrar',stNew:'Chats creados',stIos:'Desde iPhone',stAnd:'Desde Android',stPc:'Desde computadora',stApp:'Abierta como app instalada',stDays:'Últimos 7 días',stNote:'Solo son números. No se guardan nombres, mensajes ni quién es cada persona. Incluye tus propias visitas.',stErr:'No se pudo cargar. Revisa tu conexión.',stLoad:'Cargando…',qWho:'Persona',qAll:'Todas las personas',qFirst:'⇤ Primero',qLast:'Último ⇥',qFirstL:'Ir al primer mensaje',qLastL:'Ir al último mensaje',qN1:' mensaje',qN:' mensajes',qNone:'Sin mensajes',qTip:'Toca un mensaje para verlo en la conversación.',emojiL:'Emoji',moreL:'Más opciones',searchRow:'Buscar mensajes',secChat:'Este chat',secPriv:'Privacidad',secDev:'Este teléfono',peekL:'Mostrar el texto en la lista de chats',about:'Blackout',hide2:'Toca dos veces arriba para ocultar al instante',homeH2:'Habla solo con quien elijas',homeP2:'Sin cuenta, sin número y sin rastro. Tú decides quién entra.',featsL:'Ver todo lo que incluye',newChatsL:'Nuevo chat',bkRow:'Copia de seguridad cifrada',bkB:'Abrir',dgRow:'Ícono en la pantalla de inicio',dgB:'Elegir',tapOpen:'Toca para abrir',bkP:'Guarda tus chats en un archivo protegido con una contraseña. Sirve para pasarlos a otro teléfono o no perderlos.',bkPass:'Contraseña del archivo (mínimo 6 caracteres)',bkMedia:'Incluir fotos y audios',bkExp:'Guardar copia',bkImp:'Cargar copia',bkS:'Sin esa contraseña nadie puede abrir el archivo, ni tú: guárdala bien.',bkShort:'Usa una contraseña de al menos 6 caracteres',bkDone:'Copia guardada',bkBad:'Contraseña incorrecta o archivo dañado',bkAsk:'¿Cargar esta copia?',bkAskP:'Se agregan los chats de la copia a este teléfono. Lo que ya tienes con el mismo chat se reemplaza.',bkOk:'Copia cargada',bkBusy:'Procesando…',dgP:'Elige cómo aparece en tu pantalla de inicio. Al abrirlo se verá esa app y funcionará de verdad; tu PIN abre los chats.',dgS:'Luego: en iPhone toca Compartir → Agregar a inicio. En Android toca ⋮ → Agregar a la pantalla principal. En iPhone cada ícono guarda sus chats por separado: usa uno solo.',dgCalc:'Calculadora',dgNotes:'Notas',dgNow:'Actual',iosTip:'Más privado en iPhone: primero agrega esta página a tu pantalla de inicio (Compartir → Agregar a inicio), ábrela desde el ícono y pega ahí este enlace.',pasteL:'¿Te enviaron un enlace? Pégalo aquí',pasteB:'Abrir',pasteBad:'Ese enlace no es válido',notesT:'Notas',nSearch:'Buscar',nNew:'Nueva nota',nBack:'Notas',nDone:'OK',nCount1:' nota',nCountN:' notas',nEmpty:'Nota vacía',nSeed1:'Lista del súper\nLeche\nPan\nHuevos\nArroz\nFruta',nSeed2:'Ideas\nOrganizar el escritorio\nLlamar al dentista el lunes',pmDoc:'Documento',pmPoll:'Encuesta',pmLoc:'Ubicación',pmStk:'Stickers',pmSched:'Programar',docMsg:'Documento',pollMsg:'Encuesta',locMsg:'Ubicación',stkMsg:'Sticker',fwd:'Reenviar',fwded:'Reenviado',fwdH:'Reenviar a…',fwdNone:'Todavía no tienes chats activos',pollH:'Nueva encuesta',pollQ:'Pregunta',pollOpt:'Opción ',pollAdd:'+ Agregar opción',pollMulti:'Permitir varias respuestas',pollOk:'Crear',pollNeed:'Escribe la pregunta y al menos 2 opciones',votes1:' voto',votesN:' votos',pollTip:'Toca una opción para votar',locAsk:'¿Enviar tu ubicación?',locAskP:'Se comparte tu ubicación de este momento, cifrada, solo con este chat.',locNo:'No se pudo obtener la ubicación',locOpen:'Ver en el mapa',schedH:'Programar mensaje',schedP:'Elige cuándo se envía. Llega aunque cierres la app.',schedWhen:'Enviar',schedOpts:[[0,'Elegir día y hora…'],[6e5,'En 10 minutos'],[18e5,'En 30 minutos'],[36e5,'En 1 hora'],[108e5,'En 3 horas'],[288e5,'En 8 horas']],schedDT:'Día y hora de envío',schedBad:'Elige una hora entre 1 minuto y 3 días desde ahora',schedCancel:'Cancelar envío programado',schedSendNow:'Enviar ahora',schedTip:'Consejo: mantén presionado el botón de enviar para programar.',schedFor:'Se enviará: ',schedOk:'Programar',schedNeed:'Primero escribe el mensaje',schedAt:'Programado · ',docBig:'El archivo pasa de 13 MB',docTap:'Toca para abrir',pin0:'PIN actual',pin4:'PIN señuelo (opcional)',pin4S:'Abre la app vacía, como si nunca la hubieras usado. Tus chats reales quedan ocultos y a salvo.',pinMust:'Crea tu PIN',pinMustP:'Este teléfono necesita un PIN para que nadie más abra tus chats. Para entrar lo escribes en la calculadora y tocas = (o en una nota y tocas OK).',pinChg:'Cambiar PIN',pinChgP:'Escribe tu PIN actual y el nuevo.',pinChgOk:'PIN cambiado',pinSame2:'El PIN señuelo debe ser distinto',kbL:'Teclado discreto (sin autocorrector ni sugerencias)',flipL:'Ocultar al voltear el teléfono boca abajo',flipNo:'Este teléfono no permite detectar el giro',scRow:'Código de seguridad',scB:'Ver',scH:'Código de seguridad',scP:'Compárenlo en persona o por llamada. Si es igual en los dos teléfonos, nadie más está en medio de la conversación. Cambia cada día.',tipsRow:'Consejos de privacidad',tipsB:'Ver',tipsL:['Después de instalar el ícono, borra este enlace del historial del navegador y del chat donde lo recibiste.','Usa el ícono de la pantalla de inicio, no el navegador.','Activa el Relay privado de iCloud o una VPN gratuita para ocultar tu dirección de internet.','Los documentos que descargas quedan en la app Archivos: bórralos después de verlos.','Nadie puede impedir una captura de pantalla: para lo delicado usa mensajes de una sola vez.','Ten mensajes temporales activados y un PIN de pánico.','Si alguien te obliga a abrirla, usa el PIN señuelo: se ve vacía.'],destroyRow:'Destruir chat para todos',destroyB:'Destruir',destroyAsk:'¿Destruir este chat?',destroyP:'Se borra de los teléfonos de todas las personas del chat, con sus fotos y archivos. No se puede deshacer.',destroyed:'Este chat ya no existe',dropRow:'Borrar chat de este teléfono',dropB:'Borrar',dropAsk:'¿Borrar este chat de tu teléfono?',dropP:'Se borran los mensajes, fotos y archivos de este teléfono. Las demás personas conservan su copia.',stOff:'El contador está apagado para más privacidad: la app no se conecta a ningún servicio de conteo.',secView:'Si alguien está a tu lado',hideTypeL:'Escritura oculta (••••)',holdL:'Ver solo mientras mantienes el dedo',idleL:'Tapar si no tocas la pantalla',idleOpts:[['0','Nunca'],['30000','30 segundos'],['60000','1 minuto'],['120000','2 minutos']],photoBL:'Fotos tapadas hasta tocarlas',dimL:'Pantalla discreta (letra pequeña, poco contraste)',triL:'Tapar al tocar con 3 dedos',initL:'Mostrar solo iniciales de los nombres',buzzL:'Avisar solo con vibración (Android)',showTxt:'Ver lo escrito',newMsg:'Nuevo mensaje',tabTitle:'Calculadora',pin3:'PIN de pánico (opcional)',pin3S:'Si alguien te obliga a abrirla, escribe este PIN: se borra todo en silencio.',camo:'Abrir como calculadora (escribe tu PIN y = para entrar)',wipe:'Borrar todo tras 10 intentos fallidos',pinSame:'El PIN de pánico debe ser distinto',pinOffAsk:'Escribe tu PIN para desactivar la protección',pinOnCamo:'Listo. Desde ahora se abre como calculadora: escribe tu PIN y luego =',secOn:'Protección activada: tus mensajes en este dispositivo quedan cifrados con tu PIN.',wipeLeft:' intentos antes de borrar todo',decoyBack:'Toca dos veces la pantalla de la calculadora para volver.',hideL:'Ocultar pantalla ahora',pinRow:'PIN, cifrado y camuflaje',blur:'Desenfocar mensajes (toca para ver y otra vez para tapar)',curt:'Tapar la pantalla al salir de la app',ghost:'Modo fantasma (no mostrar en línea, visto ni escribiendo)',lockH:'Bloqueado',lockP:'Escribe tu PIN para entrar.',pinL:'PIN',unlock:'Entrar',forgot:'Olvidé mi PIN',pinH:'Crear PIN',pinP:'De 4 a 12 números (mejor 8 o más). Cifra tus chats en este dispositivo y se pide al abrir y al volver a la app. Si lo olvidas, no se puede recuperar.',pin1:'PIN nuevo',pin2:'Repite el PIN',pinBad:'PIN incorrecto',pinWait:'Demasiados intentos. Espera un momento.',pinUpg:'Cambia tu PIN una vez (menú › PIN) para activar la protección nueva.',pinShort:'Usa de 4 a 12 números',pinMismatch:'Los PIN no coinciden',pinOn:'PIN activado',pinOff:'PIN desactivado',askForgot:'¿Borrar todo en este dispositivo?',askForgotP:'Se borran tus chats y mensajes de este dispositivo y el PIN. Las demás personas conservan los suyos.',decoyTip:'Para volver, toca dos veces el título.',decoyT:'Notas',decoyDone:'Listo',decoyPh:'Nota nueva',hiddenMembers:' personas en este chat',back:'Mis chats',listH:'Mis chats',newChat:'Nuevo chat',arch:'Archivados',archRow:'Archivar este chat (se guarda, no se borra)',archB:'Archivar',unarch:'Desarchivar',aliasRow:'Nombre del chat',aliasB:'Cambiar',aliasH:'Nombre del chat',aliasP:'Solo se ve en este dispositivo. Por ejemplo: Ana, Trabajo, Familia.',aliasL:'Nombre del chat',newChatT:'Chat nuevo',stPending:'Esperando que te acepten',stDenied:'No te aceptaron',stRemoved:'Ya no estás en este chat',wantIn:' quiere entrar',wantInN:' quieren entrar',archived:'Chat archivado',newMsg1:' mensaje nuevo',newMsgsN:' mensajes nuevos',unarchived:'Chat desarchivado',from:'de ',lockedOn:'Invitaciones cerradas',
 animals:['Colibrí','Jaguar','Cóndor','Delfín','Lince','Búho','Tucán','Zorro','Halcón','Manatí','Puma','Gacela'],adj:['azul','sereno','veloz','alegre','curioso','valiente','tranquilo','brillante']},
 en:{homeH:'Talk privately, only with the people you choose',homeP:'Create a chat, share the link and approve each person before they can read or write. No accounts, no profile photos, from any country.',
 create:'Create a chat',homeS:'End-to-end encrypted: not even the server can read the messages.',
@@ -476,7 +477,7 @@ joinH:'You were invited to a chat',joinP:'Pick a name (it can be anonymous) and 
 waitH:'Waiting to be accepted',waitP:'Your request arrived. As soon as the chat creator accepts you, the conversation will open right here. You can keep this page open.',resend:'Send the request again',
 deniedH:'You were not accepted',deniedP:'The creator of this chat did not accept your request.',removedH:'You are no longer in this chat',removedP:'The chat creator removed you from the conversation.',home:'Go to start',
 nameH:'Your name',nameL:'How others will see you',ok:'Save',cancel:'Cancel',
-shareH:'Invite someone',shareP:'Send the link by WhatsApp, Telegram, Messenger or anywhere. Whoever opens it will wait until you accept them.',linkL:'Chat link',copy:'Copy link',more:'More options',close:'Close',shareS:'Having the link is not enough to get in: you decide who joins.',
+shareH:'Invite someone',shareP:'Copy it or share it with any app. Whoever opens it will wait until you accept them. Better use an app with end-to-end encryption.',shareB:'Share',linkL:'Chat link',copy:'Copy link',more:'More options',close:'Close',shareS:'Having the link is not enough to get in: you decide who joins.',oldChat:'This chat is from an older version and no longer receives messages. Create a new one and share the new link. You can remove this one from the phone in the menu.',oldH:'Chat from an older version',oldP:'Ask whoever invited you for a new link.',
 peopleH:'People',reqH:'Want to join',memH:'In the chat',accept:'Accept',deny:'Decline',remove:'Remove',lock:'Close invitations (decline new requests)',creator:'Creator',youTag:'you',
 menuH:'Options',invRow:'Invite people',invite:'Invite',renRow:'Your name',rename:'Change',ttl:'Disappearing messages',ttlOpts:[['0','Off'],['t60000','1 minute'],['t120000','2 minutes'],['t180000','3 minutes'],['t300000','5 minutes'],['t3600000','1 hour'],['t86400000','24 hours'],['t604800000','7 days'],['r30000','After reading · 30 seconds'],['r60000','After reading · 1 minute'],['r300000','After reading · 5 minutes']],onceTxt:'View-once message',onceTL:'Send the next message as view-once',phOnce:'view-once message…',onceTN:'When you close it, it is deleted and cannot be seen again.',rdWait:'Deletes after reading',notif:'Alerts on this device',sound:'Sound',lang:'Language',clear:'Clear chat on this device',clearB:'Clear',
 menuS:'The history is kept only on your devices. The server keeps encrypted messages for up to 12 hours, and photos and voice notes for up to 3 hours.',
@@ -490,7 +491,7 @@ copied:'Copied',copyFail:'Press and hold the link to copy it',bad:'This link is 
 newReq:' wants to join the chat',joined:' joined the chat',left:' left the chat',ttlSet:'Disappearing messages: ',pinned:'Pinned',
 micNo:'Could not use the microphone. Check the browser permissions.',notifNo:'This browser does not allow alerts. On iPhone, add the page to the Home Screen.',tooBig:'The photo is too large.',upFail:'Could not upload the file.',
 askRemove:'Remove this person?',askRemoveP:'They will no longer read new messages. The chat key changes for everyone else.',askClear:'Clear the chat on this device?',askClearP:'Only your copy is deleted. Others keep theirs.',yes:'Yes',no:'No',
-cBas:'Basic',cSci:'Scientific',cConv:'Convert',cCat:'Measurement type',cFrom:'Convert from',cTo:'Convert to',cSwap:'Swap units',cClear:'Clear',cBk:'Delete last',cDiv:'Divide',cMul:'Multiply',cSub:'Subtract',cAdd:'Add',cNeg:'Change sign',cDec:'Decimal',cEq:'Equals',onceL:'One-time link',onceLS:'It works only for the first person who opens it. If they forward it, it will not work for anyone else. A new one is created every time you tap Invite.',usedH:'This link was already used',usedP:'It was a one-time link. Ask the person who sent it for a new link.',lockA:'Lock when leaving the app',lockAOpts:[['0','Immediately'],['15000','After 15 seconds'],['60000','After 1 minute'],['300000','After 5 minutes']],updRow:'An update is available',updB:'Update',ver:'Version ',stH:'Visits (anonymous)',stOpen:'Times opened',stDev:'Different phones or computers',stInv:'Invitation links opened',stReq:'Requests to join',stNew:'Chats created',stIos:'From iPhone',stAnd:'From Android',stPc:'From a computer',stApp:'Opened as an installed app',stDays:'Last 7 days',stNote:'Only numbers. No names, messages or identities are stored. Includes your own visits.',stErr:'Could not load. Check your connection.',stLoad:'Loading…',qWho:'Person',qAll:'Everyone',qFirst:'⇤ First',qLast:'Last ⇥',qFirstL:'Go to the first message',qLastL:'Go to the last message',qN1:' message',qN:' messages',qNone:'No messages',qTip:'Tap a message to see it in the conversation.',emojiL:'Emoji',moreL:'More options',searchRow:'Search messages',secChat:'This chat',secPriv:'Privacy',secDev:'This phone',peekL:'Show message text in the chat list',about:'Blackout',hide2:'Double-tap the top bar to hide instantly',homeH2:'Talk only with who you choose',homeP2:'No account, no number, no trace. You decide who gets in.',featsL:'See everything included',newChatsL:'New chat',bkRow:'Encrypted backup',bkB:'Open',dgRow:'Home screen icon',dgB:'Choose',tapOpen:'Tap to open',bkP:'Save your chats in a password-protected file. Use it to move them to another phone or to avoid losing them.',bkPass:'File password (at least 6 characters)',bkMedia:'Include photos and audio',bkExp:'Save backup',bkImp:'Load backup',bkS:'Without that password nobody can open the file, not even you: keep it safe.',bkShort:'Use a password of at least 6 characters',bkDone:'Backup saved',bkBad:'Wrong password or damaged file',bkAsk:'Load this backup?',bkAskP:'The chats in the backup are added to this phone. Anything you already have for the same chat is replaced.',bkOk:'Backup loaded',bkBusy:'Working…',dgP:'Choose how it appears on your home screen. When opened it shows that app and it really works; your PIN opens the chats.',dgS:'Then: on iPhone tap Share → Add to Home Screen. On Android tap ⋮ → Add to Home screen. On iPhone each icon keeps its chats separately: use only one.',dgCalc:'Calculator',dgNotes:'Notes',dgNow:'Current',iosTip:'More private on iPhone: first add this page to your home screen (Share → Add to Home Screen), open it from the icon and paste this link there.',pasteL:'Got a link? Paste it here',pasteB:'Open',pasteBad:'That link is not valid',notesT:'Notes',nSearch:'Search',nNew:'New note',nBack:'Notes',nDone:'Done',nCount1:' note',nCountN:' notes',nEmpty:'Empty note',nSeed1:'Groceries\nMilk\nBread\nEggs\nRice\nFruit',nSeed2:'Ideas\nTidy up the desk\nCall the dentist on Monday',pmDoc:'Document',pmPoll:'Poll',pmLoc:'Location',pmStk:'Stickers',pmSched:'Schedule',docMsg:'Document',pollMsg:'Poll',locMsg:'Location',stkMsg:'Sticker',fwd:'Forward',fwded:'Forwarded',fwdH:'Forward to…',fwdNone:'You have no active chats yet',pollH:'New poll',pollQ:'Question',pollOpt:'Option ',pollAdd:'+ Add option',pollMulti:'Allow multiple answers',pollOk:'Create',pollNeed:'Write the question and at least 2 options',votes1:' vote',votesN:' votes',pollTip:'Tap an option to vote',locAsk:'Send your location?',locAskP:'Your current location is shared, encrypted, only with this chat.',locNo:'Could not get the location',locOpen:'View on map',schedH:'Schedule message',schedP:'Choose when it is sent. It arrives even if you close the app.',schedWhen:'Send',schedOpts:[[0,'Pick day and time…'],[6e5,'In 10 minutes'],[18e5,'In 30 minutes'],[36e5,'In 1 hour'],[108e5,'In 3 hours'],[288e5,'In 8 hours']],schedDT:'Send day and time',schedBad:'Pick a time between 1 minute and 3 days from now',schedCancel:'Cancel scheduled send',schedSendNow:'Send now',schedTip:'Tip: press and hold the send button to schedule.',schedFor:'Will be sent: ',schedOk:'Schedule',schedNeed:'Write the message first',schedAt:'Scheduled · ',docBig:'The file is over 15 MB',docTap:'Tap to open',pin0:'Current PIN',pin4:'Decoy PIN (optional)',pin4S:'Opens the app empty, as if you never used it. Your real chats stay hidden and safe.',pinMust:'Create your PIN',pinMustP:'This phone needs a PIN so nobody else can open your chats. To enter, type it in the calculator and tap = (or in a note and tap Done).',pinChg:'Change PIN',pinChgP:'Enter your current PIN and the new one.',pinChgOk:'PIN changed',pinSame2:'The decoy PIN must be different',kbL:'Discreet keyboard (no autocorrect or suggestions)',flipL:'Hide when the phone is turned face down',flipNo:'This phone does not allow detecting the turn',scRow:'Safety code',scB:'View',scH:'Safety code',scP:'Compare it in person or on a call. If it is the same on both phones, nobody else is in the middle of the conversation.',tipsRow:'Privacy tips',tipsB:'View',tipsL:['After installing the icon, delete this link from the browser history and from the chat where you got it.','Use the home screen icon, not the browser.','Turn on iCloud Private Relay or a free VPN to hide your internet address.','Documents you download stay in the Files app: delete them after viewing.','Nobody can block a screenshot: for sensitive things use view-once messages.','Keep disappearing messages on and set a panic PIN.','If someone forces you to open it, use the decoy PIN: it looks empty.'],destroyRow:'Destroy chat for everyone',destroyB:'Destroy',destroyAsk:'Destroy this chat?',destroyP:'It is erased from the phones of everyone in the chat, with its photos and files. This cannot be undone.',destroyed:'This chat no longer exists',dropRow:'Delete chat from this phone',dropB:'Delete',dropAsk:'Delete this chat from your phone?',dropP:'Messages, photos and files are erased from this phone. The others keep their copy.',stOff:'The counter is off for more privacy: the app does not connect to any counting service.',secView:'If someone is next to you',hideTypeL:'Hidden typing (••••)',holdL:'See only while holding your finger',idleL:'Cover if you do not touch the screen',idleOpts:[['0','Never'],['30000','30 seconds'],['60000','1 minute'],['120000','2 minutes']],photoBL:'Photos covered until tapped',dimL:'Discreet screen (small text, low contrast)',triL:'Cover with a 3-finger tap',initL:'Show only name initials',buzzL:'Alert with vibration only (Android)',showTxt:'Show what I typed',newMsg:'New message',tabTitle:'Calculator',pin3:'Panic PIN (optional)',pin3S:'If someone forces you to open it, enter this PIN: everything is silently erased.',camo:'Open as a calculator (type your PIN and = to enter)',wipe:'Erase everything after 10 failed attempts',pinSame:'The panic PIN must be different',pinOffAsk:'Enter your PIN to turn protection off',pinOnCamo:'Done. From now on it opens as a calculator: type your PIN and then =',secOn:'Protection on: your messages on this device are encrypted with your PIN.',wipeLeft:' attempts left before erasing everything',decoyBack:'Double-tap the calculator display to return.',hideL:'Hide screen now',pinRow:'PIN, encryption and disguise',blur:'Blur messages (tap to see, tap again to cover)',curt:'Cover the screen when leaving the app',ghost:'Ghost mode (hide online, seen and typing)',lockH:'Locked',lockP:'Enter your PIN to continue.',pinL:'PIN',unlock:'Enter',forgot:'I forgot my PIN',pinH:'Create PIN',pinP:'4 to 8 digits. It encrypts your chats on this device and is asked when opening and returning to the app. If you forget it, it cannot be recovered.',pin1:'New PIN',pin2:'Repeat the PIN',pinBad:'Wrong PIN',pinWait:'Too many attempts. Wait 30 seconds.',pinShort:'Use 4 to 8 digits',pinMismatch:'PINs do not match',pinOn:'PIN enabled',pinOff:'PIN disabled',askForgot:'Erase everything on this device?',askForgotP:'Your chats, messages and PIN on this device are erased. Others keep theirs.',decoyTip:'To return, tap the title twice.',decoyT:'Notes',decoyDone:'Done',decoyPh:'New note',hiddenMembers:' people in this chat',back:'My chats',listH:'My chats',newChat:'New chat',arch:'Archived',archRow:'Archive this chat (kept, not deleted)',archB:'Archive',unarch:'Unarchive',aliasRow:'Chat name',aliasB:'Change',aliasH:'Chat name',aliasP:'Only shown on this device. For example: Ana, Work, Family.',aliasL:'Chat name',newChatT:'New chat',stPending:'Waiting to be accepted',stDenied:'You were not accepted',stRemoved:'You are no longer in this chat',wantIn:' wants to join',wantInN:' want to join',archived:'Chat archived',newMsg1:' new message',newMsgsN:' new messages',unarchived:'Chat unarchived',from:'from ',lockedOn:'Invitations closed',
+cBas:'Basic',cSci:'Scientific',cConv:'Convert',cCat:'Measurement type',cFrom:'Convert from',cTo:'Convert to',cSwap:'Swap units',cClear:'Clear',cBk:'Delete last',cDiv:'Divide',cMul:'Multiply',cSub:'Subtract',cAdd:'Add',cNeg:'Change sign',cDec:'Decimal',cEq:'Equals',onceL:'One-time link',onceLS:'It works only for the first person who opens it. If they forward it, it will not work for anyone else. A new one is created every time you tap Invite.',usedH:'This link was already used',usedP:'It was a one-time link. Ask the person who sent it for a new link.',lockA:'Lock when leaving the app',lockAOpts:[['0','Immediately'],['15000','After 15 seconds'],['60000','After 1 minute'],['300000','After 5 minutes']],updRow:'An update is available',updB:'Update',ver:'Version ',stH:'Visits (anonymous)',stOpen:'Times opened',stDev:'Different phones or computers',stInv:'Invitation links opened',stReq:'Requests to join',stNew:'Chats created',stIos:'From iPhone',stAnd:'From Android',stPc:'From a computer',stApp:'Opened as an installed app',stDays:'Last 7 days',stNote:'Only numbers. No names, messages or identities are stored. Includes your own visits.',stErr:'Could not load. Check your connection.',stLoad:'Loading…',qWho:'Person',qAll:'Everyone',qFirst:'⇤ First',qLast:'Last ⇥',qFirstL:'Go to the first message',qLastL:'Go to the last message',qN1:' message',qN:' messages',qNone:'No messages',qTip:'Tap a message to see it in the conversation.',emojiL:'Emoji',moreL:'More options',searchRow:'Search messages',secChat:'This chat',secPriv:'Privacy',secDev:'This phone',peekL:'Show message text in the chat list',about:'Blackout',hide2:'Double-tap the top bar to hide instantly',homeH2:'Talk only with who you choose',homeP2:'No account, no number, no trace. You decide who gets in.',featsL:'See everything included',newChatsL:'New chat',bkRow:'Encrypted backup',bkB:'Open',dgRow:'Home screen icon',dgB:'Choose',tapOpen:'Tap to open',bkP:'Save your chats in a password-protected file. Use it to move them to another phone or to avoid losing them.',bkPass:'File password (at least 6 characters)',bkMedia:'Include photos and audio',bkExp:'Save backup',bkImp:'Load backup',bkS:'Without that password nobody can open the file, not even you: keep it safe.',bkShort:'Use a password of at least 6 characters',bkDone:'Backup saved',bkBad:'Wrong password or damaged file',bkAsk:'Load this backup?',bkAskP:'The chats in the backup are added to this phone. Anything you already have for the same chat is replaced.',bkOk:'Backup loaded',bkBusy:'Working…',dgP:'Choose how it appears on your home screen. When opened it shows that app and it really works; your PIN opens the chats.',dgS:'Then: on iPhone tap Share → Add to Home Screen. On Android tap ⋮ → Add to Home screen. On iPhone each icon keeps its chats separately: use only one.',dgCalc:'Calculator',dgNotes:'Notes',dgNow:'Current',iosTip:'More private on iPhone: first add this page to your home screen (Share → Add to Home Screen), open it from the icon and paste this link there.',pasteL:'Got a link? Paste it here',pasteB:'Open',pasteBad:'That link is not valid',notesT:'Notes',nSearch:'Search',nNew:'New note',nBack:'Notes',nDone:'Done',nCount1:' note',nCountN:' notes',nEmpty:'Empty note',nSeed1:'Groceries\nMilk\nBread\nEggs\nRice\nFruit',nSeed2:'Ideas\nTidy up the desk\nCall the dentist on Monday',pmDoc:'Document',pmPoll:'Poll',pmLoc:'Location',pmStk:'Stickers',pmSched:'Schedule',docMsg:'Document',pollMsg:'Poll',locMsg:'Location',stkMsg:'Sticker',fwd:'Forward',fwded:'Forwarded',fwdH:'Forward to…',fwdNone:'You have no active chats yet',pollH:'New poll',pollQ:'Question',pollOpt:'Option ',pollAdd:'+ Add option',pollMulti:'Allow multiple answers',pollOk:'Create',pollNeed:'Write the question and at least 2 options',votes1:' vote',votesN:' votes',pollTip:'Tap an option to vote',locAsk:'Send your location?',locAskP:'Your current location is shared, encrypted, only with this chat.',locNo:'Could not get the location',locOpen:'View on map',schedH:'Schedule message',schedP:'Choose when it is sent. It arrives even if you close the app.',schedWhen:'Send',schedOpts:[[0,'Pick day and time…'],[6e5,'In 10 minutes'],[18e5,'In 30 minutes'],[36e5,'In 1 hour'],[108e5,'In 3 hours'],[288e5,'In 8 hours']],schedDT:'Send day and time',schedBad:'Pick a time between 1 minute and 3 days from now',schedCancel:'Cancel scheduled send',schedSendNow:'Send now',schedTip:'Tip: press and hold the send button to schedule.',schedFor:'Will be sent: ',schedOk:'Schedule',schedNeed:'Write the message first',schedAt:'Scheduled · ',docBig:'The file is over 13 MB',docTap:'Tap to open',pin0:'Current PIN',pin4:'Decoy PIN (optional)',pin4S:'Opens the app empty, as if you never used it. Your real chats stay hidden and safe.',pinMust:'Create your PIN',pinMustP:'This phone needs a PIN so nobody else can open your chats. To enter, type it in the calculator and tap = (or in a note and tap Done).',pinChg:'Change PIN',pinChgP:'Enter your current PIN and the new one.',pinChgOk:'PIN changed',pinSame2:'The decoy PIN must be different',kbL:'Discreet keyboard (no autocorrect or suggestions)',flipL:'Hide when the phone is turned face down',flipNo:'This phone does not allow detecting the turn',scRow:'Safety code',scB:'View',scH:'Safety code',scP:'Compare it in person or on a call. If it is the same on both phones, nobody else is in the middle of the conversation. It changes every day.',tipsRow:'Privacy tips',tipsB:'View',tipsL:['After installing the icon, delete this link from the browser history and from the chat where you got it.','Use the home screen icon, not the browser.','Turn on iCloud Private Relay or a free VPN to hide your internet address.','Documents you download stay in the Files app: delete them after viewing.','Nobody can block a screenshot: for sensitive things use view-once messages.','Keep disappearing messages on and set a panic PIN.','If someone forces you to open it, use the decoy PIN: it looks empty.'],destroyRow:'Destroy chat for everyone',destroyB:'Destroy',destroyAsk:'Destroy this chat?',destroyP:'It is erased from the phones of everyone in the chat, with its photos and files. This cannot be undone.',destroyed:'This chat no longer exists',dropRow:'Delete chat from this phone',dropB:'Delete',dropAsk:'Delete this chat from your phone?',dropP:'Messages, photos and files are erased from this phone. The others keep their copy.',stOff:'The counter is off for more privacy: the app does not connect to any counting service.',secView:'If someone is next to you',hideTypeL:'Hidden typing (••••)',holdL:'See only while holding your finger',idleL:'Cover if you do not touch the screen',idleOpts:[['0','Never'],['30000','30 seconds'],['60000','1 minute'],['120000','2 minutes']],photoBL:'Photos covered until tapped',dimL:'Discreet screen (small text, low contrast)',triL:'Cover with a 3-finger tap',initL:'Show only name initials',buzzL:'Alert with vibration only (Android)',showTxt:'Show what I typed',newMsg:'New message',tabTitle:'Calculator',pin3:'Panic PIN (optional)',pin3S:'If someone forces you to open it, enter this PIN: everything is silently erased.',camo:'Open as a calculator (type your PIN and = to enter)',wipe:'Erase everything after 10 failed attempts',pinSame:'The panic PIN must be different',pinOffAsk:'Enter your PIN to turn protection off',pinOnCamo:'Done. From now on it opens as a calculator: type your PIN and then =',secOn:'Protection on: your messages on this device are encrypted with your PIN.',wipeLeft:' attempts left before erasing everything',decoyBack:'Double-tap the calculator display to return.',hideL:'Hide screen now',pinRow:'PIN, encryption and disguise',blur:'Blur messages (tap to see, tap again to cover)',curt:'Cover the screen when leaving the app',ghost:'Ghost mode (hide online, seen and typing)',lockH:'Locked',lockP:'Enter your PIN to continue.',pinL:'PIN',unlock:'Enter',forgot:'I forgot my PIN',pinH:'Create PIN',pinP:'4 to 12 digits (8 or more is better). It encrypts your chats on this device and is asked when opening and returning to the app. If you forget it, it cannot be recovered.',pin1:'New PIN',pin2:'Repeat the PIN',pinBad:'Wrong PIN',pinWait:'Too many attempts. Wait a moment.',pinUpg:'Change your PIN once (menu › PIN) to turn on the new protection.',pinShort:'Use 4 to 12 digits',pinMismatch:'PINs do not match',pinOn:'PIN enabled',pinOff:'PIN disabled',askForgot:'Erase everything on this device?',askForgotP:'Your chats, messages and PIN on this device are erased. Others keep theirs.',decoyTip:'To return, tap the title twice.',decoyT:'Notes',decoyDone:'Done',decoyPh:'New note',hiddenMembers:' people in this chat',back:'My chats',listH:'My chats',newChat:'New chat',arch:'Archived',archRow:'Archive this chat (kept, not deleted)',archB:'Archive',unarch:'Unarchive',aliasRow:'Chat name',aliasB:'Change',aliasH:'Chat name',aliasP:'Only shown on this device. For example: Ana, Work, Family.',aliasL:'Chat name',newChatT:'New chat',stPending:'Waiting to be accepted',stDenied:'You were not accepted',stRemoved:'You are no longer in this chat',wantIn:' wants to join',wantInN:' want to join',archived:'Chat archived',newMsg1:' new message',newMsgsN:' new messages',unarchived:'Chat unarchived',from:'from ',lockedOn:'Invitations closed',
 animals:['Hummingbird','Jaguar','Condor','Dolphin','Lynx','Owl','Toucan','Fox','Hawk','Manatee','Puma','Gazelle'],adj:['Blue','Calm','Swift','Happy','Curious','Brave','Quiet','Bright']}
 };
 const EMO=['😀','😂','🥹','😊','😍','😘','😎','🤔','😅','😢','😭','😡','👍','👎','👏','🙏','💪','🤝','❤️','🔥','🎉','✅','👀','😴','🙌','🤗','😉','🥳','💯','✨','🌹','⭐'];
@@ -499,8 +500,7 @@ const SERVER='https://ntfy.sh/';
 const $=id=>document.getElementById(id);
 const PLAIN=new Set(['oc.lang','oc.prefs','oc.vault','oc.fails','oc.cnt']);
 const DISG=document.documentElement.dataset.d==='notas'?'notas':'calc';const ROOT=new URL('./',document.baseURI).href;
-const APPV='2026.12.06-1';
-// modo señuelo: todo vacío y en memoria, sin tocar lo real
+const APPV='2026.12.06-2';
 let DECOY=false;const DMEM=new Map();
 let VK=null;const MEM=new Map(),dirty=new Set();let flushT=null,flushing=null;
 const store={get(k,d){if(DECOY&&!PLAIN.has(k)){if(!DMEM.has(k))return d;try{return JSON.parse(DMEM.get(k))}catch(e){return d}}if(VK&&!PLAIN.has(k)){if(!MEM.has(k))return d;try{return JSON.parse(MEM.get(k))}catch(e){return d}}
@@ -508,10 +508,14 @@ const store={get(k,d){if(DECOY&&!PLAIN.has(k)){if(!DMEM.has(k))return d;try{retu
  set(k,v){const j=JSON.stringify(v);if(DECOY&&!PLAIN.has(k)){DMEM.set(k,j);return}if(VK&&!PLAIN.has(k)){MEM.set(k,j);dirty.add(k);clearTimeout(flushT);flushT=setTimeout(flush,200);return}try{localStorage.setItem(k,j)}catch(e){}},
  del(k){if(DECOY){DMEM.delete(k);return}MEM.delete(k);dirty.delete(k);try{localStorage.removeItem(k)}catch(e){}}};
 async function flush(){if(DECOY)return;if(flushing)await flushing;flushing=(async()=>{const ks=[...dirty];dirty.clear();for(const k of ks){if(!VK||!MEM.has(k))continue;try{localStorage.setItem(k,'E1.'+await seal(VK,{v:MEM.get(k)}))}catch(e){}}})();await flushing;flushing=null}
-const vault=()=>{try{const v=JSON.parse(localStorage.getItem('oc.vault')||'null');return v&&v.salt?v:null}catch(e){return null}};
+const vault=()=>{try{const v=JSON.parse(localStorage.getItem('oc.vault')||'null');return v&&(v.salt||v.s)?v:null}catch(e){return null}};
 const navLang=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
 let lang=store.get('oc.lang',null)||(location.hash.length>40&&!localStorage.getItem('oc.vault')?navLang:'es');
 const t=k=>T[lang][k];
+let CUR='';function takeHash(){const h=location.hash.slice(1);if(!h)return false;CUR=h;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}return true}
+takeHash();
+function go(h){h=h||'';if(h&&!CUR){try{history.pushState({c:1},'',location.pathname+location.search)}catch(e){}}CUR=h;enter()}
+function goHome(){if(history.state&&history.state.c){try{history.back();return}catch(e){}}go('')}
 const b64u={enc:b=>{const a=new Uint8Array(b);let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  dec:s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -521,20 +525,36 @@ const clip=(s,n)=>String(s==null?'':s).slice(0,n);
 let me=null,booted=false;
 const prefs=Object.assign({notif:false,sound:false,blur:false,curtain:true,ghost:true,kb:true,flip:false,hideType:false,hold:false,photoB:false,dim:false,initials:false,tri:true,buzz:false,idle:0},store.get('oc.prefs',{}));
 
-/* ---------- cifrado ---------- */
 const AES=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
 async function seal(key,obj){const iv=rnd(12);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));return 'v1.'+b64u.enc(iv)+'.'+b64u.enc(ct)}
 async function unseal(key,s){const p=String(s).split('.');if(p.length!==3||p[0]!=='v1')return null;try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u.dec(p[1])},key,b64u.dec(p[2]));const o=JSON.parse(new TextDecoder().decode(pt));return o&&typeof o==='object'?o:null}catch(e){return null}}
 async function sealBytes(key,buf){const iv=rnd(12);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,buf);const out=new Uint8Array(12+ct.byteLength);out.set(iv);out.set(new Uint8Array(ct),12);return out}
 async function unsealBytes(key,buf){const a=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12))}
 const cleanPub=j=>j&&j.kty==='EC'&&j.crv==='P-256'&&typeof j.x==='string'&&typeof j.y==='string'&&j.x.length<60&&j.y.length<60?{kty:'EC',crv:'P-256',x:j.x,y:j.y}:null;
-async function newPair(){const k=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey']);const priv=await crypto.subtle.exportKey('jwk',k.privateKey),pub=await crypto.subtle.exportKey('jwk',k.publicKey);return {priv,pub:cleanPub(pub)}}
-async function shared(privJwk,pubJwk){const priv=await crypto.subtle.importKey('jwk',privJwk,{name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);const pub=await crypto.subtle.importKey('jwk',pubJwk,{name:'ECDH',namedCurve:'P-256'},false,[]);return crypto.subtle.deriveKey({name:'ECDH',public:pub},priv,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function topicOf(raw,d){let b=raw;if(d!=null){const x=new TextEncoder().encode('|d'+d);b=new Uint8Array(raw.byteLength+x.length);b.set(new Uint8Array(raw));b.set(x,raw.byteLength)}const h=await crypto.subtle.digest('SHA-256',b);return 'oc-'+b64u.enc(h).slice(0,22)}
+async function newPair(){const k=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey','deriveBits']);const priv=await crypto.subtle.exportKey('jwk',k.privateKey),pub=await crypto.subtle.exportKey('jwk',k.publicKey);return {priv,pub:cleanPub(pub)}}
+const te=x=>new TextEncoder().encode(x);
+const cat=(...a)=>{const v=a.map(x=>x instanceof Uint8Array?x:new Uint8Array(x));const o=new Uint8Array(v.reduce((n,x)=>n+x.length,0));let i=0;for(const x of v){o.set(x,i);i+=x.length}return o};
+const sha=async b=>new Uint8Array(await crypto.subtle.digest('SHA-256',b));
+async function hkdf(ikm,info,len){const k=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),info:te(info)},k,(len||32)*8))}
+const noOps=j=>{const x={...j};delete x.key_ops;delete x.ext;return x};
+async function shared(privJwk,pubJwk){const priv=await crypto.subtle.importKey('jwk',noOps(privJwk),{name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);const pub=await crypto.subtle.importKey('jwk',pubJwk,{name:'ECDH',namedCurve:'P-256'},false,[]);return AES(await hkdf(new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:pub},priv,256)),'blk-grant'))}
+async function newSig(){const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);return {spriv:await crypto.subtle.exportKey('jwk',k.privateKey),spub:b64u.enc(await crypto.subtle.exportKey('raw',k.publicKey))}}
+const vkC=new Map();async function vkey(spub){if(typeof spub!=='string'||spub.length!==87)return null;if(vkC.has(spub))return vkC.get(spub);let k=null;try{k=await crypto.subtle.importKey('raw',b64u.dec(spub),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])}catch(e){}vkC.set(spub,k);return k}
+let skC=null,skFor=null;async function skey(){if(skFor!==S.spriv){skC=await crypto.subtle.importKey('jwk',noOps(S.spriv),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);skFor=S.spriv}return skC}
+async function signed(o){const b=JSON.stringify(o);return {b,s:b64u.enc(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},await skey(),te(b)))}}
+function peekEnv(env){if(!env||typeof env.b!=='string'||typeof env.s!=='string'||env.b.length>60000)return null;try{const o=JSON.parse(env.b);return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
+async function verified(env,spub){const o=peekEnv(env);if(!o)return null;const k=await vkey(spub);if(!k)return null;try{if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b64u.dec(env.s),te(env.b)))return o}catch(e){}return null}
+async function ridOf(spub){return b64u.enc((await sha(cat(te('blk-room|'),b64u.dec(spub)))).slice(0,12))}
+async function lobbyTopicOf(raw){return 'b'+b64u.enc((await sha(cat(te('blk-lobby|'),b64u.dec(raw)))).slice(0,18))}
 const dayN=(ts)=>Math.floor((ts||Date.now())/864e5);
-async function chatTopicsOf(raw){const d=dayN();return [await topicOf(raw,d),await topicOf(raw,d-1),await topicOf(raw)]}
+async function ckAt(kc,d){if(!kc||typeof kc.k!=='string'||!(d>=kc.d)||d-kc.d>4000)return null;let c=b64u.dec(kc.k);for(let i=kc.d;i<d;i++)c=await sha(cat(te('blk-step'),c));return c}
+async function dayKey(kc,d){const c=await ckAt(kc,d);if(!c)return null;return {key:await AES(await hkdf(c,'blk-msg')),topic:'b'+b64u.enc(await hkdf(c,'blk-topic',18)),c}}
+async function ratchet(kc){const d=dayN()-1;if(kc&&kc.d<d){const c=await ckAt(kc,d);if(c)return {d,k:b64u.enc(c)}}return kc}
+function padBytes(buf){const n=buf.byteLength,blk=Math.max(16384,2**Math.max(0,Math.floor(Math.log2(n+4))-3));const o=new Uint8Array(Math.ceil((n+4)/blk)*blk);new DataView(o.buffer).setUint32(0,n);o.set(new Uint8Array(buf),4);crypto.getRandomValues(o.subarray(4+n,Math.min(o.length,4+n+65536)));return o}
+function unpadBytes(buf){const a=new Uint8Array(buf);if(a.length<4)throw 0;const n=new DataView(a.buffer,a.byteOffset).getUint32(0);if(n>a.length-4)throw 0;return a.slice(4,4+n).buffer}
+async function sealFile(key,buf){return sealBytes(key,padBytes(buf))}
+async function unsealFile(key,buf){return unpadBytes(await unsealBytes(key,buf))}
 
-/* ---------- caché de fotos y audios (IndexedDB) ---------- */
 const idb={db:null,async open(){if(this.db)return this.db;this.db=await new Promise((ok,no)=>{const r=indexedDB.open('hd',1);r.onupgradeneeded=()=>r.result.createObjectStore('media');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return this.db},
  async raw(k){try{const db=await this.open();return await new Promise(ok=>{const r=db.transaction('media').objectStore('media').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)})}catch(e){return null}},
  async del(k){if(DECOY)return;try{const db=await this.open();await new Promise(ok=>{const r=db.transaction('media','readwrite').objectStore('media').delete(k);r.onsuccess=r.onerror=()=>ok()})}catch(e){}},
@@ -544,8 +564,7 @@ const idb={db:null,async open(){if(this.db)return this.db;this.db=await new Prom
  async old(k){try{const db=await this.open();return await new Promise(ok=>{const r=db.transaction('media').objectStore('media').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)})}catch(e){return null}},
  async put(k,v){if(VK){try{v={e:await sealBytes(VK,v)}}catch(e){return}}return this.rawPut(k,v)}};
 
-/* ---------- estado ---------- */
-let R=null,S=null,msgs=[],chatKey=null,chatTopic='',lobbyKey=null,lobbyTopic='',es=null,retry=0,status='conn';
+let R=null,S=null,msgs=[],lobbyKey=null,lobbyTopic='',es=null,retry=0,status='conn';
 let searchWho='',qList=[],hlId=null;let seenBy={},pings={},typers={},pendOps={},replyTo=null,unread=0,atBottom=true,searchQ='',renderQ=false,lastSeenSent=0,lastTypingSent=0,blobs={};
 const saveS=()=>{if(R&&S)store.set('oc.s.'+R.id,S)};
 const saveM=()=>{if(!R)return;const keep=msgs.filter(m=>m.st!=='p');store.set('oc.m.'+R.id,keep.length>3000?keep.slice(-3000):keep)};
@@ -557,9 +576,9 @@ function show(id){for(const s of ['sHome','sJoin','sWait','sOut','sChat'])$(s).h
 function applyLang(){
   document.documentElement.lang=lang;
   const map={tHomeH:'homeH2',tHomeP:'homeP2',bCreate:'create',tHomeS:'homeS',tJoinH:'joinH',tJoinP:'joinP',tJoinL:'joinL',bJoinRand:'rand',bJoin:'join',tWaitH:'waitH',tWaitP:'waitP',bResend:'resend',bOutHome:'home',
-  tNameH:'nameH',tNameL:'nameL',bNameRand:'rand',bNameOk:'ok',tEditH:'editH',tEditL:'editL',bEditNo:'cancel',bEditOk:'ok',tShareH:'shareH',tShareP:'shareP',tLinkL:'linkL',bCopy:'copy',bShareNative:'more',bShareX:'close',tShareS:'shareS',
+  tNameH:'nameH',tNameL:'nameL',bNameRand:'rand',bNameOk:'ok',tEditH:'editH',tEditL:'editL',bEditNo:'cancel',bEditOk:'ok',tShareH:'shareH',tShareP:'shareP',tLinkL:'linkL',bCopy:'copy',bShareNative:'shareB',bShareX:'close',tShareS:'shareS',
   tPeopleH:'peopleH',tReqH:'reqH',tMemH:'memH',tLock:'lock',bInvite2:'invite',bPeopleX:'close',tMenuH:'menuH',tInvRow:'invRow',bInvite:'invite',tRenRow:'renRow',bRename:'rename',tTtl:'ttl',tNotif:'notif',tSound:'sound',tLang:'lang',tClear:'clear',bClear:'clearB',tMenuS:'menuS',bMenuX:'close',
-  tTxtL:'msg',tSecChat:'secChat',tSecPriv:'secPriv',tSecDev:'secDev',tSearchRow:'searchRow',tPeek:'peekL',tBkRow:'bkRow',bBackup:'bkB',tDgRow:'dgRow',bDisg:'dgB',tFeatsL:'featsL',tPmPhoto:'photoMsg',tPmOnceP:'onceMsg',tPmEmoji:'emojiL',tPmDoc:'pmDoc',tPmPoll:'pmPoll',tPmLoc:'pmLoc',tPmStk:'pmStk',tPmSched:'pmSched',tPlusL:'moreL',tBkH:'bkRow',tBkP:'bkP',tBkPass:'bkPass',tBkMedia:'bkMedia',bBkExp:'bkExp',tBkImp:'bkImp',tBkS:'bkS',bBkX:'close',tDgH:'dgRow',tDgP:'dgP',tDgS:'dgS',bDgX:'close',tIosTip:'iosTip',bCopyInv:'copy',tPasteL:'pasteL',bPaste:'pasteB',tQWho:'qWho',qFirst:'qFirst',qLast:'qLast',tOnceL:'onceL',tOnceLS:'onceLS',tLockA:'lockA',tUpdRow:'updRow',bUpd:'updB',tStH:'stH',tStNote:'stNote',bStX:'close',tOnceTL:'onceTxt',tOnceTN:'onceTN',bOnceTX:'close',tMicL:'mic',tHideL:'hideL',tPinRow:'pinRow',tBlur:'blur',tCurt:'curt',tGhost:'ghost',tLockH:'lockH',tLockP:'lockP',tPinL:'pinL',bUnlock:'unlock',bForgot:'forgot',tPinH:'pinH',tSecView:'secView',tHideType:'hideTypeL',tHold:'holdL',tIdle:'idleL',tPhotoB:'photoBL',tDim:'dimL',tTri:'triL',tInit:'initL',tBuzz:'buzzL',tPinP:'pinP',tPin1:'pin1',tPin0:'pin0',tPin4:'pin4',tPin4S:'pin4S',tKb:'kbL',tFlip:'flipL',tScRow:'scRow',bSc:'scB',tTipsRow:'tipsRow',bTips:'tipsB',tDestroyRow:'destroyRow',bDestroy:'destroyB',tDropRow:'dropRow',bDrop:'dropB',tScH:'scH',tScP:'scP',bScX:'close',tTipsH:'tipsRow',bTipsX:'close',tPin2:'pin2',bPinNo:'cancel',bPinOk:'ok',tPin3:'pin3',tPin3S:'pin3S',tCamo:'camo',tWipe:'wipe',tBack:'back',tListH:'listH',bNew:'newChat',tArchRow:'archRow',tAliasRow:'aliasRow',bAlias:'aliasB',tAliasH:'aliasH',tAliasP:'aliasP',tAliasL:'aliasL',bAliasNo:'cancel',bAliasOk:'ok',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
+  tTxtL:'msg',tSecChat:'secChat',tSecPriv:'secPriv',tSecDev:'secDev',tSearchRow:'searchRow',tPeek:'peekL',tBkRow:'bkRow',bBackup:'bkB',tDgRow:'dgRow',bDisg:'dgB',tFeatsL:'featsL',tPmPhoto:'photoMsg',tPmOnceP:'onceMsg',tPmEmoji:'emojiL',tPmDoc:'pmDoc',tPmPoll:'pmPoll',tPmLoc:'pmLoc',tPmStk:'pmStk',tPmSched:'pmSched',tPlusL:'moreL',tBkH:'bkRow',tBkP:'bkP',tBkPass:'bkPass',tBkMedia:'bkMedia',bBkExp:'bkExp',tBkImp:'bkImp',tBkS:'bkS',bBkX:'close',tDgH:'dgRow',tDgP:'dgP',tDgS:'dgS',bDgX:'close',tIosTip:'iosTip',bCopyInv:'copy',tPasteL:'pasteL',bPaste:'pasteB',tQWho:'qWho',qFirst:'qFirst',qLast:'qLast',tOnceL:'onceL',tOnceLS:'onceLS',tLockA:'lockA',tUpdRow:'updRow',bUpd:'updB',tOnceTL:'onceTxt',tOnceTN:'onceTN',bOnceTX:'close',tMicL:'mic',tHideL:'hideL',tPinRow:'pinRow',tBlur:'blur',tCurt:'curt',tGhost:'ghost',tLockH:'lockH',tLockP:'lockP',tPinL:'pinL',bUnlock:'unlock',bForgot:'forgot',tPinH:'pinH',tSecView:'secView',tHideType:'hideTypeL',tHold:'holdL',tIdle:'idleL',tPhotoB:'photoBL',tDim:'dimL',tTri:'triL',tInit:'initL',tBuzz:'buzzL',tPinP:'pinP',tPin1:'pin1',tPin0:'pin0',tPin4:'pin4',tPin4S:'pin4S',tKb:'kbL',tFlip:'flipL',tScRow:'scRow',bSc:'scB',tTipsRow:'tipsRow',bTips:'tipsB',tDestroyRow:'destroyRow',bDestroy:'destroyB',tDropRow:'dropRow',bDrop:'dropB',tScH:'scH',tScP:'scP',bScX:'close',tTipsH:'tipsRow',bTipsX:'close',tPin2:'pin2',bPinNo:'cancel',bPinOk:'ok',tPin3:'pin3',tPin3S:'pin3S',tCamo:'camo',tWipe:'wipe',tBack:'back',tListH:'listH',bNew:'newChat',tArchRow:'archRow',tAliasRow:'aliasRow',bAlias:'aliasB',tAliasH:'aliasH',tAliasP:'aliasP',tAliasL:'aliasL',bAliasNo:'cancel',bAliasOk:'ok',tPhotoL:'photo',tSendL:'send',tRecX:'recX',tRecOk:'recOk',tRecOn:'recOn',tViewX:'viewX',tViewOpt:'viewOpt',tPhotoH:'photoH',tCapL:'capL',tOnce:'once',tOnceS:'onceS',bPhotoNo:'cancel',bPhotoOk:'sendB',tQ:'q',qX:'qClose',askNo:'no',askOk:'yes'};
   for(const id in map)$(id).textContent=t(map[id]);
   $('feats').innerHTML=t('feats').map(f=>'<li>'+esc(f)+'</li>').join('');
   $('txt').placeholder=t('ph');document.title=disgTitle();$('bHide').setAttribute('aria-label',t('hideL'));$('q').placeholder=t('q');$('qFirst').setAttribute('aria-label',t('qFirstL'));$('qLast').setAttribute('aria-label',t('qLastL'));
@@ -568,7 +587,7 @@ function applyLang(){
   $('ttlSel').innerHTML=t('ttlOpts').map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');if(S)$('ttlSel').value=ttlKey(S);
   $('idleSel').innerHTML=t('idleOpts').map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');$('idleSel').value=String(prefs.idle||0);$('lockSel').innerHTML=t('lockAOpts').map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');$('lockSel').value=String(prefs.lockAfter??15000);$('verL').textContent=t('about')+' · '+t('ver')+APPV;
   $('langSel').value=lang;try{cLabels();cShow()}catch(e){}
-  if(S&&S.status==='denied'&&S.why==='used'){$('tOutH').textContent=t('usedH');$('tOutP').textContent=t('usedP')}else if(S&&S.status==='denied'){$('tOutH').textContent=t('deniedH');$('tOutP').textContent=t('deniedP')}else{$('tOutH').textContent=t('removedH');$('tOutP').textContent=t('removedP')}
+  if(S&&!S.p2){$('tOutH').textContent=t('oldH');$('tOutP').textContent=t('oldP')}else if(S&&S.status==='denied'&&S.why==='used'){$('tOutH').textContent=t('usedH');$('tOutP').textContent=t('usedP')}else if(S&&S.status==='denied'){$('tOutH').textContent=t('deniedH');$('tOutP').textContent=t('deniedP')}else{$('tOutH').textContent=t('removedH');$('tOutP').textContent=t('removedP')}
   if(R&&S&&S.status==='member')render();header();
 }
 function randName(){const a=t('animals'),j=t('adj'),x=a[rnd(1)[0]%a.length],y=j[rnd(1)[0]%j.length];return lang==='es'?x+' '+y:y+' '+x}
@@ -581,26 +600,28 @@ const hm24=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')
 const handle=n=>String(n||'?').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'_');
 const hm=ts=>new Date(ts).toLocaleTimeString(lang,{hour:'numeric',minute:'2-digit'});
 
-/* ---------- red (ntfy.sh) ---------- */
 async function post(topic,body,cache=true,hdr){const r=await fetch(SERVER+topic,{method:'POST',body,headers:Object.assign(cache?{}:{'Cache':'no'},hdr||{})});if(!r.ok)throw new Error('HTTP '+r.status);return r.json().catch(()=>({}))}
-function pad(o){const n=new TextEncoder().encode(JSON.stringify(o)).length+8;o._='.'.repeat(Math.ceil(n/384)*384-n);return o}
-async function sendLobby(o){o.ts=Date.now();return post(lobbyTopic,await seal(lobbyKey,pad(o)))}
-async function sendChat(o,cache=true,hdr,topic){o.from=me;o.ts=o.ts||Date.now();return post(topic||chatTopic,await seal(chatKey,pad(o)),cache,hdr)}
+function pad(o){const n=new TextEncoder().encode(JSON.stringify(o)).length+8;o._='.'.repeat(Math.ceil(n/1024)*1024-n);return o}
+async function sendLobby(o){o.ts=Date.now();o.from=me;o.rid=R.id;const e=await signed(o);e.k=S.spub;return post(lobbyTopic,await seal(lobbyKey,pad(e)))}
+async function sendChat(o,cache=true,hdr,dk){o.from=me;o.ts=o.ts||Date.now();o.rid=R.id;dk=dk||chatDK;return post(dk.topic,await seal(dk.key,pad(await signed(o))),cache,hdr)}
 
-function ingest(j){if(!j||j.event!=='message'||typeof j.message!=='string'||j.attachment)return;
+async function bigMsg(j){const a=j.attachment;if(!a||typeof a.url!=='string'||!a.url.startsWith(SERVER+'file/')||(+a.size||0)>300000||gotIds.has(j.id))return null;
+  try{const r=await fetch(a.url);if(!r.ok)return null;const x=await r.text();if(!/^v1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(x.trim()))return null;return Object.assign({},j,{message:x.trim(),attachment:null})}catch(e){return null}}
+function ingest(j){if(!j||j.event!=='message')return;
+  if(j.attachment){if(R&&S&&(j.topic===lobbyTopic||chatTopics.has(j.topic)))bigMsg(j).then(x=>{if(x)ingest(x)});return}
+  if(typeof j.message!=='string')return;
   if(gotIds.has(j.id))return;gotIds.add(j.id);if(gotIds.size>3000)gotIds.clear();
   S.lastId=j.id;if(j.time)S.lastT=Math.max(S.lastT||0,j.time);queue.push(j);pump()}
-// respaldo: si un programado ya debió llegar y no se vio, se consulta al servidor
 async function checkSched(){if(!R||!S||S.status!=='member'||!chatTopics.size)return;const now=Date.now();
   const due=msgs.filter(m=>m.st==='s'&&m.ts<now-8000);if(!due.length)return;
   await catchUp(Math.floor(Math.min(...due.map(m=>m.ts))/1000)-120)}
 async function catchUp(since){if(!R||!S||S.status!=='member'||!chatTopics.size)return;
-  try{const r=await fetch(SERVER+[...chatTopics].join(',')+'/json?poll=1&since='+(since>0?since:'all'));if(!r.ok)return;
+  try{const r=await fetch(SERVER+[...chatTopics.keys()].join(',')+'/json?poll=1&since='+(since>0?since:'all'));if(!r.ok)return;
     for(const ln of (await r.text()).split('\n')){if(!ln.trim())continue;try{ingest(JSON.parse(ln))}catch(e){}}}catch(e){}}
 setInterval(checkSched,15000);
 function connect(fresh){
   if(es){es.close();es=null}
-  const topics=[lobbyTopic];if(S.status==='member'&&chatTopic)topics.push(...chatTopics);
+  const topics=[lobbyTopic];if(S.status==='member'&&chatDK)topics.push(...chatTopics.keys());
   const since=fresh||!(S.lastT||S.lastId)?'all':S.lastT?String(S.lastT):S.lastId;
   setStatus(retry>2?'off':'conn');
   const src=new EventSource(SERVER+topics.join(',')+'/sse?since='+encodeURIComponent(since));es=src;
@@ -614,67 +635,75 @@ function connect(fresh){
 const queue=[],gotIds=new Set();let pumping=false;
 async function pump(){if(pumping)return;pumping=true;
   while(queue.length){const j=queue.shift();try{
-    if(j.topic===lobbyTopic){const o=await unseal(lobbyKey,j.message);if(o)await onLobby(o)}
-    else if(chatTopics.has(j.topic)&&chatKey){const o=await unseal(chatKey,j.message);if(o)onChat(o,j)}
+    if(j.topic===lobbyTopic){const e=await unseal(lobbyKey,j.message);if(e)await lobbyEnv(e)}
+    else if(chatTopics.has(j.topic)){const e=await unseal(chatTopics.get(j.topic),j.message);if(e)await chatEnv(e,j)}
   }catch(e){console.warn(e)}}
   saveS();pumping=false;}
 function setStatus(s){status=s;header()}
 
-/* ---------- sala de espera y llaves ---------- */
 async function grant(m,kind){
-  const k=await shared(S.priv,m.pub);
-  const payload={k:S.keys[S.v],v:S.v,title:S.title,admin:me,members:S.members.map(x=>({id:x.id,n:x.n,pub:x.pub})),ttl:S.ttl||0,rd:S.rd||0,pin:S.pin||null};
+  const k=await shared(S.priv,m.pub);S.kc=await ratchet(S.kc);
+  const payload={kc:S.kc,v:S.v,title:S.title,admin:me,members:S.members.map(x=>({id:x.id,n:x.n,s:x.s})),ttl:S.ttl||0,rd:S.rd||0,pin:S.pin||null};
   await sendLobby({type:kind||'grant',to:m.id,epk:S.pub,box:await seal(k,payload)});
 }
-async function onLobby(o){
+async function lobbyEnv(e){if(!S||!S.p2)return;const spub=typeof e.k==='string'?e.k:'';const o=await verified(e,spub);if(!o||o.rid!==R.id)return;
+  const adm=(await ridOf(spub))===R.id;if(adm&&S.role!=='admin')S.aspub=spub;await onLobby(o,spub,adm)}
+async function onLobby(o,spub,adm){
   const type=o.type,from=clip(o.from,20),ts=Number(o.ts)||0;
   if(type==='req'&&isAdmin()){
     const pub=cleanPub(o.pub);if(!pub||!from||from===me)return;
     const mem=S.members.find(x=>x.id===from);
-    if(mem){if(JSON.stringify(mem.pub)===JSON.stringify(pub))await grant(mem);return}
+    if(mem){if(JSON.stringify(mem.pub)===JSON.stringify(pub)&&mem.s===spub)await grant(mem);return}
+    if((S.reqs||[]).length>=30&&!S.reqs.find(x=>x.id===from))return;
     if((S.denied||[]).includes(from)||(S.removed||[]).includes(from))return;
-    if(S.locked){await sendLobby({type:'deny',to:from});(S.denied=S.denied||[]).push(from);return}
+    if(S.locked){await sendLobby({type:'deny',to:from});S.denied=[...(S.denied||[]),from].slice(-300);return}
     {const tok=clip(o.tok,16);S.toks=S.toks||{};
      if(tok&&Object.prototype.hasOwnProperty.call(S.toks,tok)){if(S.toks[tok]&&S.toks[tok]!==from){await sendLobby({type:'deny',to:from,why:'used'});return}S.toks[tok]=from}
      else if(S.onceL&&!S.reqs.find(x=>x.id===from)){await sendLobby({type:'deny',to:from,why:'used'});return}}
-    if(!S.reqs.find(x=>x.id===from)){S.reqs.push({id:from,n:clip(o.n,24)||'?',pub,ts});peopleUI();header();notify(clip(o.n,24)+t('newReq'))}
+    if(!S.reqs.find(x=>x.id===from)){S.reqs.push({id:from,n:clip(o.n,24)||'?',pub,s:spub,ts});peopleUI();header();notify(clip(o.n,24)+t('newReq'))}
     return}
-  if(type==='destroy'&&from&&S.admin&&from===S.admin&&from!==me){gotDestroy(from);return}
+  if(!adm||S.role==='admin')return;
+  if(type==='destroy'){gotDestroy();return}
   if(o.to!==me)return;
-  if((type==='grant'||type==='rekey')&&S.role!=='admin'){
+  if(type==='grant'||type==='rekey'){
     const epk=cleanPub(o.epk);if(!epk||!S.priv)return;
     let k;try{k=await shared(S.priv,epk)}catch(e){return}
-    const p=await unseal(k,o.box);if(!p||typeof p.k!=='string'||!(p.v>0))return;
+    const p=await unseal(k,o.box);if(!p||!p.kc||typeof p.kc.k!=='string'||!(p.kc.d>0)||!(p.v>0))return;
     if(S.status==='member'&&p.v<=S.v)return;
     if(S.status==='removed'&&ts<=(S.outTs||0))return;
-    S.keys=S.keys||{};S.keys[p.v]=p.k;S.v=p.v;S.admin=clip(p.admin,20);S.title=clip(p.title,40)||'';S.ttl=Number(p.ttl)||0;S.rd=Number(p.rd)||0;S.pin=typeof p.pin==='string'?p.pin:null;
-    S.members=(Array.isArray(p.members)?p.members:[]).slice(0,64).map(x=>({id:clip(x.id,20),n:clip(x.n,24),pub:cleanPub(x.pub)}));
+    S.kc={d:+p.kc.d,k:clip(p.kc.k,60)};S.v=p.v;S.admin=clip(p.admin,20);S.title=clip(p.title,40)||'';S.ttl=Number(p.ttl)||0;S.rd=Number(p.rd)||0;S.pin=typeof p.pin==='string'?p.pin:null;
+    S.members=memList(p.members);
     const was=S.status;S.status='member';S.inTs=ts;saveS();await useKey();
     if(was!=='member'){enterChat()}
     connect(true);return}
-  if(type==='deny'&&S.status==='pending'){S.status='denied';S.why=o.why==='used'?'used':'';saveS();showOut();return}
+  if(type==='deny'&&S.status==='pending'&&ts>(S.reqTs||0)-6e4){S.status='denied';S.why=o.why==='used'?'used':'';saveS();showOut();return}
   if(type==='removed'&&S.status==='member'&&ts>(S.inTs||0)){S.status='removed';S.outTs=ts;saveS();showOut();connect();return}
 }
-let chatRaw=null,chatTopics=new Set(),topicDay=0;
-async function useKey(){chatRaw=b64u.dec(S.keys[S.v]);chatKey=await AES(chatRaw);const ts=await chatTopicsOf(chatRaw);chatTopic=ts[0];chatTopics=new Set(ts);topicDay=dayN()}
-setInterval(async()=>{if(S&&S.status==='member'&&chatRaw&&dayN()!==topicDay){await useKey();connect()}},6e4);
+let chatDK=null,chatTopics=new Map(),topicDay=0,unk=[];
+function memList(l){const a=(Array.isArray(l)?l:[]).slice(0,64).map(x=>({id:clip(x.id,20),n:clip(x.n,24),s:typeof x.s==='string'&&x.s.length===87?x.s:null}));const ad=a.find(x=>x.id===S.admin);if(ad&&S.aspub)ad.s=S.aspub;return a}
+async function useKey(){const nk=await ratchet(S.kc);if(nk!==S.kc){S.kc=nk;saveS()}const d=dayN();const today=await dayKey(S.kc,d),yest=await dayKey(S.kc,d-1);chatDK=today;chatTopics=new Map();if(today)chatTopics.set(today.topic,today.key);if(yest)chatTopics.set(yest.topic,yest.key);topicDay=d}
+setInterval(async()=>{if(S&&S.status==='member'&&chatDK&&dayN()!==topicDay){await useKey();connect()}},6e4);
 
-async function accept(id){const r=S.reqs.find(x=>x.id===id);if(!r)return;S.reqs=S.reqs.filter(x=>x.id!==id);S.members.push({id:r.id,n:r.n,pub:r.pub});saveS();peopleUI();header();
-  try{await grant(r);await sendChat({type:'members',list:S.members.map(x=>({id:x.id,n:x.n})),join:r.id})}catch(e){toast(t('upFail'))}}
-async function deny(id){S.reqs=S.reqs.filter(x=>x.id!==id);(S.denied=S.denied||[]).push(id);saveS();peopleUI();header();try{await sendLobby({type:'deny',to:id})}catch(e){}}
+const mlist=()=>S.members.map(x=>({id:x.id,n:x.n,s:x.s}));
+async function accept(id){const r=S.reqs.find(x=>x.id===id);if(!r)return;S.reqs=S.reqs.filter(x=>x.id!==id);S.members.push({id:r.id,n:r.n,pub:r.pub,s:r.s});saveS();peopleUI();header();
+  try{await grant(r);await sendChat({type:'members',list:mlist(),join:r.id})}catch(e){toast(t('upFail'))}}
+async function deny(id){S.reqs=S.reqs.filter(x=>x.id!==id);S.denied=[...(S.denied||[]),id].slice(-300);saveS();peopleUI();header();try{await sendLobby({type:'deny',to:id})}catch(e){}}
 async function removeMember(id){
   if(!await ask(t('askRemove'),t('askRemoveP')))return;
-  const gone=S.members.find(x=>x.id===id);S.members=S.members.filter(x=>x.id!==id);(S.removed=S.removed||[]).push(id);
-  const raw=rnd(32);S.v=S.v+1;S.keys[S.v]=b64u.enc(raw);saveS();
-  try{await sendChat({type:'members',list:S.members.map(x=>({id:x.id,n:x.n})),left:id,ln:gone?gone.n:''})}catch(e){}
+  const gone=S.members.find(x=>x.id===id);S.members=S.members.filter(x=>x.id!==id);S.removed=[...(S.removed||[]),id].slice(-300);
+  try{await sendChat({type:'members',list:mlist(),left:id,ln:gone?gone.n:''})}catch(e){}
+  S.v=S.v+1;S.kc={d:dayN(),k:b64u.enc(rnd(32))};saveS();
   await useKey();
   for(const m of S.members)if(m.id!==me&&m.pub)try{await grant(m,'rekey')}catch(e){}
   try{await sendLobby({type:'removed',to:id})}catch(e){}
-  try{await sendChat({type:'members',list:S.members.map(x=>({id:x.id,n:x.n})),left:id,ln:gone?gone.n:''})}catch(e){}
+  try{await sendChat({type:'members',list:mlist(),left:id,ln:gone?gone.n:''})}catch(e){}
   peopleUI();connect(true);
 }
 
-/* ---------- mensajes del chat ---------- */
+async function chatEnv(e,j){if(!S||!S.p2)return;const o0=peekEnv(e);if(!o0||o0.rid!==R.id)return;const from=clip(o0.from,20);const mem=(S.members||[]).find(x=>x.id===from);
+  if(!mem||!mem.s){if(unk.length<150)unk.push([e,j]);return}
+  const o=await verified(e,mem.s);if(o)onChat(o,j)}
+async function retryUnk(){const u=unk.splice(0);for(const [e,j] of u)await chatEnv(e,j)}
 function onChat(o,j){
   const type=o.type,from=clip(o.from,20),ts=Number(o.ts)||j.time*1000;
   if(!from)return;
@@ -685,7 +714,7 @@ function onChat(o,j){
     if(typeof o.id!=='string')return;const id=clip(o.id,20);
     const ex=msgs.find(m=>m.id===id);
     if(ex){if(ex.st){delete ex.st;saveM();sched()}return}
-    if(store.get('oc.hid.'+R.id,[]).includes(id))return;
+    if(store.get('oc.hid.'+R.id,[]).includes(id))return;if(Number(o.exp)&&Number(o.exp)<Date.now())return;
     const m={id,from,n:clip(o.n,24)||'?',t:clip(o.t,1500),ts,reply:o.reply?clip(o.reply,20):null,exp:Number(o.exp)||0};const rd=Math.min(Number(o.rd)||0,864e5);if(rd>0)m.rd=rd;if(o.once&&m.t&&!o.img&&!o.voice)m.once=true;
     if(o.img&&typeof o.img.url==='string'&&o.img.url.startsWith(SERVER+'file/'))m.img={url:o.img.url,k:clip(o.img.k,60),w:+o.img.w||0,h:+o.img.h||0,once:!!o.img.once};
     if(o.voice&&typeof o.voice.url==='string'&&o.voice.url.startsWith(SERVER+'file/'))m.voice={url:o.voice.url,k:clip(o.voice.k,60),type:clip(o.voice.type,40),d:+o.voice.d||0};
@@ -702,12 +731,12 @@ function onChat(o,j){
     return}
   if(['edit','del','react','opened','vote'].includes(type)){const op={type,from,id:clip(o.id,20),t:clip(o.t,1500),e:clip(o.e,8),on:!!o.on,ch:Array.isArray(o.ch)?o.ch.slice(0,8).map(Number).filter(x=>Number.isInteger(x)&&x>=0&&x<8):[],ts};if(!msgs.find(m=>m.id===op.id)){(pendOps[op.id]=pendOps[op.id]||[]).push(op);if(type==='del')store.set('oc.pdel.'+R.id,[...store.get('oc.pdel.'+R.id,[]),op.id+'|'+from].slice(-500));return}applyOp(op);saveM();sched();return}
   if(type==='pin'){S.pin=o.id?clip(o.id,20):null;saveS();sched();return}
-  if(type==='destroy'){gotDestroy(from);return}
+  if(type==='destroy'){if(from===S.admin)gotDestroy();return}
   if(type==='ttl'){const v=Math.max(0,Number(o.v)||0),rd=Math.max(0,Number(o.rd)||0);S.ttl=v;S.rd=rd;saveS();const key=ttlKey(S);sysMsg(ts,t('ttlSet')+(t('ttlOpts').find(x=>x[0]===key)||['',key==='0'?t('ttlOpts')[0][1]:'?'])[1]+' · '+clip(o.n,24),'ttl'+ts);return}
   if(type==='name'){const m=S.members.find(x=>x.id===from);if(m){m.n=clip(o.n,24);saveS();sched()}return}
   if(type==='members'&&from===S.admin){
-    const list=(Array.isArray(o.list)?o.list:[]).slice(0,64).map(x=>({id:clip(x.id,20),n:clip(x.n,24)}));
-    if(!isAdmin()){const old=S.members||[];S.members=list.map(x=>({...x,pub:(old.find(y=>y.id===x.id)||{}).pub||null}));saveS()}
+    const list=memList(o.list);
+    if(!isAdmin()){S.members=list;saveS();retryUnk()}
     if(o.join){const n=(list.find(x=>x.id===o.join)||{}).n;if(n)sysMsg(ts,n+t('joined'),'j'+o.join+ts)}
     if(o.left&&o.ln)sysMsg(ts,clip(o.ln,24)+t('left'),'l'+o.left);
     peopleUI();sched();return}
@@ -723,14 +752,13 @@ function applyOp(op){const m=msgs.find(x=>x.id===op.id);if(!m)return;
 async function sendMsg(m){
   m.st='p';sched();
   const at=m.at&&m.at>Date.now()+5e3?m.at:0;
-  try{await sendChat({type:'msg',id:m.id,n:m.n,t:m.t,reply:m.reply,img:m.img,voice:m.voice,doc:m.doc,poll:m.poll,loc:m.loc,stk:m.stk,fwd:!!m.fwd,exp:m.rd?0:m.exp,rd:m.rd||0,once:!!m.once,ts:m.ts},true,at?{'At':String(Math.floor(at/1000))}:null,at?await topicOf(chatRaw,dayN(at)):null);if(m.once)m.t='';if(at)m.st='s';else if(m.st==='p')delete m.st;saveM();sched()}
+  try{await sendChat({type:'msg',id:m.id,n:m.n,t:m.t,reply:m.reply,img:m.img,voice:m.voice,doc:m.doc,poll:m.poll,loc:m.loc,stk:m.stk,fwd:!!m.fwd,exp:m.rd?0:m.exp,rd:m.rd||0,once:!!m.once,ts:m.ts},true,at?{'At':String(Math.floor(at/1000))}:null,at?await dayKey(S.kc,dayN(at)):null);if(m.once)m.t='';if(at)m.st='s';else if(m.st==='p')delete m.st;saveM();sched()}
   catch(e){m.st='f';sched()}
 }
 const ttlKey=S=>S.rd?'r'+S.rd:S.ttl?'t'+S.ttl:'0';
 function expFor(ts){return S.rd?{rd:S.rd,exp:ts+864e5}:{exp:S.ttl?ts+S.ttl:0}}
 function newMsg(extra){const ts=Date.now();const m={id:uid(),from:me,n:S.name,t:'',ts,reply:replyTo,...expFor(ts),...extra};setReply(null);msgs.push(m);saveM();toBottom();sendMsg(m);return m}
 
-/* ---------- vista de mensajes ---------- */
 function sched(){if(renderQ)return;renderQ=true;requestAnimationFrame(()=>{renderQ=false;render()})}
 function linkify(s){return esc(s).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)"'\]]/g,u=>u.startsWith('https://')?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>':u)}
 function hlText(html){if(!searchQ)return html;const q=esc(searchQ).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return html.replace(/(^|>)([^<]+)/g,(a,b,c)=>b+c.replace(new RegExp(q,'gi'),x=>'<mark>'+x+'</mark>'))}
@@ -742,7 +770,7 @@ function preview(m){return m.del?t('deleted'):m.stk?m.stk+' '+t('stkMsg'):m.doc?
 function render(){
   if(!S||S.status!=='member')return;
   const now=Date.now();
-  const before=msgs.length;msgs=msgs.filter(m=>!m.exp||m.exp>now);if(msgs.length!==before)saveM();
+  const gone=msgs.filter(m=>m.exp&&m.exp<=now&&!m.sys).map(m=>m.id);if(gone.length){store.set('oc.hid.'+R.id,[...store.get('oc.hid.'+R.id,[]),...gone].slice(-3000));msgs=msgs.filter(m=>!m.exp||m.exp>now);saveM()}
   {const nx=msgs.reduce((a,m)=>m.exp?Math.min(a,m.exp):a,Infinity);clearTimeout(render.t);if(nx<Infinity&&nx-now<864e5)render.t=setTimeout(sched,Math.max(200,nx-now+50))}
   msgs.sort((a,b)=>a.ts-b.ts);
   const w=$('wall');atBottom=w.scrollHeight-w.scrollTop-w.clientHeight<90;
@@ -799,8 +827,8 @@ let jumpNext=true;
 function toBottom(){jumpNext=true;sched()}
 async function loadMedia(m){blobs[m.id]=null;const med=m.img||m.voice||m.doc;
   let buf=await idb.get(m.id);
-  if(!buf){try{const r=await fetch(med.url);if(!r.ok)throw 0;const k=await AES(b64u.dec(med.k));buf=await unsealBytes(k,await r.arrayBuffer());idb.put(m.id,buf)}catch(e){blobs[m.id]=false;sched();return}}
-  blobs[m.id]=URL.createObjectURL(new Blob([buf],{type:m.img?'image/jpeg':m.doc?(m.doc.type||'application/octet-stream'):(m.voice.type||'audio/webm')}));sched()}
+  if(!buf){try{const r=await fetch(med.url);if(!r.ok)throw 0;const k=await AES(b64u.dec(med.k));buf=await unsealFile(k,await r.arrayBuffer());idb.put(m.id,buf)}catch(e){blobs[m.id]=false;sched();return}}
+  blobs[m.id]=URL.createObjectURL(new Blob([buf],{type:m.img?'image/jpeg':m.doc?'application/octet-stream':(/^audio\/[a-z0-9.+-]+(;.*)?$/i.test(m.voice.type||'')?m.voice.type:'audio/webm')}));sched()}
 function fmtSize(n){return n>=1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB'}
 function fabUI(){$('fab').hidden=atBottom;$('fabN').hidden=!unread;$('fabN').textContent=unread}
 function cdTxt(ms){const x=Math.max(0,Math.ceil(ms/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
@@ -825,11 +853,9 @@ function header(){
   sub.textContent=(others.length+1)+t('people')+(on?' · '+on+' '+t('online'):'');
 }
 
-/* ---------- avisos ---------- */
 let actx;function beep(){if(!prefs.sound)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.12,actx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.25);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.26)}catch(e){}}
 function notify(title,body){if(!document.hidden&&atBottom)return;if(prefs.buzz){try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}}else beep();if(prefs.notif&&document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{new Notification(t('tabTitle'),{body:t('newMsg'),tag:'n'})}catch(e){}}}
 
-/* ---------- mis chats ---------- */
 const getIndex=()=>{const l=store.get('oc.list',[]);return Array.isArray(l)?l:[]};
 const setIndex=l=>store.set('oc.list',l);
 function regIndex(id,raw){const l=getIndex();const it=l.find(x=>x.id===id);if(it){if(it.raw!==raw){it.raw=raw;setIndex(l)}}else{l.push({id,raw,alias:'',arch:false,add:Date.now()});setIndex(l)}}
@@ -850,7 +876,7 @@ function chatRow(it){const s=store.get('oc.s.'+it.id,null);if(!s||s.status==='ne
   const reqs=s.role==='admin'?(s.reqs||[]).length+((polled[it.id]&&polled[it.id].r)||0):0;
   const d=new Date(when),today=new Date().toDateString()===d.toDateString();
   const ws=when?(today?hm(when):d.toLocaleDateString(lang,{day:'numeric',month:'short'})):'';
-  return '<li><a class="citem" href="#'+esc(it.id+'.'+it.raw)+'"><span class="cinit" aria-hidden="true" style="background:hsl('+hue(it.id)+' 45% 40%)">'+esc(title.trim().charAt(0).toUpperCase()||'?')+'</span><span class="tx"><b>'+esc(title)+'</b><small>'+esc(reqs?reqs+(reqs>1?t('wantInN'):t('wantIn')):sub)+'</small></span><span class="rt">'+esc(ws)+(reqs?'<span class="cnt req">'+reqs+'</span>':n?'<span class="cnt">'+n+'</span>':'')+'</span></a>'+(it.arch?'<button class="archt" data-unarch="'+esc(it.id)+'" type="button">'+esc(t('unarch'))+'</button>':'')+'</li>'}
+  return '<li><a class="citem" href="./" data-h="'+esc(it.id+'.'+it.raw)+'"><span class="cinit" aria-hidden="true" style="background:hsl('+hue(it.id)+' 45% 40%)">'+esc(title.trim().charAt(0).toUpperCase()||'?')+'</span><span class="tx"><b>'+esc(title)+'</b><small>'+esc(reqs?reqs+(reqs>1?t('wantInN'):t('wantIn')):sub)+'</small></span><span class="rt">'+esc(ws)+(reqs?'<span class="cnt req">'+reqs+'</span>':n?'<span class="cnt">'+n+'</span>':'')+'</span></a>'+(it.arch?'<button class="archt" data-unarch="'+esc(it.id)+'" type="button">'+esc(t('unarch'))+'</button>':'')+'</li>'}
 function sortKey(it){const ms=store.get('oc.m.'+it.id,[]);const l=ms.length?ms[ms.length-1].ts:0;const s=store.get('oc.s.'+it.id,{})||{};return Math.max(l,s.inTs||0,it.add||0)}
 function renderList(){const l=getIndex().sort((a,b)=>sortKey(b)-sortKey(a));
   const act=l.filter(x=>!x.arch).map(chatRow).filter(Boolean),arc=l.filter(x=>x.arch).map(chatRow).filter(Boolean);
@@ -859,26 +885,27 @@ function renderList(){const l=getIndex().sort((a,b)=>sortKey(b)-sortKey(a));
   $('bArchT').hidden=!arc.length;$('bArchT').textContent=t('arch')+' ('+arc.length+')';$('archList').innerHTML=arc.join('');
   $('bArchT').setAttribute('aria-expanded',String(!$('archList').hidden))}
 let pollT=null;
-async function pollAll(){clearTimeout(pollT);if(location.hash)return;
-  for(const it of getIndex()){if(it.arch)continue;const s=store.get('oc.s.'+it.id,null);if(!s||s.status!=='member'||!s.keys||!s.keys[s.v])continue;
-    try{const raw=b64u.dec(s.keys[s.v]),key=await AES(raw),cts=await chatTopicsOf(raw);const topics=[...cts];let lk=null;
-      if(s.role==='admin'){lk=await AES(b64u.dec(it.raw));topics.push('oc-'+it.id)}
+async function pollAll(){clearTimeout(pollT);if(CUR)return;
+  for(const it of getIndex()){if(it.arch)continue;const s=store.get('oc.s.'+it.id,null);if(!s||!s.p2||s.status!=='member'||!s.kc)continue;
+    try{const d=dayN(),ks=[await dayKey(s.kc,d),await dayKey(s.kc,d-1)].filter(Boolean),cts=ks.map(x=>x.topic);const topics=[...cts];let lk=null,lt='';
+      if(s.role==='admin'){lk=await AES(b64u.dec(it.raw));lt=await lobbyTopicOf(it.raw);topics.push(lt)}
       const r=await fetch(SERVER+topics.join(',')+'/json?poll=1&since='+encodeURIComponent(s.lastT?String(s.lastT):s.lastId||'all'));if(!r.ok)continue;
       const lines=(await r.text()).split('\n');let n=0;const req=new Set();
       for(const ln of lines){if(!ln.trim())continue;let j;try{j=JSON.parse(ln)}catch(e){continue}if(j.event!=='message'||typeof j.message!=='string'||j.attachment)continue;
-        if(cts.includes(j.topic)){const o=await unseal(key,j.message);if(o&&o.type==='msg'&&o.from!==me)n++}
-        else if(lk){const o=await unseal(lk,j.message);const f=o&&clip(o.from,20);if(o&&o.type==='req'&&f&&!s.members.some(x=>x.id===f)&&!(s.denied||[]).includes(f)&&!(s.removed||[]).includes(f)&&!(s.reqs||[]).some(x=>x.id===f))req.add(f)}}
+        if(cts.includes(j.topic)){const o=peekEnv(await unseal(ks[cts.indexOf(j.topic)].key,j.message));if(o&&o.type==='msg'&&o.from!==me)n++}
+        else if(lk&&j.topic===lt){const o=peekEnv(await unseal(lk,j.message));const f=o&&clip(o.from,20);if(o&&o.type==='req'&&f&&!s.members.some(x=>x.id===f)&&!(s.denied||[]).includes(f)&&!(s.removed||[]).includes(f)&&!(s.reqs||[]).some(x=>x.id===f))req.add(f)}}
       polled[it.id]={n,r:req.size}}catch(e){}}
-  if(!location.hash){renderList();pollT=setTimeout(pollAll,30000)}}
+  if(!CUR){renderList();pollT=setTimeout(pollAll,30000)}}
 $('bNew').onclick=()=>$('bCreate').click();
 $('bArchT').onclick=()=>{$('archList').hidden=!$('archList').hidden;renderList()};
 $('archList').addEventListener('click',e=>{const b=e.target.closest('[data-unarch]');if(!b)return;const l=getIndex();const it=l.find(x=>x.id===b.dataset.unarch);if(it){it.arch=false;setIndex(l);renderList();toast(t('unarchived'))}});
-$('bBack').onclick=()=>{location.hash=''};
+$('bBack').onclick=goHome;$('bOutHome').onclick=goHome;
+for(const id of ['chatList','archList'])$(id).addEventListener('click',e=>{const a=e.target.closest('a.citem');if(!a)return;e.preventDefault();go(a.dataset.h)});
+addEventListener('popstate',()=>{if(CUR&&booted)go('')});
 $('bAlias').onclick=()=>{$('dMenu').close();const it=getIndex().find(x=>x.id===R.id);$('aliasIn').value=(it&&it.alias)||'';$('dAlias').showModal();setTimeout(()=>$('aliasIn').select(),60)};
 $('fAlias').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value==='cancel')return;const l=getIndex();const it=l.find(x=>x.id===R.id);if(it){it.alias=$('aliasIn').value.trim().replace(/\s+/g,' ').slice(0,30);setIndex(l);header()}});
-$('bArch').onclick=()=>{const l=getIndex();const it=l.find(x=>x.id===R.id);if(!it)return;it.arch=!it.arch;setIndex(l);$('dMenu').close();toast(it.arch?t('archived'):t('unarchived'));if(it.arch)location.hash=''};
+$('bArch').onclick=()=>{const l=getIndex();const it=l.find(x=>x.id===R.id);if(!it)return;it.arch=!it.arch;setIndex(l);$('dMenu').close();toast(it.arch?t('archived'):t('unarchived'));if(it.arch)goHome()};
 
-/* ---------- pantallas ---------- */
 function showOut(){applyLang();show('sOut');header()}
 function enterChat(){show('sChat');applyLang();toBottom();setTimeout(()=>{if(matchMedia('(pointer:fine)').matches)$('txt').focus()},80)}
 
@@ -886,16 +913,17 @@ async function enter(){
   if(!booted)return;
   if(es){es.close();es=null}
   for(const k in blobs)if(blobs[k])URL.revokeObjectURL(blobs[k]);blobs={};
-  const h=location.hash.slice(1);R=null;S=null;msgs=[];chatKey=null;chatTopic='';seenBy={};pings={};typers={};shown=new Set();searchQ='';searchWho='';$('q').value='';$('searchbar').hidden=true;setReply(null);
+  const h=CUR;R=null;S=null;msgs=[];chatDK=null;chatTopics=new Map();unk=[];seenBy={};pings={};typers={};shown=new Set();searchQ='';searchWho='';$('q').value='';$('searchbar').hidden=true;setReply(null);
   if(!h){show('sHome');header();pollAll();return}
   const m=/^([A-Za-z0-9_-]{16})\.([A-Za-z0-9_-]{43})(?:\.([A-Za-z0-9_-]{6,16}))?$/.exec(h);
   if(!m){show('sHome');header();toast(t('bad'));return}
-  R={id:m[1],tok:m[3]||''};lobbyKey=await AES(b64u.dec(m[2]));lobbyTopic='oc-'+R.id;R.raw=m[2];
-  S=store.get('oc.s.'+R.id,null)||{role:'guest',status:'new',reqs:[],members:[],keys:{},v:0};
+  R={id:m[1],tok:m[3]||''};lobbyKey=await AES(b64u.dec(m[2]));lobbyTopic=await lobbyTopicOf(m[2]);R.raw=m[2];
+  S=store.get('oc.s.'+R.id,null)||{p2:1,role:'guest',status:'new',reqs:[],members:[],v:0};
+  if(!S.p2&&S.status==='new'){S={p2:1,role:'guest',status:'new',reqs:[],members:[],v:0}}
   msgs=store.get('oc.m.'+R.id,[]);seenBy=store.get('oc.seen.'+R.id,{});
   regIndex(R.id,R.raw);
   if(S.status==='denied'&&S.why==='used'&&R.tok&&R.tok!==S.tok){S.status='new';S.why=''}
-  if(S.status==='new'&&S.role!=='admin'){const ic=store.get('oc.invc',[]);if(!ic.includes(R.id)){store.set('oc.invc',[...ic,R.id].slice(-200));hit('inv')}}
+  if(!S.p2){if(S.status==='member'){enterChat();$('composer').hidden=true;sysMsg(Date.now(),t('oldChat'),'old')}else showOut();applyLang();header();return}
   if(S.status==='member'){await useKey();enterChat();if(fwPend)doFwd()}
   else if(S.status==='pending')show('sWait');
   else if(S.status==='denied'||S.status==='removed'){showOut()}
@@ -904,22 +932,21 @@ async function enter(){
 }
 
 $('bCreate').onclick=async()=>{if(!store.get('oc.lang',null))store.set('oc.lang',lang);
-  const id=b64u.enc(rnd(12)),lk=b64u.enc(rnd(32)),ck=b64u.enc(rnd(32)),kp=await newPair();
+  const kp=await newPair(),sk=await newSig(),id=await ridOf(sk.spub),lk=b64u.enc(rnd(32));
   const name=randName();
-  const s={role:'admin',status:'member',onceL:true,toks:{},name,priv:kp.priv,pub:kp.pub,keys:{1:ck},v:1,admin:me,title:'',members:[{id:me,n:name,pub:kp.pub}],reqs:[],denied:[],removed:[],locked:false,ttl:864e5,pin:null,inTs:Date.now()};
-  store.set('oc.s.'+id,s);hit('new');location.hash=id+'.'+lk;
+  const s={p2:1,role:'admin',status:'member',onceL:true,toks:{},name,priv:kp.priv,pub:kp.pub,spriv:sk.spriv,spub:sk.spub,aspub:sk.spub,kc:{d:dayN(),k:b64u.enc(rnd(32))},v:1,admin:me,title:'',members:[{id:me,n:name,pub:kp.pub,s:sk.spub}],reqs:[],denied:[],removed:[],locked:false,ttl:864e5,pin:null,inTs:Date.now()};
+  store.set('oc.s.'+id,s);go(id+'.'+lk);
   setTimeout(()=>openName(true),400);
 };
 $('bJoinRand').onclick=()=>{$('joinName').value=randName()};
 $('fJoin').addEventListener('submit',async e=>{e.preventDefault();if(!store.get('oc.lang',null))store.set('oc.lang',lang);const n=$('joinName').value.trim().replace(/\s+/g,' ').slice(0,24);if(!n)return;
   $('bJoin').disabled=true;
-  try{if(!S.priv){const kp=await newPair();S.priv=kp.priv;S.pub=kp.pub}
-    S.name=n;S.status='pending';S.tok=R.tok||S.tok||'';saveS();await sendLobby({type:'req',from:me,n,pub:S.pub,tok:S.tok});hit('req');show('sWait')}
+  try{if(!S.priv){const kp=await newPair();S.priv=kp.priv;S.pub=kp.pub}if(!S.spriv){const sk=await newSig();S.spriv=sk.spriv;S.spub=sk.spub}
+    S.name=n;S.status='pending';S.tok=R.tok||S.tok||'';S.reqTs=Date.now();saveS();await sendLobby({type:'req',n,pub:S.pub,tok:S.tok});show('sWait')}
   catch(err){S.status='new';saveS();toast(t('upFail'))}
   $('bJoin').disabled=false});
-$('bResend').onclick=async()=>{try{await sendLobby({type:'req',from:me,n:S.name,pub:S.pub,tok:S.tok||''});toast('✓')}catch(e){toast(t('upFail'))}};
+$('bResend').onclick=async()=>{try{await sendLobby({type:'req',n:S.name,pub:S.pub,tok:S.tok||''});toast('✓')}catch(e){toast(t('upFail'))}};
 
-/* ---------- diálogos ---------- */
 function openName(first){$('nameIn').value=S.name||randName();$('dName').dataset.first=first?'1':'';$('dName').showModal();setTimeout(()=>$('nameIn').select(),60)}
 $('bNameRand').onclick=()=>{$('nameIn').value=randName();$('nameIn').focus()};
 $('fName').addEventListener('submit',e=>{const v=$('nameIn').value.trim().replace(/\s+/g,' ').slice(0,24);if(!v){e.preventDefault();return}
@@ -931,11 +958,11 @@ const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.tes
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let clipT=null;async function copyTxt(v){await navigator.clipboard.writeText(v);clearTimeout(clipT);clipT=setTimeout(clipClear,6e4)}
 function clipClear(){clearTimeout(clipT);clipT=null;try{if(document.hasFocus())navigator.clipboard.writeText('').catch(()=>{})}catch(e){}}
-$('bCopyInv').onclick=async()=>{try{await copyTxt(location.href);toast(t('copied'))}catch(e){toast(t('copyFail'))}};
-$('fPaste').addEventListener('submit',e=>{e.preventDefault();const v=$('pasteIn').value.trim();const i=v.indexOf('#');const h=i>=0?v.slice(i+1):v;if(/^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{43}(\.[A-Za-z0-9_-]{6,16})?$/.test(h)){$('pasteIn').value='';location.hash=h}else toast(t('pasteBad'))});
+$('bCopyInv').onclick=async()=>{try{await copyTxt(ROOT+'#'+CUR);toast(t('copied'))}catch(e){toast(t('copyFail'))}};
+$('fPaste').addEventListener('submit',e=>{e.preventDefault();const v=$('pasteIn').value.trim();const i=v.indexOf('#');const h=i>=0?v.slice(i+1):v;if(/^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{43}(\.[A-Za-z0-9_-]{6,16})?$/.test(h)){$('pasteIn').value='';go(h)}else toast(t('pasteBad'))});
 function link(){return ROOT+'#'+R.id+'.'+R.raw+(shareTok?'.'+shareTok:'')}
 function newTok(){if(!S.onceL){shareTok='';return}shareTok=b64u.enc(rnd(9));S.toks=S.toks||{};S.toks[shareTok]=0;const ks=Object.keys(S.toks);if(ks.length>300)for(const k of ks.slice(0,ks.length-300))delete S.toks[k];saveS()}
-function fillShare(){const l=link();$('linkIn').value=l;$('bWa').href='https://wa.me/?text='+encodeURIComponent(t('wa')+l);$('bTg').href='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(t('wa').replace(/: $/,''));$('swOnceL').setAttribute('aria-checked',String(!!S.onceL))}
+function fillShare(){const l=link();$('linkIn').value=l;$('swOnceL').setAttribute('aria-checked',String(!!S.onceL))}
 function openShare(){newTok();fillShare();$('bShareNative').hidden=!navigator.share;$('dMenu').close();$('dPeople').close();$('dShare').showModal()}
 $('bShareX').onclick=()=>$('dShare').close();
 $('swOnceL').onclick=()=>{S.onceL=!S.onceL;saveS();newTok();fillShare()};
@@ -969,7 +996,6 @@ $('swNotif').onclick=async()=>{if(!('Notification' in window)){toast(t('notifNo'
   store.set('oc.prefs',prefs);$('swNotif').setAttribute('aria-checked',String(prefs.notif))};
 $('bClear').onclick=async()=>{$('dMenu').close();if(!await ask(t('askClear'),t('askClearP')))return;store.set('oc.hid.'+R.id,[...store.get('oc.hid.'+R.id,[]),...msgs.map(m=>m.id)].slice(-5000));msgs=[];saveM();sched()};
 
-/* ---------- acciones sobre un mensaje ---------- */
 let actId=null;const peekT={};
 function openAct(id,force){const m=msgs.find(x=>x.id===id);if(!m||m.sys)return;
   if(prefs.blur&&!force){const el=$('list').querySelector('[data-id="'+CSS.escape(id)+'"]');if(el){clearTimeout(peekT[id]);if(el.classList.contains('peek')){peekSet.delete(id);el.classList.remove('peek');return}peekSet.add(id);el.classList.add('peek');peekT[id]=setTimeout(()=>{if(peekSet.delete(id))sched()},8000);return}}actId=id;const mine=m.from===me;
@@ -1025,7 +1051,7 @@ function closeViewer(){if($('viewer').hidden)return;$('viewer').hidden=true;cons
   if(viewOnce){if(src.startsWith('blob:'))URL.revokeObjectURL(src);const m=msgs.find(x=>x.id===viewId);if(m){applyOp({type:'opened',from:me,id:m.id});saveM();render();sendChat({type:'opened',id:m.id}).catch(()=>{})}}
   viewOnce=false}
 async function openOnce(id){const m=msgs.find(x=>x.id===id);if(!m||!m.img||!m.img.url||m.opened)return;
-  try{const r=await fetch(m.img.url);if(!r.ok)throw 0;const k=await AES(b64u.dec(m.img.k));const buf=await unsealBytes(k,await r.arrayBuffer());openViewer(id,URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})),true)}
+  try{const r=await fetch(m.img.url);if(!r.ok)throw 0;const k=await AES(b64u.dec(m.img.k));const buf=await unsealFile(k,await r.arrayBuffer());openViewer(id,URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})),true)}
   catch(e){toast(t('expired'));applyOp({type:'opened',from:me,id});saveM();sched()}}
 let onceTId=null;
 function openOnceT(id){const m=msgs.find(x=>x.id===id);if(!m||!m.once||m.opened||!m.t)return;onceTId=id;$('onceTxtV').textContent=m.t;$('dOnceT').showModal()}
@@ -1039,7 +1065,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden)closeVie
 function setReply(id){replyTo=id;const m=id&&msgs.find(x=>x.id===id);$('replybox').hidden=!m;if(m)$('replyQ').innerHTML='<b style="color:'+nameColor(m.from)+'">'+esc(m.from===me?t('you'):m.n)+'</b>'+esc(preview(m))}
 $('replyX').onclick=()=>setReply(null);
 
-/* ---------- escribir, emojis, buscar ---------- */
 const ta=$('txt');
 function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px';const has=!!ta.value.trim();$('bSend').disabled=!has;$('bSend').hidden=!has;$('bMic').hidden=has}
 $('bMic').onclick=()=>startRec();
@@ -1071,8 +1096,7 @@ $('bSearch2').onclick=()=>{$('dMenu').close();openSearch()};
 $('fab').onclick=()=>{unread=0;toBottom()};
 $('wall').addEventListener('scroll',()=>{const w=$('wall');const ab=w.scrollHeight-w.scrollTop-w.clientHeight<90;if(ab!==atBottom){atBottom=ab;fabUI();if(ab)markSeen()}},{passive:true});
 
-/* ---------- fotos ---------- */
-async function upload(bytes){const r=await fetch(SERVER+chatTopic+'f',{method:'PUT',body:new Blob([bytes]),headers:{'Filename':'o.bin'}});if(!r.ok)throw new Error(r.status);const j=await r.json();const u=j&&j.attachment&&j.attachment.url;if(typeof u!=='string'||!u.startsWith(SERVER+'file/'))throw new Error('url');return u}
+async function upload(bytes){const r=await fetch(SERVER+chatDK.topic+'f',{method:'PUT',body:new Blob([bytes]),headers:{'Filename':'o.bin'}});if(!r.ok)throw new Error(r.status);const j=await r.json();const u=j&&j.attachment&&j.attachment.url;if(typeof u!=='string'||!u.startsWith(SERVER+'file/'))throw new Error('url');return u}
 let pend=null;
 $('fileIn').onchange=async()=>{const f=$('fileIn').files[0];$('fileIn').value='';if(!f)return;if(f.size>25e6){toast(t('tooBig'));return}
   try{const bmp=await createImageBitmap(f);const sc=Math.min(1,1280/Math.max(bmp.width,bmp.height));const w=Math.round(bmp.width*sc),h=Math.round(bmp.height*sc);
@@ -1089,17 +1113,16 @@ $('fPhoto').addEventListener('submit',async e=>{if(!pend||(e.submitter&&e.submit
     if(once)URL.revokeObjectURL(p.url);else{idb.put(id,buf);blobs[id]=p.url}
     const cap=$('photoCap').value.trim().slice(0,1500);if(cap===ta.value.trim()){ta.value='';grow()}
     const m={id,from:me,n:S.name,t:cap,ts:Date.now(),reply:replyTo,...expFor(Date.now()),img:{url:'',k:b64u.enc(raw),w:p.w,h:p.h,once},st:'p'};setReply(null);msgs.push(m);toBottom();
-    try{m.img.url=await upload(await sealBytes(key,buf));saveM();sendMsg(m)}catch(err){m.st='f';sched();toast(t('upFail'))}
+    try{m.img.url=await upload(await sealFile(key,buf));saveM();sendMsg(m)}catch(err){m.st='f';sched();toast(t('upFail'))}
   }catch(err){toast(t('upFail'))}});
 
-/* ---------- fase 2: documentos, encuestas, ubicación, stickers, programados, reenviar ---------- */
 const STK=['😂','😍','🥳','😎','🤗','😘','🙏','👏','🔥','💯','❤️','💔','😭','😡','🤔','😴','🙈','👋','🎉','🌹','🎂','⭐','👀','🤝','💪','😇','🥺','🤣'];
 async function sendFile(buf,extra){const id=uid(),raw=rnd(32),key=await AES(raw);idb.put(id,buf);
   const kind=Object.keys(extra)[0];const m={id,from:me,n:S.name,t:extra.t||'',ts:Date.now(),reply:replyTo,...expFor(Date.now()),st:'p'};delete extra.t;
   for(const k in extra)m[k]=extra[k];m[kind].k=b64u.enc(raw);m[kind].url='';
-  blobs[id]=URL.createObjectURL(new Blob([buf],{type:kind==='img'?'image/jpeg':(m[kind].type||'application/octet-stream')}));setReply(null);msgs.push(m);toBottom();
-  try{m[kind].url=await upload(await sealBytes(key,buf));saveM();sendMsg(m)}catch(e){m.st='f';sched();toast(t('upFail'))}}
-$('docIn').onchange=async()=>{const f=$('docIn').files[0];$('docIn').value='';plus(false);if(!f)return;if(f.size>15e6-200){toast(t('docBig'));return}
+  blobs[id]=URL.createObjectURL(new Blob([buf],{type:kind==='img'?'image/jpeg':kind==='doc'?'application/octet-stream':(m[kind].type||'audio/webm')}));setReply(null);msgs.push(m);toBottom();
+  try{m[kind].url=await upload(await sealFile(key,buf));saveM();sendMsg(m)}catch(e){m.st='f';sched();toast(t('upFail'))}}
+$('docIn').onchange=async()=>{const f=$('docIn').files[0];$('docIn').value='';plus(false);if(!f)return;if(f.size>13e6){toast(t('docBig'));return}
   try{await sendFile(await f.arrayBuffer(),{doc:{name:clip(f.name,120)||'archivo',size:f.size,type:clip(f.type,80)}})}catch(e){toast(t('upFail'))}};
 function openDoc(id){const m=msgs.find(x=>x.id===id);if(!m||!m.doc)return;const u=blobs[id];if(!u){if(blobs[id]===false)toast(t('expired'));return}
   const a=document.createElement('a');a.href=u;a.download=m.doc.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
@@ -1144,12 +1167,11 @@ $('bFwdX').onclick=()=>$('dFwd').close();
 $('fwdList').addEventListener('click',async e=>{const b=e.target.closest('[data-fw]');if(!b)return;const m=msgs.find(x=>x.id===$('dFwd').dataset.m);$('dFwd').close();if(!m)return;
   const f={t:m.t||'',loc:m.loc||null,stk:m.stk||null};
   for(const k of ['img','voice','doc'])if(m[k]){const buf=await idb.get(m.id);if(!buf){toast(t('expired'));return}f.buf=buf;f.kind=k;f.meta=Object.assign({},m[k]);delete f.meta.url;delete f.meta.k;if(k==='img')f.meta.once=false}
-  fwPend=f;const id=b.dataset.fw;if(id===R.id){doFwd()}else{const it=getIndex().find(x=>x.id===id);if(it)location.hash=id+'.'+it.raw}});
+  fwPend=f;const id=b.dataset.fw;if(id===R.id){doFwd()}else{const it=getIndex().find(x=>x.id===id);if(it)go(id+'.'+it.raw)}});
 async function doFwd(){const f=fwPend;fwPend=null;if(!f||!S||S.status!=='member')return;
   if(f.buf){const ex={};ex[f.kind]=f.meta;ex.t=f.t;ex.fwd=true;await sendFile(f.buf,ex)}
   else{const ex={t:f.t,fwd:true};if(f.loc)ex.loc=f.loc;if(f.stk)ex.stk=f.stk;newMsg(ex)}toast(t('fwded'))}
 
-/* ---------- notas de voz ---------- */
 let rec=null,recChunks=[],recStart=0,recTimer=null,recCancel=false;
 async function startRec(){
   if(!navigator.mediaDevices||!window.MediaRecorder){toast(t('micNo'));return}
@@ -1162,7 +1184,7 @@ async function startRec(){
     const mime=(rec.mimeType||type||'audio/webm').split(';')[0];const blob=new Blob(recChunks,{type:mime});const buf=await blob.arrayBuffer();
     const id=uid(),raw=rnd(32),key=await AES(raw);idb.put(id,buf);blobs[id]=URL.createObjectURL(blob);
     const m={id,from:me,n:S.name,t:'',ts:Date.now(),reply:replyTo,...expFor(Date.now()),voice:{url:'',k:b64u.enc(raw),type:mime,d},st:'p'};setReply(null);msgs.push(m);toBottom();
-    try{m.voice.url=await upload(await sealBytes(key,buf));saveM();sendMsg(m)}catch(e){m.st='f';sched();toast(t('upFail'))}};
+    try{m.voice.url=await upload(await sealFile(key,buf));saveM();sendMsg(m)}catch(e){m.st='f';sched();toast(t('upFail'))}};
   rec.start();recStart=Date.now();$('rowText').hidden=true;$('rowRec').hidden=false;$('recT').textContent='0:00';
   recTimer=setInterval(()=>{const s=Math.floor((Date.now()-recStart)/1000);$('recT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=180)rec.stop()},250);
   $('recOk').focus();
@@ -1170,24 +1192,20 @@ async function startRec(){
 $('recOk').onclick=()=>{if(rec&&rec.state==='recording')rec.stop()};
 $('recX').onclick=()=>{recCancel=true;if(rec&&rec.state==='recording')rec.stop()};
 
-/* ---------- discreción ---------- */
 function applyKb(){for(const id of ['txt','editIn','photoCap','pollQ','aliasIn','nameIn','joinName']){const el=$(id);if(!el)continue;if(prefs.kb){el.setAttribute('autocorrect','off');el.setAttribute('autocomplete','off');el.setAttribute('spellcheck','false');el.setAttribute('autocapitalize','off')}else{el.removeAttribute('autocorrect');el.setAttribute('spellcheck','true');el.setAttribute('autocapitalize','sentences')}}}
 function applyView(){const c=document.documentElement.classList;c.toggle('ht',!!prefs.hideType);c.toggle('pb',!!prefs.photoB);c.toggle('dim',!!prefs.dim);$('bEye').hidden=!prefs.hideType;if(!prefs.hideType){$('txt').classList.remove('show');$('bEye').setAttribute('aria-pressed','false')}idleArm()}
 function applyBlur(){applyKb();applyView();if($('sHome')&&!$('sHome').hidden)renderList();$('wall').classList.toggle('blurred',!!prefs.blur)}
 for(const b of document.querySelectorAll('[data-pref]')){b.onclick=()=>{const k=b.dataset.pref;prefs[k]=!prefs[k];store.set('oc.prefs',prefs);b.setAttribute('aria-checked',String(prefs[k]));applyBlur()}}
 function syncPrefSw(){for(const b of document.querySelectorAll('[data-pref]'))b.setAttribute('aria-checked',String(!!prefs[b.dataset.pref]));$('swPin').setAttribute('aria-checked',String(!!vault()));$('swFlip').setAttribute('aria-checked',String(!!prefs.flip))}
-// tapar la pantalla al salir
 let curtByMe=false;
 function curtain(on){const c=document.documentElement;
   if(on&&prefs.curtain){c.classList.add('veil');$('curtain').hidden=false;if($('calc').hidden&&$('notes').hidden){curtByMe=true;if(DISG==='notas'){nShow();$('notes').hidden=false}else{$('calc').hidden=false}}}
   else{c.classList.remove('veil');$('curtain').hidden=true;if(curtByMe){curtByMe=false;if(!$('lock').hidden||!booted){}else coverOff()}}}
-// iPhone: al empezar a deslizar desde el borde de abajo (cambiar de app) se tapa antes de que el sistema tome la foto
 addEventListener('touchstart',e=>{const tch=e.touches[0];if(!tch||!prefs.curtain||!booted)return;if(tch.clientY>innerHeight-26){curtain(true);clearTimeout(curtain.t);curtain.t=setTimeout(()=>{if(!document.hidden&&document.hasFocus())curtain(false)},700)}},{passive:true,capture:true});
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{const la=prefs.lockAfter??15000;if(document.hidden){hiddenAt=Date.now();curtain(true);if(VK&&la===0){curtByMe=false;flush();for(const d of document.querySelectorAll('dialog[open]'))d.close();$('viewer').hidden=true;coverOn()}}else{const need=VK&&(la===0||Date.now()-hiddenAt>=la);if(need)curtByMe=false;curtain(false);if(need)lockNow()}});
 addEventListener('blur',()=>curtain(true));addEventListener('focus',()=>curtain(false));
 addEventListener('pagehide',()=>curtain(true));
-// calculadora (señuelo y camuflaje)
 const CALC={e:'',done:false,res:0,last:null,err:false,inv:false,deg:prefs.cdeg!==false,mode:['b','s','c'].includes(prefs.cm)?prefs.cm:'b'};
 const CU={
  mass:['Peso','Weight',{kg:[1,'Kilogramos','Kilograms'],g:[1e-3,'Gramos','Grams'],mg:[1e-6,'Miligramos','Milligrams'],lb:[0.45359237,'Libras','Pounds'],oz:[0.028349523125,'Onzas','Ounces'],t:[1000,'Toneladas','Tonnes'],st:[6.35029318,'Stones','Stones']}],
@@ -1266,7 +1284,7 @@ async function cKey(k){
   else if(k==='inv')cWrap(x=>'(1/'+x+')');
   else if(k==='fact')cWrap(x=>x+'!');
   else if(k==='='){
-    const code=!CALC.done&&/^[0-9]{4,8}$/.test(cPin)&&/^[0-9]+$/.test(CALC.e)?cPin:'';cPin='';
+    const code=!CALC.done&&/^[0-9]{4,12}$/.test(cPin)&&/^[0-9]+$/.test(CALC.e)?cPin:'';cPin='';
     if(code&&vault()){const r=await tryCode(code,true);if(r==='ok')return}
     if(CALC.err)return cShow();
     let e=CALC.e;
@@ -1307,7 +1325,7 @@ $('cFrom').onchange=()=>{CV.from=$('cFrom').value;cSaveCv()};
 $('cTo').onchange=()=>{CV.to=$('cTo').value;cSaveCv()};
 $('cSwap').onclick=()=>{[CV.from,CV.to]=[CV.to,CV.from];$('cFrom').value=CV.from;$('cTo').value=CV.to;cSaveCv()};
 cMode(CALC.mode);
-{const mo=new MutationObserver(()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=!$('calc').hidden?'#0d5bd1':!$('notes').hidden?'#f2f2f7':'#0B0B0F'});for(const id of ['calc','notes'])mo.observe($(id),{attributes:true,attributeFilter:['hidden']})}
+{const mo=new MutationObserver(()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=!$('calc').hidden?'#212124':!$('notes').hidden?'#f2f2f7':'#0B0B0F'});for(const id of ['calc','notes'])mo.observe($(id),{attributes:true,attributeFilter:['hidden']})}
 for(const id of ['cKeys','cSci'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)cKey(b.dataset.k)});
 let cTap=0;$('cDisp').addEventListener('click',()=>{const n=Date.now();if(n-cTap<450&&!vault()&&booted){$('calc').hidden=true}cTap=n});
 function showCalc(){for(const d of document.querySelectorAll('dialog[open]'))d.close();$('viewer').hidden=true;coverOn()}
@@ -1316,7 +1334,6 @@ function coverOn(){if(DISG==='notas'){nShow();$('notes').hidden=false}else{cKey(
 function coverOff(){$('calc').hidden=true;$('notes').hidden=true}
 $('bHide').onclick=async()=>{if(vault()){await lockNow()}else{showCalc();toast(t('decoyBack'))}};
 addEventListener('keydown',e=>{if(!$('calc').hidden){const m={Enter:'=','=':'=',Escape:'ac',Delete:'ac',Backspace:'bk','%':'pct','/':'/','*':'*',x:'*',X:'*','-':'-','+':'+',',':'.','.':'.','(':'(',')':')','^':'pow','!':'fact'};const k=/^[0-9]$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();cKey(k)}}});
-// señuelo Notas (funciona de verdad; las notas no se cifran ni se borran con el pánico)
 const NK='nt.notes';let nEdit=null;
 function nGet(){try{const l=JSON.parse(localStorage.getItem(NK));if(Array.isArray(l))return l}catch(e){}const now=Date.now();const l=[{id:uid(),t:t('nSeed1'),ts:now-864e5*2},{id:uid(),t:t('nSeed2'),ts:now-864e5*6}];try{localStorage.setItem(NK,JSON.stringify(l))}catch(e){}return l}
 function nSet(l){try{localStorage.setItem(NK,JSON.stringify(l))}catch(e){}}
@@ -1326,12 +1343,11 @@ function nShow(){$('nEd').hidden=true;$('nMain').hidden=false;$('nTitle').textCo
   $('nCount').textContent=l.length+(l.length===1?t('nCount1'):t('nCountN'))}
 function nOpen(id){const n=id&&nGet().find(x=>x.id===id);nEdit=n?n.id:null;$('nText').value=n?n.t:'';$('nMain').hidden=true;$('nEd').hidden=false;setTimeout(()=>$('nText').focus(),50)}
 async function nClose(){const v=$('nText').value;const code=v.trim();
-  if(/^[0-9]{4,8}$/.test(code)&&vault()){const r=await tryCode(code,true);if(r==='ok'){$('nText').value='';nEdit=null;return}if(r==='panic'){$('nText').value='';nEdit=null;nShow();location.hash='';location.reload();return}}
+  if(/^[0-9]{4,12}$/.test(code)&&vault()){const r=await tryCode(code,true);if(r==='ok'){$('nText').value='';nEdit=null;return}if(r==='panic'||r==='wiped')return}
   const l=nGet();if(nEdit){const n=l.find(x=>x.id===nEdit);if(n){if(v.trim()){n.t=v;n.ts=Date.now()}else l.splice(l.indexOf(n),1)}}else if(v.trim())l.push({id:uid(),t:v,ts:Date.now()});nSet(l);nEdit=null;nShow()}
 $('nList').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)nOpen(b.dataset.n)});
 $('nNew').onclick=()=>nOpen(null);$('nDone').onclick=nClose;$('nBack').onclick=nClose;$('nSearch').addEventListener('input',nShow);
 {let tp=0;$('nTitle').addEventListener('click',()=>{const n=Date.now();if(n-tp<450&&!vault()&&booted)$('notes').hidden=true;tp=n})}
-// copia de seguridad cifrada
 $('bBackup').onclick=()=>{$('dMenu').close();$('bkPass').value='';$('dBk').showModal()};
 $('bBkX').onclick=()=>$('dBk').close();
 $('swBkMedia').onclick=()=>{const b=$('swBkMedia');b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))};
@@ -1341,7 +1357,7 @@ $('bBkExp').onclick=async()=>{const pw=$('bkPass').value;if(pw.length<6){toast(t
   try{if(VK&&dirty.size)await flush();const ls={};
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('oc.')||BKSKIP.includes(k))continue;let v=VK&&MEM.has(k)?MEM.get(k):localStorage.getItem(k);if(v==null||v.startsWith('E1.'))continue;ls[k]=v}
     const md={};if($('swBkMedia').getAttribute('aria-checked')==='true'){for(const k of await idb.keys()){const buf=await idb.get(k);if(buf)md[k]=b64u.enc(buf)}}
-    const salt=b64u.enc(rnd(16)),iter=210000,key=await deriveVK(pw,salt,iter);
+    const salt=b64u.enc(rnd(16)),iter=IT,key=await deriveVK(pw,salt,iter);
     const txt=JSON.stringify({f:'blk1',salt,iter,d:await seal(key,{v:1,ls,md})});
     const name='respaldo-'+ymd(new Date())+'.bak',file=new File([txt],name,{type:'application/octet-stream'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e&&e.name==='AbortError'){b.disabled=false;return}}}
@@ -1349,7 +1365,7 @@ $('bBkExp').onclick=async()=>{const pw=$('bkPass').value;if(pw.length<6){toast(t
     toast(t('bkDone'))}catch(e){toast(t('upFail'))}
   b.disabled=false};
 $('bkFile').onchange=async()=>{const f=$('bkFile').files[0];$('bkFile').value='';if(!f)return;const pw=$('bkPass').value;if(pw.length<6){toast(t('bkShort'));$('bkPass').focus();return}
-  try{const o=JSON.parse(await f.text());if(!o||o.f!=='blk1')throw 0;toast(t('bkBusy'));const key=await deriveVK(pw,o.salt,o.iter);const d=await unseal(key,o.d);if(!d||!d.ls){toast(t('bkBad'));return}
+  try{const o=JSON.parse(await f.text());if(!o||o.f!=='blk1'||typeof o.salt!=='string'||!(o.iter>=1e5&&o.iter<=2e6))throw 0;toast(t('bkBusy'));const key=await deriveVK(pw,o.salt,o.iter);const d=await unseal(key,o.d);if(!d||!d.ls){toast(t('bkBad'));return}
     $('dBk').close();if(!await ask(t('bkAsk'),t('bkAskP')))return;
     const old=getIndex();
     for(const [k,v] of Object.entries(d.ls)){if(typeof v!=='string'||!k.startsWith('oc.')||BKSKIP.includes(k))continue;
@@ -1359,78 +1375,79 @@ $('bkFile').onchange=async()=>{const f=$('bkFile').files[0];$('bkFile').value=''
     for(const [k,v] of Object.entries(d.md||{})){try{await idb.put(k,b64u.dec(v).buffer)}catch(e){}}
     toast(t('bkOk'));setTimeout(()=>{try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()},900)}
   catch(e){toast(t('bkBad'))}};
-// elegir disfraz
 $('bDisg').onclick=()=>{$('dMenu').close();$('tDgCalc').textContent=t('dgCalc')+(DISG==='calc'?' · '+t('dgNow'):'');$('tDgNotes').textContent=t('dgNotes')+(DISG==='notas'?' · '+t('dgNow'):'');$('dgCalc').href=ROOT;$('dgNotes').href=ROOT+'notas/';$('dgCalc').setAttribute('aria-current',String(DISG==='calc'));$('dgNotes').setAttribute('aria-current',String(DISG==='notas'));$('dDisg').showModal()};
 $('bDgX').onclick=()=>$('dDisg').close();
-// ocultar con doble toque en la barra de arriba
 document.querySelector('header').addEventListener('dblclick',e=>{if(!e.target.closest('button'))$('bHide').click()});
-// si alguien está a tu lado
 function shownName(n){if(!prefs.initials)return n;return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()+'.').join(' ')}
 $('bEye').onclick=()=>{const on=!$('txt').classList.contains('show');$('txt').classList.toggle('show',on);$('bEye').setAttribute('aria-pressed',String(on));$('bEye').setAttribute('aria-label',t('showTxt'))};
 let idleT=null;function idleArm(){clearTimeout(idleT);if(prefs.idle>0&&booted)idleT=setTimeout(()=>{if(prefs.idle>0&&$('calc').hidden&&$('notes').hidden)$('bHide').click()},prefs.idle)}
 for(const ev of ['pointerdown','keydown','wheel','touchstart'])addEventListener(ev,idleArm,{passive:true,capture:true});
 addEventListener('touchstart',e=>{if(prefs.tri&&booted&&e.touches.length>=3&&$('calc').hidden&&$('notes').hidden){e.preventDefault&&0;$('bHide').click()}},{passive:true,capture:true});
-// destruir chat / borrar del teléfono
 async function dropChat(id){const ms=store.get('oc.m.'+id,[]);for(const m of ms)if(m.img||m.voice||m.doc)await idb.del(m.id);
   for(const k of ['oc.s.','oc.m.','oc.seen.','oc.hid.','oc.pdel.'])store.del(k+id);setIndex(getIndex().filter(x=>x.id!==id));if(VK)await flush()}
 $('bDestroy').onclick=async()=>{$('dMenu').close();if(!isAdmin()||!await ask(t('destroyAsk'),t('destroyP')))return;const id=R.id;
   try{await sendChat({type:'destroy'});await sendLobby({type:'destroy'})}catch(e){toast(t('upFail'));return}
-  detach();await dropChat(id);location.hash='';toast(t('destroyed'))};
-$('bDrop').onclick=async()=>{$('dMenu').close();if(!await ask(t('dropAsk'),t('dropP')))return;const id=detach();await dropChat(id);location.hash=''};
-function detach(){const id=R.id;if(es){es.close();es=null}R=null;S=null;msgs=[];chatKey=null;return id}
-async function gotDestroy(from){if(!S||!R||from!==S.admin||from===me)return;const id=detach();await dropChat(id);location.hash='';toast(t('destroyed'))}
-// código de seguridad
-$('bSc').onclick=async()=>{$('dMenu').close();if(!chatRaw)return;const x=new TextEncoder().encode('blk-sc|'+R.id);const b=new Uint8Array(chatRaw.byteLength+x.length);b.set(new Uint8Array(chatRaw));b.set(x,chatRaw.byteLength);
-  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',b));let d='';for(let i=0;i<10;i++)d+=String(((h[2*i]<<8)|h[2*i+1])%100).padStart(2,'0');
+  detach();await dropChat(id);goHome();toast(t('destroyed'))};
+$('bDrop').onclick=async()=>{$('dMenu').close();if(!await ask(t('dropAsk'),t('dropP')))return;const id=detach();await dropChat(id);goHome()};
+function detach(){const id=R.id;if(es){es.close();es=null}R=null;S=null;msgs=[];chatDK=null;chatTopics=new Map();unk=[];return id}
+async function gotDestroy(){if(!S||!R||isAdmin())return;const id=detach();await dropChat(id);goHome();toast(t('destroyed'))}
+$('bSc').onclick=async()=>{$('dMenu').close();if(!chatDK)return;
+  const h=await sha(cat(te('blk-sc|'+R.id+'|'),chatDK.c));let d='';for(let i=0;i<10;i++)d+=String(((h[2*i]<<8)|h[2*i+1])%100).padStart(2,'0');
   const E=['🐶','🐱','🦊','🐻','🐼','🐸','🐵','🦁','🐯','🐨','🐙','🦋','🌵','🌻','🍎','🍋','🍉','🍒','⚽','🎸','🚗','✈️','⭐','🌙','🔑','🎈','📚','💡','🧭','🎲','🪁','⛵'];
   $('scCode').innerHTML=esc(d.match(/.{5}/g).join(' '))+'<span aria-hidden="true">'+[20,21,22,23].map(i=>E[h[i]%E.length]).join(' ')+'</span>';$('dSc').showModal()};
 $('bScX').onclick=()=>$('dSc').close();
-// consejos
 $('bTips').onclick=()=>{$('dMenu').close();$('tipsList').innerHTML=t('tipsL').map(x=>'<li>'+esc(x)+'</li>').join('');$('dTips').showModal()};
 $('bTipsX').onclick=()=>$('dTips').close();
-// ocultar al voltear el teléfono boca abajo
 let flipT=null;function onTilt(e){const b=e.beta;if(b==null)return;const down=Math.abs(b)>155;if(down&&!flipT)flipT=setTimeout(()=>{flipT=null;if(prefs.flip&&booted&&$('calc').hidden&&$('notes').hidden)$('bHide').click()},450);if(!down){clearTimeout(flipT);flipT=null}}
 function flipOn(){removeEventListener('deviceorientation',onTilt);if(prefs.flip)addEventListener('deviceorientation',onTilt)}
 $('swFlip').onclick=async()=>{let on=!prefs.flip;if(on&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){try{if(await DeviceOrientationEvent.requestPermission()!=='granted')on=false}catch(e){on=false}}
   if(on&&!window.DeviceOrientationEvent){on=false}if(!on&&!prefs.flip)toast(t('flipNo'));prefs.flip=on;store.set('oc.prefs',prefs);$('swFlip').setAttribute('aria-checked',String(on));flipOn()};
-// bóveda: PIN que cifra los datos de este dispositivo
-async function deriveVK(pin,salt,iter){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u.dec(salt),iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function pinHash(pin,salt){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return b64u.enc(h)}
+async function deriveVK(pin,salt,iter){const base=await crypto.subtle.importKey('raw',te(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u.dec(salt),iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function pinHash(pin,salt){return b64u.enc(await sha(te(salt+':'+pin)))}
+async function vKeys(pin,V){const base=await crypto.subtle.importKey('raw',te(pin),'PBKDF2',false,['deriveBits']);const B=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64u.dec(V.s),iterations:V.i,hash:'SHA-256'},base,256));
+  return {key:await AES(await hkdf(B,'blk-vault')),p:b64u.enc(await hkdf(B,'blk-panic',16)),d:b64u.enc(await hkdf(B,'blk-decoy',16))}}
+const IT=600000;
+function failsGet(){const f=store.get('oc.fails',0);return f&&typeof f==='object'?{n:+f.n||0,u:+f.u||0}:{n:+f||0,u:0}}
+function failsSet(f){store.set('oc.fails',f)}
 const ocKeys=()=>{const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('oc.')&&!PLAIN.has(k))ks.push(k)}}catch(e){}return ks};
 async function wipeAll(){VK=null;MEM.clear();dirty.clear();try{const keep=localStorage.getItem('oc.lang');for(const k of Object.keys(localStorage))if(k.startsWith('oc.'))localStorage.removeItem(k);if(keep)localStorage.setItem('oc.lang',keep)}catch(e){}
   try{if(idb.db){idb.db.close();idb.db=null}indexedDB.deleteDatabase('hd')}catch(e){}}
-async function tryCode(pin,fromCalc){const V=vault();if(!V)return 'none';
-  if(V.panic&&await pinHash(pin,V.panic.salt)===V.panic.hash){await wipeAll();if(!fromCalc){location.hash='';location.reload()}return 'panic'}
-  if(V.decoy&&await pinHash(pin,V.decoy.salt)===V.decoy.hash){DECOY=true;VK=null;$('lock').hidden=true;coverOff();await boot();return 'ok'}
-  let key;try{key=await deriveVK(pin,V.salt,V.iter)}catch(e){return 'bad'}
-  const ok=await unseal(key,V.check);
-  if(!ok){if(!fromCalc&&V.wipe){const f=(store.get('oc.fails',0)||0)+1;store.set('oc.fails',f);if(f>=10){await wipeAll();location.hash='';location.reload();return 'wiped'}if(f>=5)toast((10-f)+t('wipeLeft'))}return 'bad'}
-  VK=key;store.set('oc.fails',0);
+async function keyFor(pin,V){try{if(V.f===2){const k=await vKeys(pin,V);return (await unseal(k.key,V.c))?k.key:null}const k=await deriveVK(pin,V.salt,V.iter);return (await unseal(k,V.check))?k:null}catch(e){return null}}
+async function pinOk(pin){const V=vault();return !!(V&&await keyFor(pin,V))}
+async function unlocked(key){VK=key;failsSet({n:0,u:0});
   for(const k of ocKeys()){let v;try{v=localStorage.getItem(k)}catch(e){continue}if(v==null)continue;
     if(v.startsWith('E1.')){const o=await unseal(VK,v.slice(3));if(o&&typeof o.v==='string')MEM.set(k,o.v)}else{MEM.set(k,v);dirty.add(k)}}
-  if(dirty.size)await flush();
+  if(dirty.size)await flush()}
+async function freshVault(pin,wipe){await wipeAll();await setVault(pin,null,null,wipe);VK=null;MEM.clear();dirty.clear()}
+async function tryCode(pin,fromCalc){const V=vault();if(!V)return 'none';
+  const F=failsGet();if(Date.now()<F.u){if(!fromCalc)toast(t('pinWait'));return 'wait'}
+  const W=V.f===2?!!V.w:!!V.wipe;let key=null,legacy=false;
+  if(V.f===2){let k;try{k=await vKeys(pin,V)}catch(e){return 'bad'}
+    if(k.p===V.p){await freshVault(pin,W);location.reload();return 'panic'}
+    if(k.d===V.d){DECOY=true;VK=null;failsSet({n:0,u:0});$('lock').hidden=true;coverOff();await boot();return 'ok'}
+    if(await unseal(k.key,V.c))key=k.key}
+  else{if(V.panic&&await pinHash(pin,V.panic.salt)===V.panic.hash){await freshVault(pin,W);location.reload();return 'panic'}
+    if(V.decoy&&await pinHash(pin,V.decoy.salt)===V.decoy.hash){DECOY=true;VK=null;$('lock').hidden=true;coverOff();await boot();return 'ok'}
+    try{const k=await deriveVK(pin,V.salt,V.iter);if(await unseal(k,V.check)){key=k;legacy=true}}catch(e){}}
+  if(!key){const n=F.n+1;failsSet({n,u:n>=5?Date.now()+Math.min(36e5,3e4*2**(n-5)):0});
+    if(W&&n>=10){await freshVault(b64u.enc(rnd(24)),true);location.reload();return 'wiped'}
+    if(!fromCalc){if(n>=5)toast(t('pinWait'));else toast(t('pinBad'));if(W&&n>=5)toast((10-n)+t('wipeLeft'))}return 'bad'}
+  await unlocked(key);
+  if(legacy){if(!V.panic&&!V.decoy){try{await setVault(pin,null,null,W)}catch(e){}}else setTimeout(()=>toast(t('pinUpg')),1500)}
   $('lock').hidden=true;coverOff();await boot();return 'ok'}
-async function enableVault(pin,panic,camo,wipe,decoy){
-  const salt=b64u.enc(rnd(16)),iter=210000,key=await deriveVK(pin,salt,iter);
-  const V={salt,iter,check:await seal(key,{ok:1}),camo:!!camo,wipe:!!wipe};
-  if(panic){const ps=b64u.enc(rnd(12));V.panic={salt:ps,hash:await pinHash(panic,ps)}}
-  if(decoy){const ds=b64u.enc(rnd(12));V.decoy={salt:ds,hash:await pinHash(decoy,ds)}}
-  for(const k of ocKeys()){try{const v=localStorage.getItem(k);if(v!=null&&!v.startsWith('E1.'))MEM.set(k,v)}catch(e){}dirty.add(k)}
-  VK=key;await flush();prefs.curtain=true;store.set('oc.prefs',prefs);
-  for(const k of await idb.keys()){const v=await idb.raw(k);if(v&&!v.e)await idb.put(k,v)}
+async function setVault(pin,panic,decoy,wipe){
+  const V={f:2,s:b64u.enc(rnd(16)),i:IT,camo:true,w:!!wipe};
+  const k=await vKeys(pin,V);V.c=await seal(k.key,{ok:1});
+  V.p=panic?(await vKeys(panic,V)).p:b64u.enc(rnd(16));V.d=decoy?(await vKeys(decoy,V)).d:b64u.enc(rnd(16));
+  if(VK&&dirty.size)await flush();
+  for(const key of ocKeys()){if(!MEM.has(key)){try{const v=localStorage.getItem(key);if(v!=null&&!v.startsWith('E1.'))MEM.set(key,v)}catch(e){}}if(MEM.has(key))dirty.add(key)}
+  const old=VK;for(const id of await idb.keys()){VK=old;const b=await idb.get(id);VK=k.key;if(b)await idb.put(id,b)}
+  VK=k.key;await flush();prefs.curtain=true;store.set('oc.prefs',prefs);
   localStorage.setItem('oc.vault',JSON.stringify(V))}
-async function disableVault(pin){const V=vault();if(!V)return true;let key;try{key=await deriveVK(pin,V.salt,V.iter)}catch(e){return false}if(!await unseal(key,V.check))return false;
-  await flush();
-  for(const k of await idb.keys()){const v=await idb.raw(k);if(v&&v.e){try{await idb.rawPut(k,await unsealBytes(VK,v.e))}catch(e){}}}
-  for(const [k,v] of MEM)try{localStorage.setItem(k,v)}catch(e){}
-  VK=null;MEM.clear();localStorage.removeItem('oc.vault');return true}
-let fails=0,waitUntil=0;
 async function lockNow(){if(!vault())return;if(DECOY){location.reload();return}await flush();try{history.replaceState(null,'',location.pathname)}catch(e){}location.reload()}
 function showLock(){const V=vault();if(V&&V.camo){coverOn()}else{$('lock').hidden=false;$('pinIn').value='';setTimeout(()=>$('pinIn').focus(),60)}}
 $('fLock').addEventListener('submit',async e=>{e.preventDefault();if(!vault()){$('lock').hidden=true;return}
-  if(Date.now()<waitUntil){toast(t('pinWait'));return}
-  const pin=$('pinIn').value;$('pinIn').value='';$('bUnlock').disabled=true;const r=await tryCode(pin,false);$('bUnlock').disabled=false;
-  if(r==='ok'){fails=0;return}if(r==='bad'){fails++;if(fails>=5){fails=0;waitUntil=Date.now()+30000;toast(t('pinWait'))}else toast(t('pinBad'))}});
+  const pin=$('pinIn').value;$('pinIn').value='';$('bUnlock').disabled=true;await tryCode(pin,false);$('bUnlock').disabled=false});
 $('bForgot').onclick=async()=>{if(!await ask(t('askForgot'),t('askForgotP')))return;await wipeAll();location.hash='';location.reload()};
 let pinMode='on';
 function pinDlg(mode){pinMode=mode;for(const id of ['pin0','pin1','pin2','pin3','pin4'])$(id).value='';applyLang();
@@ -1443,42 +1460,26 @@ const MUSTPIN=!navigator.webdriver;
 for(const id of ['swCamo','swWipe'])$(id).onclick=()=>{const b=$(id);b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))};
 $('fPin').addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value==='cancel'){if(pinMode==='must')e.preventDefault();return}e.preventDefault();const a=$('pin1').value,b=$('pin2').value,c=$('pin3').value,d=$('pin4').value;
   if(DECOY){$('dPin').close();toast(t('pinChgOk'));return}
-  if(!/^[0-9]{4,8}$/.test(a)){toast(t('pinShort'));return}if(a!==b){toast(t('pinMismatch'));return}
-  if(c&&!/^[0-9]{4,8}$/.test(c)){toast(t('pinShort'));return}if(c&&c===a){toast(t('pinSame'));return}
-  if(d&&!/^[0-9]{4,8}$/.test(d)){toast(t('pinShort'));return}if(d&&(d===a||d===c)){toast(t('pinSame2'));return}
+  if(!/^[0-9]{4,12}$/.test(a)){toast(t('pinShort'));return}if(a!==b){toast(t('pinMismatch'));return}
+  if(c&&!/^[0-9]{4,12}$/.test(c)){toast(t('pinShort'));return}if(c&&c===a){toast(t('pinSame'));return}
+  if(d&&!/^[0-9]{4,12}$/.test(d)){toast(t('pinShort'));return}if(d&&(d===a||d===c)){toast(t('pinSame2'));return}
   $('bPinOk').disabled=true;const wipe=$('swWipe').getAttribute('aria-checked')==='true';
-  try{if(pinMode==='chg'){if(!await disableVault($('pin0').value)){toast(t('pinBad'));$('bPinOk').disabled=false;return}}
-    await enableVault(a,c,true,wipe,d);$('dPin').close();syncPrefSw();toast(pinMode==='chg'?t('pinChgOk'):t('pinOnCamo'))}catch(err){toast(t('upFail'))}
+  try{if(pinMode==='chg'){if(!await pinOk($('pin0').value)){toast(t('pinBad'));$('bPinOk').disabled=false;return}}
+    await setVault(a,c,d,wipe);$('dPin').close();syncPrefSw();toast(pinMode==='chg'?t('pinChgOk'):t('pinOnCamo'))}catch(err){toast(t('upFail'))}
   $('bPinOk').disabled=false});
 
-/* ---------- actualización y visitas ---------- */
 let upd=false;
 function updUI(){$('updDot').hidden=!upd;$('rowUpd').hidden=!upd}
 async function checkUpd(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&typeof j.v==='string'&&j.v!==APPV){upd=true;updUI()}}catch(e){}}
 $('bUpd').onclick=async()=>{$('bUpd').disabled=true;try{if(VK&&dirty.size)await flush()}catch(e){}try{await fetch('./',{cache:'reload'});await fetch('index.html',{cache:'reload'})}catch(e){}location.reload()};
 setInterval(checkUpd,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&booted)checkUpd()});
-const CNT='https://abacus.jasoncameron.dev/',CNS='qn7x4k9w2z';
-function hit(k){return;try{fetch(CNT+'hit/'+CNS+'/'+k,{cache:'no-store',referrerPolicy:'no-referrer'}).catch(()=>{})}catch(e){}}
 const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
-function countVisit(){try{if(!sessionStorage.getItem('oc.v')){sessionStorage.setItem('oc.v','1');hit('open');hit('d'+ymd(new Date()));if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)hit('app')}
-  if(!localStorage.getItem('oc.cnt')){localStorage.setItem('oc.cnt','1');hit('dev');const ua=navigator.userAgent;hit(/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':/android/i.test(ua)?'and':'pcs')}}catch(e){}}
-async function getCnt(k){try{const r=await fetch(CNT+'get/'+CNS+'/'+k,{cache:'no-store',referrerPolicy:'no-referrer'});if(r.status===404)return 0;if(!r.ok)throw 0;const j=await r.json();return Number(j.value)||0}catch(e){return null}}
-async function openStats(){$('dMenu').close();$('statList').innerHTML='<li>'+esc(t('stOff'))+'</li>';$('dStats').showModal();return;
-  const rows=[['open','stOpen'],['dev','stDev'],['inv','stInv'],['req','stReq'],['new','stNew'],['ios','stIos'],['and','stAnd'],['pcs','stPc'],['app','stApp']];
-  const days=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
-  const vals=await Promise.all([...rows.map(r=>getCnt(r[0])),...days.map(d=>getCnt('d'+ymd(d)))]);
-  if(vals.every(v=>v===null)){$('statList').innerHTML='<li>'+esc(t('stErr'))+'</li>';return}
-  const f=v=>v===null?'—':v.toLocaleString(lang);
-  $('statList').innerHTML=rows.map((r,i)=>'<li><span>'+esc(t(r[1]))+'</span><b>'+f(vals[i])+'</b></li>').join('')+'<li class="h">'+esc(t('stDays'))+'</li>'+days.map((d,i)=>'<li><span>'+esc(d.toLocaleDateString(lang,{weekday:'short',day:'numeric',month:'short'}))+'</span><b>'+f(vals[rows.length+i])+'</b></li>').join('')}
-$('bStX').onclick=()=>$('dStats').close();
-{let n=0,tm=0;$('verL').addEventListener('click',()=>{const now=Date.now();n=now-tm<1500?n+1:1;tm=now;if(n>=5){n=0;openStats()}})}
 
-/* ---------- presencia ---------- */
-function ping(){if(S&&S.status==='member'&&chatKey&&!document.hidden&&!prefs.ghost)sendChat({type:'ping',n:S.name},false).catch(()=>{})}
+function ping(){if(S&&S.status==='member'&&chatDK&&!document.hidden&&!prefs.ghost)sendChat({type:'ping',n:S.name},false).catch(()=>{})}
 setInterval(()=>{ping()},40000);
 setInterval(()=>{if(S&&S.status==='member'){sched();if(!$('dPeople').open)return;peopleUI()}},15000);
 let awayAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){awayAt=Date.now();return}unread=0;document.title=disgTitle();ping();markSeen();if(R&&(!es||Date.now()-awayAt>3000))connect();setTimeout(()=>{checkSched();if(S&&S.lastT)catchUp(S.lastT-60)},1500)});
-addEventListener('hashchange',enter);
+addEventListener('hashchange',()=>{if(takeHash())go(CUR)});
 addEventListener('online',()=>{if(R)connect()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sched);
 async function boot(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}me=store.get('oc.me',null);if(!me){me=uid();store.set('oc.me',me)}booted=true;applyLang();applyBlur();checkUpd();await enter()}
